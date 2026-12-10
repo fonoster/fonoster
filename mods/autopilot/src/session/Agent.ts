@@ -69,6 +69,8 @@ export type AgentEvent =
   | { type: "TURN_LIKELY_ENDED"; text: string }
   | { type: "TURN_RESUMED" }
   | { type: "TURN_ENDED"; text: string }
+  /** A turn ended with no words (line noise, an abandoned start): not an answer. */
+  | { type: "TURN_EMPTY" }
   | { type: "TURN_BACKCHANNEL" }
   | { type: "REPLY_SPEAKING" }
   /** An output finished; `source` says which, so stale events from an earlier phase are ignored. */
@@ -103,6 +105,19 @@ export type TurnTrace = {
   /** What the knowledge port found for the caller's words (agents with knowledge only). */
   knowledgeSearches?: KnowledgeSearchTrace[];
 };
+
+/** Whether `text` ends with the words of `tail`, ignoring case, punctuation and spacing. */
+function endsWithWords(text: string, tail: string): boolean {
+  const words = (s: string) =>
+    s
+      .toLocaleLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean)
+      .join(" ");
+  const want = words(tail);
+  const have = words(text);
+  return want.length > 0 && (have === want || have.endsWith(` ${want}`));
+}
 
 /** The note for a finished turn: an interrupted reply carries no stages. */
 function turnNote(trace: TurnTrace): TurnTrace {
@@ -160,6 +175,10 @@ export class Agent {
   private transferCallId?: string;
   private maxTimer?: ReturnType<typeof setTimeout>;
   private idleCount = 0;
+  /** The caller's turn is open (turn.user_started, not yet ended): the idle clock waits. */
+  private callerSpeaking = false;
+  /** The model's last reply already ended with the goodbye message before it called hangup. */
+  private goodbyeHeard = false;
   private resumes = 0;
   /** Whether a reply is prepared on turn.likely_ended (off at high patience or once adapted). */
   private prepareEarly: boolean;
@@ -231,10 +250,23 @@ export class Agent {
 
   // ---- idle -------------------------------------------------------------------------
 
+  /**
+   * Every session turn event passes here before the machine sees it: the caller's open turn stops
+   * the idle clock in any state, so an idle message never lands while the caller is talking.
+   */
+  observe(event: AgentEvent) {
+    if (event.type === "TURN_USER_STARTED") {
+      this.callerSpeaking = true;
+      clearTimeout(this.idleTimer);
+    } else if (event.type === "TURN_ENDED" || event.type === "TURN_EMPTY") {
+      this.callerSpeaking = false;
+    }
+  }
+
   armIdle() {
     clearTimeout(this.idleTimer);
     const idle = this.settings.idleOptions;
-    if (idle)
+    if (idle && !this.callerSpeaking)
       this.idleTimer = setTimeout(
         () => this.send({ type: "IDLE" }),
         idle.timeout
@@ -438,6 +470,11 @@ export class Agent {
         );
         if (builtIn) {
           if (builtIn.name === "transfer") this.transferCallId = builtIn.id;
+          if (builtIn.name === "hangup")
+            this.goodbyeHeard = endsWithWords(
+              outcome.heard,
+              this.settings.goodbyeMessage
+            );
           this.recorder.turn(
             turnNote({
               ...trace,
@@ -608,10 +645,12 @@ export class Agent {
     this.discardPrepared();
     clearTimeout(this.idleTimer);
     await this.safely(async () => {
-      await this.session.say(this.settings.goodbyeMessage, {
-        ...this.speechOptions(),
-        interruptible: false
-      });
+      // The model already said goodbye in the reply that called hangup: not twice.
+      if (!this.goodbyeHeard)
+        await this.session.say(this.settings.goodbyeMessage, {
+          ...this.speechOptions(),
+          interruptible: false
+        });
       await this.session.hangup();
     });
   }

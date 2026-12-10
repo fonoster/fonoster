@@ -113,7 +113,11 @@ function createSessionRunner(options: AutopilotOptions) {
     // A turn with no words (line noise, an abandoned start) is not an answer: no reply, and the
     // idle count is kept, so a silent call still ends.
     session.on("turn.ended", (e) => {
-      if (e.text.trim()) deliver({ type: "TURN_ENDED", text: e.text });
+      deliver(
+        e.text.trim()
+          ? { type: "TURN_ENDED", text: e.text }
+          : { type: "TURN_EMPTY" }
+      );
     });
     session.on("turn.backchannel", () => deliver({ type: "TURN_BACKCHANNEL" }));
     // Open drains of interrupted replies stop with the session: their usage can no longer
@@ -231,8 +235,12 @@ function createSessionRunner(options: AutopilotOptions) {
       })
     );
     actor.start();
-    deliver = (event) => actor.send(event);
-    for (const event of early.splice(0)) actor.send(event);
+    // The agent sees each turn event first: an open caller turn stops the idle clock in any state.
+    deliver = (event) => {
+      agent.observe(event);
+      actor.send(event);
+    };
+    for (const event of early.splice(0)) deliver(event);
     await ended;
     actor.stop();
   };

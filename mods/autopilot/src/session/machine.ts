@@ -84,10 +84,24 @@ export const autopilotMachine = setup({
         TURN_LIKELY_ENDED: { actions: "prepare" },
         TURN_RESUMED: { actions: "resumed" },
         TURN_ENDED: "thinking",
+        // A turn with no words: the idle clock (stopped when the caller started) runs again.
+        TURN_EMPTY: { actions: "armIdle" },
         IDLE: [
           { guard: "idleExhausted", target: "ending" },
-          { target: "speaking", actions: "sayIdle" }
+          { target: "announcing", actions: "sayIdle" }
         ]
+      }
+    },
+    // The idle message plays. Only its own end returns to listening, so a late end of an idle
+    // message never cuts short a reply that started after it.
+    announcing: {
+      on: {
+        SPOKEN: {
+          guard: { type: "spokenFrom", params: ["idle"] },
+          target: "listening"
+        },
+        TURN_USER_STARTED: { guard: "bargeIn", actions: "clear" },
+        TURN_ENDED: "thinking"
       }
     },
     thinking: {
@@ -110,7 +124,7 @@ export const autopilotMachine = setup({
     speaking: {
       on: {
         SPOKEN: {
-          guard: { type: "spokenFrom", params: ["reply", "idle", "error"] },
+          guard: { type: "spokenFrom", params: ["reply", "error"] },
           target: "listening"
         },
         TURN_USER_STARTED: { guard: "bargeIn", actions: "clear" },
