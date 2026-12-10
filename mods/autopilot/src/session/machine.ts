@@ -102,7 +102,8 @@ export const autopilotMachine = setup({
           target: "listening"
         },
         TURN_USER_STARTED: { guard: "bargeIn", actions: "clear" },
-        TURN_ENDED: "thinking"
+        // The caller answered it: the rest of the idle message is cut, as a reply would be.
+        TURN_ENDED: { target: "thinking", actions: "cancelReply" }
       }
     },
     thinking: {
