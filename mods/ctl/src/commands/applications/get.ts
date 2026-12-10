@@ -70,7 +70,7 @@ export function formatApplication(app: Application): string {
     `SPEED: \t${speed(speech.speed)}`,
     `AUDIO: \t${app.audio?.codec ? `${app.audio.codec} ${app.audio.rate} Hz` : "default"}`,
     `RECORDING: \t${or(app.recording, "off")}`,
-    `AMD: \t${app.amd?.enabled ? `on (${app.amd.windowMs || 4000} ms)` : "off"}`,
+    `AMD: \t${app.amd?.enabled ? `on (${app.amd.windowMs || 4000} ms${app.amd.hangupOnMachine ? ", hangs up on machines" : ""})` : "off"}`,
     `NOISE CANCELLING: \t${noiseCancelling(app)}`,
     `FALLBACK APP: \t${or(app.fallbackAppRef)}`,
     `FALLBACK MESSAGE: \t${or(app.fallbackMessage)}`,

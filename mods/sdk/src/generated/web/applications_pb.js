@@ -1125,7 +1125,8 @@ proto.fonoster.applications.v1beta2.AmdSettings.prototype.toObject = function(op
 proto.fonoster.applications.v1beta2.AmdSettings.toObject = function(includeInstance, msg) {
   var f, obj = {
 enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-windowMs: jspb.Message.getFieldWithDefault(msg, 2, 0)
+windowMs: jspb.Message.getFieldWithDefault(msg, 2, 0),
+hangupOnMachine: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -1170,6 +1171,10 @@ proto.fonoster.applications.v1beta2.AmdSettings.deserializeBinaryFromReader = fu
       var value = /** @type {number} */ (reader.readInt32());
       msg.setWindowMs(value);
       break;
+    case 3:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setHangupOnMachine(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -1213,6 +1218,13 @@ proto.fonoster.applications.v1beta2.AmdSettings.serializeBinaryToWriter = functi
       f
     );
   }
+  f = message.getHangupOnMachine();
+  if (f) {
+    writer.writeBool(
+      3,
+      f
+    );
+  }
 };
 
 
@@ -1249,6 +1261,24 @@ proto.fonoster.applications.v1beta2.AmdSettings.prototype.getWindowMs = function
  */
 proto.fonoster.applications.v1beta2.AmdSettings.prototype.setWindowMs = function(value) {
   return jspb.Message.setProto3IntField(this, 2, value);
+};
+
+
+/**
+ * optional bool hangup_on_machine = 3;
+ * @return {boolean}
+ */
+proto.fonoster.applications.v1beta2.AmdSettings.prototype.getHangupOnMachine = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 3, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.fonoster.applications.v1beta2.AmdSettings} returns this
+ */
+proto.fonoster.applications.v1beta2.AmdSettings.prototype.setHangupOnMachine = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 3, value);
 };
 
 

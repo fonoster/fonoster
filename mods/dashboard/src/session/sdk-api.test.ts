@@ -86,6 +86,16 @@ describe("SDK adapter", () => {
     expect(off.amd).toBe(false);
     expect(toRequest(off).amd).toBeUndefined();
     expect(toRequest({ ...off, amd: true }).amd).toEqual({ enabled: true });
+    // Hang-up on machines is kept through a save.
+    const hangs = toSessionApp({
+      ...app,
+      amd: { enabled: true, windowMs: 0, hangupOnMachine: true }
+    } as Application);
+    expect(hangs).toMatchObject({ amd: true, amdHangupOnMachine: true });
+    expect(toRequest(hangs).amd).toEqual({
+      enabled: true,
+      hangupOnMachine: true
+    });
   });
 
   it("sends the agent and no URL for an Autopilot app on the hosted Autopilot", () => {

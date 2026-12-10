@@ -103,10 +103,19 @@ export function appFromRow(row: Row): AppConfig | undefined {
     app.speech.patience = row.patience as "low" | "normal" | "high";
   if (RECORDING_POLICIES.includes(row.recording as RecordingPolicy))
     app.recording = row.recording as RecordingPolicy;
-  // AO-B1: the amd / amd_window_ms columns (add-roomr 4.3).
+  // AO-B1: the amd / amd_window_ms / amd_hangup_on_machine columns (add-roomr 4.3).
   if (row.amd === true)
     app.amd =
-      row.amdWindowMs != null ? { windowMs: row.amdWindowMs as number } : true;
+      row.amdWindowMs != null || row.amdHangupOnMachine === true
+        ? {
+            ...(row.amdWindowMs != null
+              ? { windowMs: row.amdWindowMs as number }
+              : {}),
+            ...(row.amdHangupOnMachine === true
+              ? { hangupOnMachine: true }
+              : {})
+          }
+        : true;
   // Off-menu formats (never written by the API) fall back to the default pcm16 16 kHz.
   if (row.audio && isAppAudioFormat(row.audio as Record<string, unknown>))
     app.audio = row.audio as AppConfig["audio"];

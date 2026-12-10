@@ -50,6 +50,7 @@ that takes your calls.
 | --- | --- | --- |
 | `amd.enabled` | `false` | Turns detection on. |
 | `amd.windowMs` | `4000` | How much of the answering side's speech to listen to, in milliseconds, from `500` to `15000`. |
+| `amd.hangupOnMachine` | `false` | Hangs up for you when the result is `voicemail`, `machine` or `ivr`. CLI: `--amd-hangup`. |
 
 A longer window gives a surer answer, but your application waits longer for it. Voicemail
 greetings are often long and steady, so the default window is enough for most calls.
@@ -97,7 +98,7 @@ and listen.
 | Goal | What to do |
 | --- | --- |
 | Leave a message on voicemail | On `voicemail` or `machine`, speak your message and hang up. Voicemail usually records after its beep, so wait a moment or keep the message short. |
-| Only talk to people | On `voicemail`, `machine` or `ivr`, hang up. |
+| Only talk to people | Set `amd.hangupOnMachine`, or hang up yourself on `voicemail`, `machine` or `ivr`. |
 | Reach a person behind a menu | On `ivr`, send keys with `playDtmf`. See [DTMF](/telephony/dtmf). |
 | Lowest delay for people | Greet at once, and act on the result only if it's not `human`. |
 
@@ -111,9 +112,11 @@ AMD runs on every call the application takes, inbound too. It's most useful on o
 Streams with the `twilio` protocol don't get the event, because Twilio Media Streams has no message
 for it. In Python, listen with `session.on("amd.result", handler)` the same way.
 
-An Autopilot agent doesn't act on the result: it talks to whoever answers. The result is still saved
-in the call's [call record](/observe/call-records), so you can see afterwards how many calls reached
-voicemail.
+An Autopilot agent doesn't act on the result by itself: it talks to whoever answers. To have it
+reach only people, set `amd.hangupOnMachine` on its application. Either way the result is saved in
+the call's [call record](/observe/call-records), so you can see afterwards how many calls reached
+voicemail. When Fonoster hung up on the result, the record's `fonoster.amd` also has
+`hungUp: true`.
 
 The `amd` fields are in
 [Autopilot configuration](/reference/autopilot-config#answering-machine-detection), and the

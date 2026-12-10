@@ -114,7 +114,7 @@ describe("@control: SDK end to end (gRPC + database)", function () {
       audio: { codec: "pcm16", rate: 16000 },
       listeners: [{ url: "wss://l.example.com", tracks: "both" }],
       recording: "on",
-      amd: { enabled: true, windowMs: 2000 }
+      amd: { enabled: true, windowMs: 2000, hangupOnMachine: true }
     });
     expect(created.signingSecret).to.have.length.greaterThan(30);
 
@@ -126,7 +126,7 @@ describe("@control: SDK end to end (gRPC + database)", function () {
       url: "wss://bot.example.com",
       protocol: "fonoster",
       recording: "on",
-      amd: { enabled: true, windowMs: 2000 },
+      amd: { enabled: true, windowMs: 2000, hangupOnMachine: true },
       signingSecretHint: created.signingSecretHint,
       audio: { codec: "pcm16", rate: 16000 },
       listeners: [{ url: "wss://l.example.com", tracks: "both" }]

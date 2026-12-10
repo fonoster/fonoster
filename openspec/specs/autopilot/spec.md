@@ -134,6 +134,12 @@ help?"), turn its idle timer back on and listen again, so the conversation goes 
 - **WHEN** the fake LLM calls `hangup`
 - **THEN** Autopilot speaks the goodbye message and, after `output.done`, sends `hangup`
 
+#### Scenario: Hangup after the model said goodbye
+
+- **WHEN** the model's reply ends with the words of the goodbye message and calls `hangup`
+- **THEN** Autopilot sends `hangup` after the reply's `output.done` without speaking the goodbye
+  message again
+
 #### Scenario: Transfer tool
 
 - **WHEN** the fake LLM calls `transfer` and the agent has a transfer number
@@ -169,8 +175,11 @@ and tools through ports. Agent configs MUST NOT contain vendor credentials.
 
 ### Requirement: Idle handling
 
-Autopilot SHALL run its idle clock only while listening, announce idleness with the idle message,
-and end the call after the configured maximum number of idle announcements.
+Autopilot SHALL run its idle clock only while listening and no caller turn with words is open (a
+turn holds the clock from its first partial transcript or likely-ended text, never on noise alone),
+announce
+idleness with the idle message, and end the call after the configured maximum number of idle
+announcements. Only the end of the idle message itself SHALL return Autopilot to listening.
 
 #### Scenario: Idle message then goodbye
 
@@ -181,6 +190,24 @@ and end the call after the configured maximum number of idle announcements.
 
 - **WHEN** Autopilot is speaking for longer than the idle timeout
 - **THEN** no idle message is sent until speech ends and the timeout elapses again
+
+#### Scenario: Idle clock paused while the caller speaks
+
+- **WHEN** the caller's turn has words (a non-empty `transcript.partial`) and lasts longer than the
+  idle timeout
+- **THEN** no idle message is sent while the turn is open
+- **AND** when the turn ends with no words, the idle message follows after the timeout elapses again
+
+#### Scenario: Noise does not hold the idle clock
+
+- **WHEN** turns open and end with no words (line noise, a TV, hold music) while Autopilot listens
+- **THEN** the idle clock neither stops nor restarts, and the idle message comes on time
+
+#### Scenario: An idle message that ends late does not restart the clock
+
+- **WHEN** the caller answers during the idle message and the reply starts before the idle message's
+  `output.done`
+- **THEN** no idle message is sent while the reply plays, and the clock starts when the reply ends
 
 #### Scenario: A turn with no words is not an answer
 

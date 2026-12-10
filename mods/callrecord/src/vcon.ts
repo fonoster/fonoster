@@ -206,6 +206,9 @@ export function buildVcon(
         ...(typeof m.reason === "string" ? { reason: m.reason } : {}),
         at: iso(e.at)
       };
+    } else if (e.source === "event" && type === "amd.hangup") {
+      // AppBridge hung up on the verdict (the app's amd.hangupOnMachine).
+      if (amd) amd.hungUp = true;
     } else if (e.source === "event" && type === "recording.started") {
       recordingPolicy = String(m.policy ?? "on");
     } else if (e.source === "event" && type === "recording.failed") {

@@ -66,6 +66,8 @@ export type SessionApp = {
   /** Answering-machine detection (AO-B1); the window is kept as the API has it. */
   amd?: boolean;
   amdWindowMs?: number;
+  /** AppBridge hangs up on a voicemail, machine or IVR verdict (set through the API or CLI). */
+  amdHangupOnMachine?: boolean;
   /** Audio filters on the caller's audio (noise cancelling); empty or absent: none. */
   filters?: AudioFilterSetting[];
   /** Autopilot apps: the agent (sessionAgentSchema), as JSON. */

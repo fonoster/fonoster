@@ -38,6 +38,7 @@ export const autopilotMachine = setup({
   actions: {
     greet: ({ context }) => void context.agent.greet(),
     armIdle: ({ context }) => context.agent.armIdle(),
+    resumeIdle: ({ context }) => context.agent.resumeIdle(),
     disarmIdle: ({ context }) => context.agent.disarmIdle(),
     sayIdle: ({ context }) => void context.agent.sayIdle(),
     prepare: ({ context, event }) =>
@@ -84,10 +85,25 @@ export const autopilotMachine = setup({
         TURN_LIKELY_ENDED: { actions: "prepare" },
         TURN_RESUMED: { actions: "resumed" },
         TURN_ENDED: "thinking",
+        // A turn with no words: the idle clock runs again if words had stopped it.
+        TURN_EMPTY: { actions: "resumeIdle" },
         IDLE: [
           { guard: "idleExhausted", target: "ending" },
-          { target: "speaking", actions: "sayIdle" }
+          { target: "announcing", actions: "sayIdle" }
         ]
+      }
+    },
+    // The idle message plays. Only its own end returns to listening, so a late end of an idle
+    // message never cuts short a reply that started after it.
+    announcing: {
+      on: {
+        SPOKEN: {
+          guard: { type: "spokenFrom", params: ["idle"] },
+          target: "listening"
+        },
+        TURN_USER_STARTED: { guard: "bargeIn", actions: "clear" },
+        // The caller answered it: the rest of the idle message is cut, as a reply would be.
+        TURN_ENDED: { target: "thinking", actions: "cancelReply" }
       }
     },
     thinking: {
@@ -110,7 +126,7 @@ export const autopilotMachine = setup({
     speaking: {
       on: {
         SPOKEN: {
-          guard: { type: "spokenFrom", params: ["reply", "idle", "error"] },
+          guard: { type: "spokenFrom", params: ["reply", "error"] },
           target: "listening"
         },
         TURN_USER_STARTED: { guard: "bargeIn", actions: "clear" },

@@ -94,6 +94,9 @@ export function toSessionApp(app: Application): SessionApp {
     ...(app.amd?.enabled && app.amd.windowMs
       ? { amdWindowMs: app.amd.windowMs }
       : {}),
+    ...(app.amd?.enabled && app.amd.hangupOnMachine
+      ? { amdHangupOnMachine: true }
+      : {}),
     filters: (app.filters ?? []).map((f) => ({
       name: f.name,
       ...(f.options && Object.keys(f.options).length
@@ -143,7 +146,8 @@ export function toRequest(
     amd: app.amd
       ? {
           enabled: true,
-          ...(app.amdWindowMs ? { windowMs: app.amdWindowMs } : {})
+          ...(app.amdWindowMs ? { windowMs: app.amdWindowMs } : {}),
+          ...(app.amdHangupOnMachine ? { hangupOnMachine: true } : {})
         }
       : undefined,
     ...(autopilot && app.agent ? { intelligence: { config: app.agent } } : {})

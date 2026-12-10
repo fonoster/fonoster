@@ -61,13 +61,30 @@ export type AmdVerdict = {
 /** Classifies 16 kHz mono 16-bit little-endian PCM (mods/amd's `classifyPcm`). */
 export type AmdClassifier = (pcm: Buffer) => Promise<AmdVerdict>;
 
-export type AmdAppOption = boolean | { enabled?: boolean; windowMs?: number };
+export type AmdAppOption =
+  boolean | { enabled?: boolean; windowMs?: number; hangupOnMachine?: boolean };
+
+/** Verdicts that mean no person answered: what `hangupOnMachine` hangs up on. */
+const MACHINE_STATUSES = new Set(["voicemail", "machine", "ivr"]);
 
 export function amdWindowMs(option?: AmdAppOption): number | undefined {
   if (option === true) return DEFAULT_WINDOW_MS;
   if (option && typeof option === "object" && option.enabled !== false)
     return Math.min(Math.max(option.windowMs ?? DEFAULT_WINDOW_MS, 500), 15000);
   return undefined;
+}
+
+/** Whether the app hangs up on this verdict (`amd.hangupOnMachine` and a machine verdict). */
+export function amdHangsUp(
+  option: AmdAppOption | undefined,
+  status: string
+): boolean {
+  return (
+    amdWindowMs(option) !== undefined &&
+    typeof option === "object" &&
+    option.hangupOnMachine === true &&
+    MACHINE_STATUSES.has(status)
+  );
 }
 
 type Host = {

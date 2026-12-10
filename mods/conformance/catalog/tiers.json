@@ -414,6 +414,11 @@
     "pri": "P0",
     "trials": null
   },
+  "API-084": {
+    "tier": "pr",
+    "pri": "P0",
+    "trials": null
+  },
   "APB-001": {
     "tier": "pr",
     "pri": "P0",
@@ -676,6 +681,11 @@
   },
   "APB-053": {
     "tier": "nightly",
+    "pri": "P1",
+    "trials": null
+  },
+  "APB-054": {
+    "tier": "pr",
     "pri": "P1",
     "trials": null
   },

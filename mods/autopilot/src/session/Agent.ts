@@ -67,8 +67,12 @@ export type SpokenSource = "greeting" | "reply" | "idle" | "error";
 export type AgentEvent =
   | { type: "TURN_USER_STARTED" }
   | { type: "TURN_LIKELY_ENDED"; text: string }
+  // The caller's turn has words (a partial transcript): only then does it hold the idle clock.
+  | { type: "TURN_WORDS" }
   | { type: "TURN_RESUMED" }
   | { type: "TURN_ENDED"; text: string }
+  /** A turn ended with no words (line noise, an abandoned start): not an answer. */
+  | { type: "TURN_EMPTY" }
   | { type: "TURN_BACKCHANNEL" }
   | { type: "REPLY_SPEAKING" }
   /** An output finished; `source` says which, so stale events from an earlier phase are ignored. */
@@ -103,6 +107,19 @@ export type TurnTrace = {
   /** What the knowledge port found for the caller's words (agents with knowledge only). */
   knowledgeSearches?: KnowledgeSearchTrace[];
 };
+
+/** Whether `text` ends with the words of `tail`, ignoring case, punctuation and spacing. */
+function endsWithWords(text: string, tail: string): boolean {
+  const words = (s: string) =>
+    s
+      .toLocaleLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean)
+      .join(" ");
+  const want = words(tail);
+  const have = words(text);
+  return want.length > 0 && (have === want || have.endsWith(` ${want}`));
+}
 
 /** The note for a finished turn: an interrupted reply carries no stages. */
 function turnNote(trace: TurnTrace): TurnTrace {
@@ -160,6 +177,10 @@ export class Agent {
   private transferCallId?: string;
   private maxTimer?: ReturnType<typeof setTimeout>;
   private idleCount = 0;
+  /** The caller's turn is open (turn.user_started, not yet ended): the idle clock waits. */
+  private callerSpeaking = false;
+  /** The model's last reply already ended with the goodbye message before it called hangup. */
+  private goodbyeHeard = false;
   private resumes = 0;
   /** Whether a reply is prepared on turn.likely_ended (off at high patience or once adapted). */
   private prepareEarly: boolean;
@@ -185,14 +206,15 @@ export class Agent {
 
   // ---- lifecycle ----------------------------------------------------------------------
 
-  /** Greeting: subscribe to the estimate, send initial DTMF, speak the first message. */
+  /** Greeting: subscribe to the estimate and partials, send initial DTMF, speak the first message. */
   async greet() {
     this.maxTimer = setTimeout(
       () => this.send({ type: "MAX_DURATION" }),
       this.settings.maxSessionDuration
     );
     await this.safely(async () => {
-      await this.session.subscribe(["turn.estimate"]);
+      // Partials tell the idle clock that the caller is saying words, not making noise.
+      await this.session.subscribe(["turn.estimate", "transcript.partial"]);
       // AppBridge's Pacing policy owns turn timing; Autopilot only tells it how patient to be.
       // Recognition hints (names, brands) add to the app's defaults at AppBridge (VO-B3).
       const hints = this.settings.hints?.length
@@ -231,18 +253,41 @@ export class Agent {
 
   // ---- idle -------------------------------------------------------------------------
 
+  /**
+   * Every session turn event passes here before the machine sees it. A turn holds the idle clock,
+   * in any state, only once it has words, so an idle message never lands on a caller who is
+   * talking, while noise (a TV, hold music, line clicks) never keeps a silent call open.
+   */
+  observe(event: AgentEvent) {
+    const words =
+      event.type === "TURN_WORDS" ||
+      (event.type === "TURN_LIKELY_ENDED" && event.text.trim() !== "");
+    if (words) {
+      this.callerSpeaking = true;
+      this.disarmIdle();
+    } else if (event.type === "TURN_ENDED" || event.type === "TURN_EMPTY") {
+      this.callerSpeaking = false;
+    }
+  }
+
   armIdle() {
-    clearTimeout(this.idleTimer);
+    this.disarmIdle();
     const idle = this.settings.idleOptions;
-    if (idle)
-      this.idleTimer = setTimeout(
-        () => this.send({ type: "IDLE" }),
-        idle.timeout
-      );
+    if (idle && !this.callerSpeaking)
+      this.idleTimer = setTimeout(() => {
+        this.idleTimer = undefined;
+        this.send({ type: "IDLE" });
+      }, idle.timeout);
+  }
+
+  /** After a turn with no words: start the clock only if words stopped it; noise never restarts it. */
+  resumeIdle() {
+    if (this.idleTimer === undefined) this.armIdle();
   }
 
   disarmIdle() {
     clearTimeout(this.idleTimer);
+    this.idleTimer = undefined;
   }
 
   /** The next idle timeout ends the call (the goodbye counts as the last announcement). */
@@ -438,6 +483,11 @@ export class Agent {
         );
         if (builtIn) {
           if (builtIn.name === "transfer") this.transferCallId = builtIn.id;
+          if (builtIn.name === "hangup")
+            this.goodbyeHeard = endsWithWords(
+              outcome.heard,
+              this.settings.goodbyeMessage
+            );
           this.recorder.turn(
             turnNote({
               ...trace,
@@ -608,10 +658,12 @@ export class Agent {
     this.discardPrepared();
     clearTimeout(this.idleTimer);
     await this.safely(async () => {
-      await this.session.say(this.settings.goodbyeMessage, {
-        ...this.speechOptions(),
-        interruptible: false
-      });
+      // The model already said goodbye in the reply that called hangup: not twice.
+      if (!this.goodbyeHeard)
+        await this.session.say(this.settings.goodbyeMessage, {
+          ...this.speechOptions(),
+          interruptible: false
+        });
       await this.session.hangup();
     });
   }

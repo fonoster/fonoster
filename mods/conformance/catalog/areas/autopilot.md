@@ -172,10 +172,12 @@ had no case.
 - **Proof:** Transfer to a number one digit short (`transfer` in `Agent.ts`); the tests must go red on transfer-tool.
 - **Fault:** faults/APT-006.patch
 - **Test:** mods/autopilot/test/session/conformance.test.ts, mods/autopilot/test/session/hosted.test.ts
+- **Spec:** autopilot / Built-in hangup and transfer / Hangup after the model said goodbye
 - **Runs:** scenarios/autopilot/hangup-tool.yaml
+- **Runs:** scenarios/autopilot/hangup-after-goodbye.yaml
 - **Runs:** scenarios/autopilot/transfer-tool.yaml
 
-**Pass.** `hangup` speaks the goodbye and sends hangup after output.done; `transfer` speaks the transfer message and sends transfer to the agent's number. **Fail.** A call left open, or a transfer to another number.
+**Pass.** `hangup` speaks the goodbye (unless the model's reply already ended with it) and sends hangup after output.done; `transfer` speaks the transfer message and sends transfer to the agent's number. **Fail.** A call left open, or a transfer to another number.
 
 ### APT-007 Recognition hints come from the agent
 
@@ -193,6 +195,9 @@ had no case.
 - **Spec:** autopilot / Idle handling / Idle message then goodbye
 - **Spec:** autopilot / Idle handling / Idle clock paused while speaking
 - **Spec:** autopilot / Idle handling / A turn with no words is not an answer
+- **Spec:** autopilot / Idle handling / Idle clock paused while the caller speaks
+- **Spec:** autopilot / Idle handling / An idle message that ends late does not restart the clock
+- **Spec:** autopilot / Idle handling / Noise does not hold the idle clock
 - **Priority:** P1
 - **Proof:** Allow one idle announcement more than the maximum (`idleExhausted` in `Agent.ts`); the tests must go red on idle-then-goodbye.
 - **Fault:** faults/APT-008.patch
@@ -200,8 +205,11 @@ had no case.
 - **Runs:** scenarios/autopilot/idle-then-goodbye.yaml
 - **Runs:** scenarios/autopilot/idle-paused-while-speaking.yaml
 - **Runs:** scenarios/autopilot/idle-ignores-empty-turn.yaml
+- **Runs:** scenarios/autopilot/idle-waits-for-caller.yaml
+- **Runs:** scenarios/autopilot/idle-runs-through-noise.yaml
+- **Runs:** scenarios/autopilot/idle-late-end-keeps-reply.yaml
 
-**Pass.** Silence gets the idle message, then the goodbye and a hangup at the maximum count; the clock does not run while Autopilot speaks; a turn with no words is not an answer and keeps the count. **Fail.** A call that never ends, or an idle message over the agent's own speech.
+**Pass.** Silence gets the idle message, then the goodbye and a hangup at the maximum count; the clock does not run while Autopilot or the caller speaks, and a late end of the idle message never restarts it under a reply; a turn with no words is not an answer and keeps the count, and noise neither stops nor restarts the clock. **Fail.** A call that never ends, or an idle message over the agent's or the caller's speech.
 
 ### APT-009 Optional filler while thinking
 

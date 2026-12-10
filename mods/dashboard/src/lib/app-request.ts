@@ -69,7 +69,8 @@ export function applicationToRequest(
     amd: app.amd?.enabled
       ? {
           enabled: true,
-          ...(app.amd.windowMs ? { windowMs: app.amd.windowMs } : {})
+          ...(app.amd.windowMs ? { windowMs: app.amd.windowMs } : {}),
+          ...(app.amd.hangupOnMachine ? { hangupOnMachine: true } : {})
         }
       : undefined,
     ...(config ? { intelligence: { config } } : {})
