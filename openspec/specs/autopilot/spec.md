@@ -87,6 +87,14 @@ end without speaking it, so the vendor's usage report for the request is receive
   enters the history
 - **AND** Autopilot answers turn B with turns A and B in the history as user messages
 
+#### Scenario: A new turn cuts a reply already playing
+
+- **WHEN** reply `r1` to turn A has started playing and the session sends `turn.ended` for turn B
+- **THEN** Autopilot sends `clear`, whether or not the agent allows barge-in
+- **AND WHEN** the session sends `output.interrupted` for `r1` with `heardText` "We open at nine."
+- **THEN** Autopilot answers turn B without waiting for `r1` to play out, and the history holds
+  only "We open at nine." of `r1`
+
 #### Scenario: An interrupted reply is still metered
 
 - **WHEN** the caller interrupts reply `r1` while the model is still streaming it

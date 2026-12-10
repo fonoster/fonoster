@@ -136,6 +136,7 @@ had no case.
 - **Spec:** autopilot / Barge-in stops speech and keeps history honest / Interrupted reply
 - **Spec:** autopilot / Barge-in stops speech and keeps history honest / Barge-in disabled
 - **Spec:** autopilot / Barge-in stops speech and keeps history honest / A new turn cancels an in-flight reply
+- **Spec:** autopilot / Barge-in stops speech and keeps history honest / A new turn cuts a reply already playing
 - **Priority:** P0
 - **Proof:** Keep the whole reply in the history when the caller cut it (`speakRound` in `Agent.ts`); the tests must go red on interrupted-reply.
 - **Fault:** faults/APT-004.patch
@@ -143,8 +144,10 @@ had no case.
 - **Runs:** scenarios/autopilot/interrupted-reply.yaml
 - **Runs:** scenarios/autopilot/barge-in-disabled.yaml
 - **Runs:** scenarios/autopilot/new-turn-cancels-reply.yaml
+- **Runs:** scenarios/autopilot/new-turn-cuts-late-reply.yaml
+- **Runs:** scenarios/autopilot/new-turn-cuts-reply-without-barge-in.yaml
 
-**Pass.** The caller cutting in gets a clear and only the heard text enters the history; with barge-in off nothing is cleared; a new turn cancels the reply in flight and both turns reach the model as user messages. **Fail.** Unheard text in the history, a clear the agent disallowed, or a cancelled reply that is still spoken.
+**Pass.** The caller cutting in gets a clear and only the heard text enters the history; with barge-in off the caller's voice clears nothing; a new turn cancels the reply in flight, cuts any of it already playing, and both turns reach the model as user messages. **Fail.** Unheard text in the history, a clear the agent disallowed, or a cancelled reply that is still spoken or plays to its end.
 
 ### APT-005 Tools are structured and behind a port
 
