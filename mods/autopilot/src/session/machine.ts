@@ -45,7 +45,7 @@ export const autopilotMachine = setup({
     resumed: ({ context }) => context.agent.resumed(),
     answer: ({ context, event }) =>
       void context.agent.answer((event as { text: string }).text),
-    abortReply: ({ context }) => context.agent.abortReply(),
+    cancelReply: ({ context }) => context.agent.cancelReply(),
     clear: ({ context }) => void context.agent.clear(),
     goodbye: ({ context }) => void context.agent.goodbye(),
     transfer: ({ context }) => void context.agent.transfer(),
@@ -99,8 +99,12 @@ export const autopilotMachine = setup({
           target: "listening"
         },
         TURN_USER_STARTED: { guard: "bargeIn", actions: "clear" },
-        // A new turn cancels the reply in flight; its user text stays in the history.
-        TURN_ENDED: { target: "thinking", reenter: true, actions: "abortReply" }
+        // A new turn cancels the reply in flight and cuts its audio; its user text stays in the history.
+        TURN_ENDED: {
+          target: "thinking",
+          reenter: true,
+          actions: "cancelReply"
+        }
       }
     },
     speaking: {
@@ -110,7 +114,7 @@ export const autopilotMachine = setup({
           target: "listening"
         },
         TURN_USER_STARTED: { guard: "bargeIn", actions: "clear" },
-        TURN_ENDED: { target: "thinking", actions: "abortReply" }
+        TURN_ENDED: { target: "thinking", actions: "cancelReply" }
       }
     },
     transferring: {

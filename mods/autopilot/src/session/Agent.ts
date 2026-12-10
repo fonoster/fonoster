@@ -321,6 +321,17 @@ export class Agent {
     this.reply = undefined;
   }
 
+  /**
+   * A new caller turn ended: the reply in flight answers an older question. Stop the model and
+   * cut what is already playing, so the reply doesn't play to its end and the next answer, which
+   * waits for it to settle (honest history), isn't queued behind its audio. Barge-in doesn't
+   * apply: the caller already finished a whole new turn.
+   */
+  cancelReply() {
+    this.abortReply();
+    void this.clear();
+  }
+
   /** turn.ended: answer the caller, streaming sentences into one speak id. */
   answer(text: string): Promise<void> {
     const previous = this.inflight;
