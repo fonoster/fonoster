@@ -115,7 +115,8 @@ for it. In Python, listen with `session.on("amd.result", handler)` the same way.
 An Autopilot agent doesn't act on the result by itself: it talks to whoever answers. To have it
 reach only people, set `amd.hangupOnMachine` on its application. Either way the result is saved in
 the call's [call record](/observe/call-records), so you can see afterwards how many calls reached
-voicemail.
+voicemail. When Fonoster hung up on the result, the record's `fonoster.amd` also has
+`hungUp: true`.
 
 The `amd` fields are in
 [Autopilot configuration](/reference/autopilot-config#answering-machine-detection), and the
