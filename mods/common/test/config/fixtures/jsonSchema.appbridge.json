@@ -273,6 +273,9 @@
                     },
                     "windowMs": {
                       "type": "number"
+                    },
+                    "hangupOnMachine": {
+                      "type": "boolean"
                     }
                   },
                   "additionalProperties": false

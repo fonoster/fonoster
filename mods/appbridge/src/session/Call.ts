@@ -499,7 +499,8 @@ export class Call {
       this.usage.addMillis({ meter: "amd.seconds" }, result.audioMs);
     }
     report(result);
-    if (amdHangsUp(app.amd, result.status) && !this.ended) {
+    // Recorded only when this hang-up happens: not when the app or the caller already ended it.
+    if (amdHangsUp(app.amd, result.status) && !this.ended && !this.hangingUp) {
       this.record("event", { type: "amd.hangup", status: result.status });
       await this.hangup("app_hangup");
     }

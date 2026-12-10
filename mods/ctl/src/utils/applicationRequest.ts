@@ -212,11 +212,13 @@ function applyFlags(base: AppRequest, flags: ApplicationFlags): AppRequest {
   if (flags.recording !== undefined)
     request.recording = flags.recording as AppRequest["recording"];
 
+  // --amd-hangup implies --amd; --no-amd-hangup only changes an app that already has AMD on.
   if (flags.amd === false) request.amd = undefined;
   else if (
     flags.amd ||
     flags["amd-window"] !== undefined ||
-    flags["amd-hangup"] !== undefined
+    flags["amd-hangup"] === true ||
+    (flags["amd-hangup"] === false && request.amd !== undefined)
   ) {
     const windowMs = flags["amd-window"] ?? request.amd?.windowMs;
     const hangupOnMachine = flags["amd-hangup"] ?? request.amd?.hangupOnMachine;
