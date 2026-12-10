@@ -164,6 +164,11 @@ describe("@appbridge apps", function () {
     expect(
       appFromRow({ ...row, amd: true, amdWindowMs: 2500 })?.amd
     ).to.deep.equal({ windowMs: 2500 });
+    expect(
+      appFromRow({ ...row, amd: true, amdHangupOnMachine: true })?.amd
+    ).to.deep.equal({ hangupOnMachine: true });
+    expect(appFromRow({ ...row, amd: false, amdHangupOnMachine: true })?.amd).to
+      .be.undefined;
   });
 
   it("config: database features need a database URL", function () {

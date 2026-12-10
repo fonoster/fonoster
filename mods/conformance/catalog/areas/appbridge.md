@@ -909,3 +909,13 @@ T1 repeats the `say-interrupted-by-clear` scenario and reads, at the phone, the 
 after the app's `clear` (`media.output_silent_within_ms`). It runs and gates as APB-051 does.
 
 **Pass.** The p95 is at most 40 ms, with no failed run. **Fail.** It is above 40 ms, or a run fails.
+
+### APB-054 Answering-machine detection hangs up on a machine when the app asks
+
+- **Spec:** voice-session / Answering-machine detection reaches the app / Hang up on a machine
+- **Priority:** P1
+- **Proof:** Never hang up after the verdict (`detectAnsweringMachine` in `Call.ts`); the tests must go red on the machine verdict.
+- **Fault:** faults/APB-054.patch
+- **Test:** mods/appbridge/test/amd.test.ts
+
+**Pass.** With `amd.hangupOnMachine`, a machine verdict reaches the app, then the session ends with `app_hangup`, the node gets `hangup` and the record keeps `amd.hangup`; the `human` verdict, or the same verdict without the setting, keeps the call up. **Fail.** The call stays up on a machine, or ends on `human` or without the setting.

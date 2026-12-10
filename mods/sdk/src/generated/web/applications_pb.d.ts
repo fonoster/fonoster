@@ -75,6 +75,9 @@ export class AmdSettings extends jspb.Message {
   getWindowMs(): number;
   setWindowMs(value: number): AmdSettings;
 
+  getHangupOnMachine(): boolean;
+  setHangupOnMachine(value: boolean): AmdSettings;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AmdSettings.AsObject;
   static toObject(includeInstance: boolean, msg: AmdSettings): AmdSettings.AsObject;
@@ -87,6 +90,7 @@ export namespace AmdSettings {
   export type AsObject = {
     enabled: boolean,
     windowMs: number,
+    hangupOnMachine: boolean,
   }
 }
 

@@ -51,6 +51,7 @@ type ApplicationFlags = {
   recording?: string;
   amd?: boolean;
   "amd-window"?: number;
+  "amd-hangup"?: boolean;
   /** none, or an nc provider id (aicoustics). */
   "noise-cancelling"?: string;
 };
@@ -118,7 +119,11 @@ function applicationToRequest(app: Application): AppRequest {
     listeners: app.listeners ?? [],
     recording: (app.recording || undefined) as AppRequest["recording"],
     amd: app.amd?.enabled
-      ? compact({ enabled: true, windowMs: app.amd.windowMs })
+      ? compact({
+          enabled: true,
+          windowMs: app.amd.windowMs,
+          hangupOnMachine: app.amd.hangupOnMachine || undefined
+        })
       : undefined,
     filters: app.filters ?? []
   };
@@ -208,9 +213,18 @@ function applyFlags(base: AppRequest, flags: ApplicationFlags): AppRequest {
     request.recording = flags.recording as AppRequest["recording"];
 
   if (flags.amd === false) request.amd = undefined;
-  else if (flags.amd || flags["amd-window"] !== undefined) {
+  else if (
+    flags.amd ||
+    flags["amd-window"] !== undefined ||
+    flags["amd-hangup"] !== undefined
+  ) {
     const windowMs = flags["amd-window"] ?? request.amd?.windowMs;
-    request.amd = windowMs ? { enabled: true, windowMs } : { enabled: true };
+    const hangupOnMachine = flags["amd-hangup"] ?? request.amd?.hangupOnMachine;
+    request.amd = compact({
+      enabled: true,
+      windowMs: windowMs || undefined,
+      hangupOnMachine: hangupOnMachine || undefined
+    });
   }
 
   if (flags["noise-cancelling"] !== undefined)

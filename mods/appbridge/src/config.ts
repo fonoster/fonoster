@@ -80,9 +80,12 @@ export type AppConfig = {
   /**
    * Answering-machine detection (add-roomr 4.3): `true`, or `{windowMs}` of caller audio to
    * classify from when the caller starts speaking (default 4000). The session gets one
-   * `amd.result` event.
+   * `amd.result` event. With `hangupOnMachine`, AppBridge hangs up when the verdict is
+   * voicemail, machine or ivr.
    */
-  amd?: boolean | { enabled?: boolean; windowMs?: number };
+  amd?:
+    | boolean
+    | { enabled?: boolean; windowMs?: number; hangupOnMachine?: boolean };
 };
 
 export type ProviderConfig = {

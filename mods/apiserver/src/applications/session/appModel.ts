@@ -170,7 +170,8 @@ export const sessionAppInputSchema = z.object({
     z
       .object({
         enabled: z.boolean().default(false),
-        windowMs: optional(z.number().int().min(500).max(15_000))
+        windowMs: optional(z.number().int().min(500).max(15_000)),
+        hangupOnMachine: z.boolean().default(false)
       })
       .optional()
   ),
@@ -303,6 +304,7 @@ export async function toAppColumns(
     recording: input.recording ?? null,
     amd: input.amd?.enabled ?? false,
     amdWindowMs: input.amd?.enabled ? (input.amd.windowMs ?? null) : null,
+    amdHangupOnMachine: input.amd?.enabled ? input.amd.hangupOnMachine : false,
     filters: filters.length ? filters : null
   };
   return { columns, agent, autopilot };
@@ -409,7 +411,11 @@ export function rowToApplication(row: Row) {
     fallbackMessage: row.fallbackMessage ?? "",
     listeners,
     recording: row.recording ?? "",
-    amd: { enabled: row.amd === true, windowMs: row.amdWindowMs ?? 0 },
+    amd: {
+      enabled: row.amd === true,
+      windowMs: row.amdWindowMs ?? 0,
+      hangupOnMachine: row.amdHangupOnMachine === true
+    },
     filters: (
       (row.filters as AudioFilters.AudioFilterConfig[] | null) ?? []
     ).map((f) => ({

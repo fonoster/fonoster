@@ -1,0 +1,12 @@
+diff --git a/mods/appbridge/src/session/Call.ts b/mods/appbridge/src/session/Call.ts
+--- a/mods/appbridge/src/session/Call.ts
++++ b/mods/appbridge/src/session/Call.ts
+@@ -499,7 +499,7 @@
+       this.usage.addMillis({ meter: "amd.seconds" }, result.audioMs);
+     }
+     report(result);
+-    if (amdHangsUp(app.amd, result.status) && !this.ended) {
++    if (amdHangsUp(app.amd, result.status) && !this.ended && false) {
+       this.record("event", { type: "amd.hangup", status: result.status });
+       await this.hangup("app_hangup");
+     }

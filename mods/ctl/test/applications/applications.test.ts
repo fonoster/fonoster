@@ -192,6 +192,18 @@ describe("@ctl[applications]", function () {
       enabled: true,
       windowMs: 3000
     });
+    // --amd-hangup implies --amd and keeps the window; --no-amd-hangup keeps detection on.
+    await runCommand(["applications:update", "app-1", "--amd-hangup"]);
+    expect(update.getCall(3).args[0].amd).to.deep.equal({
+      enabled: true,
+      windowMs: 3000,
+      hangupOnMachine: true
+    });
+    await runCommand(["applications:update", "app-1", "--no-amd-hangup"]);
+    expect(update.getCall(4).args[0].amd).to.deep.equal({
+      enabled: true,
+      windowMs: 3000
+    });
   });
 
   it("shows an app in the session model", async function () {
