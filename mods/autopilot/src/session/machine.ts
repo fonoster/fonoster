@@ -38,6 +38,7 @@ export const autopilotMachine = setup({
   actions: {
     greet: ({ context }) => void context.agent.greet(),
     armIdle: ({ context }) => context.agent.armIdle(),
+    resumeIdle: ({ context }) => context.agent.resumeIdle(),
     disarmIdle: ({ context }) => context.agent.disarmIdle(),
     sayIdle: ({ context }) => void context.agent.sayIdle(),
     prepare: ({ context, event }) =>
@@ -84,8 +85,8 @@ export const autopilotMachine = setup({
         TURN_LIKELY_ENDED: { actions: "prepare" },
         TURN_RESUMED: { actions: "resumed" },
         TURN_ENDED: "thinking",
-        // A turn with no words: the idle clock (stopped when the caller started) runs again.
-        TURN_EMPTY: { actions: "armIdle" },
+        // A turn with no words: the idle clock runs again if words had stopped it.
+        TURN_EMPTY: { actions: "resumeIdle" },
         IDLE: [
           { guard: "idleExhausted", target: "ending" },
           { target: "announcing", actions: "sayIdle" }

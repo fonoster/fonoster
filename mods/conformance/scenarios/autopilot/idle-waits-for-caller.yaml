@@ -25,11 +25,12 @@ steps:
         - { id: 1, side: inbound, kind: audio, codec: pcm16 }
         - { id: 2, side: outbound, kind: audio, codec: pcm16 }
       speech: { voice: fonoster/default, language: en-US }
-  # The caller starts talking before the idle timeout and keeps talking past it.
+  # The caller starts talking before the idle timeout and keeps saying words past it.
   - send: { type: turn.user_started }
+  - send: { type: transcript.partial, text: "Well I was", language: en-US }
   - expect_none: { type: speak, text: "Are you still there?" }
     for_ms: 700
-  # The turn ends with no words: the clock runs again from there.
+  # The turn ends with no words after all: the clock runs again from there.
   - send: { type: turn.ended, text: "", language: en-US, confidence: 0, durationMs: 900, abandoned: true }
     label: empty
   - expect: { type: speak, text: "Are you still there?" }

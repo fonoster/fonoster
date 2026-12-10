@@ -67,6 +67,8 @@ export type SpokenSource = "greeting" | "reply" | "idle" | "error";
 export type AgentEvent =
   | { type: "TURN_USER_STARTED" }
   | { type: "TURN_LIKELY_ENDED"; text: string }
+  // The caller's turn has words (a partial transcript): only then does it hold the idle clock.
+  | { type: "TURN_WORDS" }
   | { type: "TURN_RESUMED" }
   | { type: "TURN_ENDED"; text: string }
   /** A turn ended with no words (line noise, an abandoned start): not an answer. */
@@ -204,14 +206,15 @@ export class Agent {
 
   // ---- lifecycle ----------------------------------------------------------------------
 
-  /** Greeting: subscribe to the estimate, send initial DTMF, speak the first message. */
+  /** Greeting: subscribe to the estimate and partials, send initial DTMF, speak the first message. */
   async greet() {
     this.maxTimer = setTimeout(
       () => this.send({ type: "MAX_DURATION" }),
       this.settings.maxSessionDuration
     );
     await this.safely(async () => {
-      await this.session.subscribe(["turn.estimate"]);
+      // Partials tell the idle clock that the caller is saying words, not making noise.
+      await this.session.subscribe(["turn.estimate", "transcript.partial"]);
       // AppBridge's Pacing policy owns turn timing; Autopilot only tells it how patient to be.
       // Recognition hints (names, brands) add to the app's defaults at AppBridge (VO-B3).
       const hints = this.settings.hints?.length
@@ -251,30 +254,40 @@ export class Agent {
   // ---- idle -------------------------------------------------------------------------
 
   /**
-   * Every session turn event passes here before the machine sees it: the caller's open turn stops
-   * the idle clock in any state, so an idle message never lands while the caller is talking.
+   * Every session turn event passes here before the machine sees it. A turn holds the idle clock,
+   * in any state, only once it has words, so an idle message never lands on a caller who is
+   * talking, while noise (a TV, hold music, line clicks) never keeps a silent call open.
    */
   observe(event: AgentEvent) {
-    if (event.type === "TURN_USER_STARTED") {
+    const words =
+      event.type === "TURN_WORDS" ||
+      (event.type === "TURN_LIKELY_ENDED" && event.text.trim() !== "");
+    if (words) {
       this.callerSpeaking = true;
-      clearTimeout(this.idleTimer);
+      this.disarmIdle();
     } else if (event.type === "TURN_ENDED" || event.type === "TURN_EMPTY") {
       this.callerSpeaking = false;
     }
   }
 
   armIdle() {
-    clearTimeout(this.idleTimer);
+    this.disarmIdle();
     const idle = this.settings.idleOptions;
     if (idle && !this.callerSpeaking)
-      this.idleTimer = setTimeout(
-        () => this.send({ type: "IDLE" }),
-        idle.timeout
-      );
+      this.idleTimer = setTimeout(() => {
+        this.idleTimer = undefined;
+        this.send({ type: "IDLE" });
+      }, idle.timeout);
+  }
+
+  /** After a turn with no words: start the clock only if words stopped it; noise never restarts it. */
+  resumeIdle() {
+    if (this.idleTimer === undefined) this.armIdle();
   }
 
   disarmIdle() {
     clearTimeout(this.idleTimer);
+    this.idleTimer = undefined;
   }
 
   /** The next idle timeout ends the call (the goodbye counts as the last announcement). */

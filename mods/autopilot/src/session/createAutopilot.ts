@@ -110,6 +110,9 @@ function createSessionRunner(options: AutopilotOptions) {
       deliver({ type: "TURN_LIKELY_ENDED", text: e.text })
     );
     session.on("turn.resumed", () => deliver({ type: "TURN_RESUMED" }));
+    session.on("transcript.partial", (e) => {
+      if (e.text.trim()) deliver({ type: "TURN_WORDS" });
+    });
     // A turn with no words (line noise, an abandoned start) is not an answer: no reply, and the
     // idle count is kept, so a silent call still ends.
     session.on("turn.ended", (e) => {
