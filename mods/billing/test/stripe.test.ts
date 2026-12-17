@@ -42,6 +42,7 @@ import {
 } from "../src/stripe/webhooks";
 import { RecordedUsage } from "../src/usage";
 import { BillingTestDb, createBillingTestDb } from "./testDb";
+import { webhooksDelivered } from "./webhooksDelivered";
 
 // Billing kept in step with Stripe (add-billing-service group 5) against the Stripe fake, through
 // the official SDK, on a real Postgres (PERSISTENCE_TEST_DATABASE_URL); skipped without one.
@@ -93,7 +94,7 @@ describe("@billing stripe", function () {
   async function pump() {
     for (let i = 0; i < 20; i++) {
       const sent = await runOutboxOnce(deps());
-      await new Promise((r) => setTimeout(r, 30));
+      await webhooksDelivered(fake);
       const applied = await applyEventsOnce(deps());
       if (!sent && !applied) return;
     }
