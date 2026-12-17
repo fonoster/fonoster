@@ -53,7 +53,7 @@ services:
       start_period: 60s
 
   roomr:
-    image: fonoster/roomr:0.5.0@sha256:53b3093f0e3ed6bd692e7597aef32e3c1cfc31e0a1d348569e9cdb10c30bc359   # ops/bundle/compose.yaml
+    image: fonoster/roomr:0.5.1@sha256:0f691bab68a6d70d38ec6ac28ee44d8d7e27f7f9ef53986c33f407425b7054d9   # ops/bundle/compose.yaml
     network_mode: host
     restart: "no"
     cpuset: "2-5"

@@ -143,7 +143,7 @@ services:
   # The Roomr node: config/roomr.yaml. Released from fonoster/roomr and pinned by digest; the pin
   # moves with @fonoster/roomr in mods/conformance (the QA gate checks they match).
   roomr:
-    image: fonoster/roomr:0.5.0@sha256:53b3093f0e3ed6bd692e7597aef32e3c1cfc31e0a1d348569e9cdb10c30bc359
+    image: fonoster/roomr:0.5.1@sha256:0f691bab68a6d70d38ec6ac28ee44d8d7e27f7f9ef53986c33f407425b7054d9
     restart: unless-stopped
     # SIGTERM drains: the node unregisters, publishes node.down and exits when its rooms end or
     # drainWait (config/roomr.yaml, 10m) runs out; the grace period is a little longer.
