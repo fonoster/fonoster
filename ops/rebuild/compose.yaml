@@ -24,7 +24,7 @@ services:
 
   # Roomr is released from fonoster/roomr: the bundle's pinned image, not built here.
   roomr:
-    image: fonoster/roomr:0.5.0@sha256:53b3093f0e3ed6bd692e7597aef32e3c1cfc31e0a1d348569e9cdb10c30bc359
+    image: fonoster/roomr:0.5.1@sha256:0f691bab68a6d70d38ec6ac28ee44d8d7e27f7f9ef53986c33f407425b7054d9
 
   appbridge:
     build:
@@ -185,7 +185,7 @@ services:
   # ---- profile `tools`: the SIP caller bot (fonoster/roomr's cmd/sipcaller), HTTP on RB_CALLER_PORT ----
   sipcaller:
     profiles: ["tools"]
-    image: fonoster/roomr:0.5.0@sha256:53b3093f0e3ed6bd692e7597aef32e3c1cfc31e0a1d348569e9cdb10c30bc359
+    image: fonoster/roomr:0.5.1@sha256:0f691bab68a6d70d38ec6ac28ee44d8d7e27f7f9ef53986c33f407425b7054d9
     entrypoint: ["/sipcaller"]
     command: ["-listen", "0.0.0.0:8080", "-host", "${SUBNET_PREFIX}.44"]
     restart: unless-stopped
