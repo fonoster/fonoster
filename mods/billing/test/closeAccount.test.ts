@@ -37,6 +37,7 @@ import { applyEventsOnce, webhookReceiver } from "../src/stripe/webhooks";
 import { createServer, Server } from "http";
 import { AddressInfo } from "net";
 import { BillingTestDb, createBillingTestDb } from "./testDb";
+import { webhooksDelivered } from "./webhooksDelivered";
 
 // Closing an owner's billing account before the owner is deleted (#1376): CloseAccount over gRPC,
 // against the Stripe fake through the official SDK, on a real Postgres
@@ -78,7 +79,7 @@ describe("@billing closeAccount", function () {
   async function pump() {
     for (let i = 0; i < 20; i++) {
       const sent = await runOutboxOnce(deps());
-      await new Promise((r) => setTimeout(r, 30));
+      await webhooksDelivered(fake);
       const applied = await applyEventsOnce(deps());
       if (!sent && !applied) return;
     }
