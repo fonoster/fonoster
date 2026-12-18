@@ -307,7 +307,7 @@ The SDK's `calls.createCall` against mocked gRPC-Web: CreateCall answers a ref, 
 
 The SDK's `calls.createCall` against mocked gRPC-Web, as in DSH-068; the test decodes the serialized `CreateCall` request's metadata Struct.
 
-**Pass.** With `name=Juan Pérez` and `amount=15000` in Parameters, the serialized `CreateCall` request's metadata decodes to `{ name: "Juan Pérez", amount: "15000" }`; with a line that is not `name=value`, no `CreateCall` is sent and "Write each parameter as name=value." shows. **Fail.** No metadata, a value sent as anything but text, or a call placed on a bad line.
+**Pass.** With the Parameters rows `name` = `Juan Pérez` and `amount` = `15000`, the serialized `CreateCall` request's metadata decodes to `{ name: "Juan Pérez", amount: "15000" }`; with a row that has a value and no name, no `CreateCall` is sent and "Give this parameter a name." shows. **Fail.** No metadata, a value sent as anything but text, or a call placed with a bad row.
 
 ### DSH-069 A test call naming another workspace's app is refused
 

@@ -121,20 +121,26 @@ export function testCallError(error: unknown): string {
   return errorMessage(error);
 }
 
+/** One Parameters row as typed. */
+export type ParameterRow = { name: string; value: string };
+
 /**
- * The Parameters box as CreateCall's metadata: one name=value per line, split on the first "=",
- * both sides trimmed, blank lines skipped, the last value of a repeated name kept. Values stay text.
+ * The Parameters rows as CreateCall's metadata: names and values trimmed, empty rows skipped,
+ * values kept as text. A row with a value and no name, or a name an earlier row used, is an error
+ * keyed by its index.
  */
 export function readParameters(
-  text: string
-): { parameters: Record<string, string> } | { error: true } {
+  rows: ParameterRow[]
+): { parameters: Record<string, string> } | { errors: Record<number, string> } {
   const parameters: Record<string, string> = {};
-  for (const line of text.split("\n")) {
-    if (!line.trim()) continue;
-    const at = line.indexOf("=");
-    const name = at === -1 ? "" : line.slice(0, at).trim();
-    if (!name) return { error: true };
-    parameters[name] = line.slice(at + 1).trim();
-  }
-  return { parameters };
+  const errors: Record<number, string> = {};
+  rows.forEach((row, i) => {
+    const name = row.name.trim();
+    const value = row.value.trim();
+    if (!name && !value) return;
+    if (!name) errors[i] = "Give this parameter a name.";
+    else if (name in parameters) errors[i] = "This name is already used.";
+    else parameters[name] = value;
+  });
+  return Object.keys(errors).length ? { errors } : { parameters };
 }

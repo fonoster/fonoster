@@ -294,17 +294,19 @@ test("[DSH-070] call parameters reach the app as the CreateCall request's metada
   const drawer = await openTestCall(page, ROUTED);
   await drawer.getByLabel("Number to call").fill("+15551234567");
   await drawer.getByRole("button", { name: "Parameters" }).click();
-  const box = drawer.getByRole("textbox", { name: "Parameters" });
+  const add = drawer.getByRole("button", { name: "+ Add parameter" });
+  await add.click();
+  await add.click();
+  await drawer.getByLabel("Parameter 1 name").fill("name");
+  await drawer.getByLabel("Parameter 1 value").fill("Juan Pérez");
+  await drawer.getByLabel("Parameter 2 value").fill("15000");
 
-  // Not name=value: no call, and the message.
-  await box.fill("name=Juan Pérez\n15000");
+  // A value with no name: no call, and the message.
   await drawer.getByRole("button", { name: "Call" }).click();
-  await expect(
-    drawer.getByText("Write each parameter as name=value.")
-  ).toBeVisible();
+  await expect(drawer.getByText("Give this parameter a name.")).toBeVisible();
   expect(api.callsTo("Calls/CreateCall")).toHaveLength(0);
 
-  await box.fill("name=Juan Pérez\namount=15000");
+  await drawer.getByLabel("Parameter 2 name").fill("amount");
   await drawer.getByRole("button", { name: "Call" }).click();
   await expect(drawer.getByText("Busy", { exact: true })).toBeVisible();
   const sent = api.callsTo("Calls/CreateCall");
@@ -314,7 +316,5 @@ test("[DSH-070] call parameters reach the app as the CreateCall request's metada
       .getMetadata()
       ?.toJavaScript()
   ).toEqual({ name: "Juan Pérez", amount: "15000" });
-  await expect(
-    drawer.getByText("Write each parameter as name=value.")
-  ).toHaveCount(0);
+  await expect(drawer.getByText("Give this parameter a name.")).toHaveCount(0);
 });

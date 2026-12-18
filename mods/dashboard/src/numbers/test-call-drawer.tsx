@@ -17,8 +17,16 @@
  * limitations under the License.
  */
 import type { INumber } from "@fonoster/types";
-import { ChevronRight, Lock, Phone, PhoneMissed, PhoneOff } from "lucide-react";
+import {
+  ChevronRight,
+  Lock,
+  Phone,
+  PhoneMissed,
+  PhoneOff,
+  Trash2
+} from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { PanelAction } from "~/agents/parts";
 import { CALLS_PAUSED } from "~/billing/calls-paused";
 import { useCallsPaused } from "~/billing/calls-paused.service";
 import { Alert } from "~/components/ui/alert";
@@ -26,7 +34,6 @@ import { Button } from "~/components/ui/button";
 import { Field } from "~/components/ui/field";
 import { Input } from "~/components/ui/input";
 import { Sheet, SheetContent } from "~/components/ui/sheet";
-import { Textarea } from "~/components/ui/textarea";
 import { cn } from "~/lib/utils";
 import { formatNumber } from "./routing";
 import {
@@ -36,6 +43,7 @@ import {
   testCallError,
   toE164,
   VIEWS,
+  type ParameterRow,
   type TestCallStatus
 } from "./test-call";
 import { useTestCall } from "./use-test-call";
@@ -87,9 +95,9 @@ function TestCall({
   const { paused, refresh } = useCallsPaused();
   const [to, setTo] = useState("");
   const [invalid, setInvalid] = useState(false);
-  const [parameters, setParameters] = useState("");
+  const [rows, setRows] = useState<Row[]>([]);
   const [parametersOpen, setParametersOpen] = useState(false);
-  const [badParameters, setBadParameters] = useState(false);
+  const [rowErrors, setRowErrors] = useState<Record<number, string>>({});
   const alertRef = useRef<HTMLDivElement>(null);
   const noteId = useId();
   const alertId = useId();
@@ -105,9 +113,16 @@ function TestCall({
     if (call.live || paused) return;
     const e164 = toE164(to);
     setInvalid(!e164);
-    const read = readParameters(parameters);
-    const bad = "error" in read;
-    setBadParameters(bad);
+    const read = readParameters(rows);
+    const bad = "errors" in read;
+    // Keyed by row, so a message stays on its row when another is removed.
+    setRowErrors(
+      bad
+        ? Object.fromEntries(
+            Object.entries(read.errors).map(([i, m]) => [rows[+i].key, m])
+          )
+        : {}
+    );
     if (bad) setParametersOpen(true);
     if (!e164 || bad || !number.appRef) return;
     const metadata = Object.keys(read.parameters).length
@@ -195,11 +210,11 @@ function TestCall({
           )}
         </Field>
         <Parameters
-          value={parameters}
-          onChange={setParameters}
+          rows={rows}
+          onRowsChange={setRows}
           open={parametersOpen}
           onOpenChange={setParametersOpen}
-          invalid={badParameters}
+          errors={rowErrors}
           readOnly={call.live}
         />
         {call.status !== "idle" && <CallStatus {...call} />}
@@ -219,69 +234,170 @@ function TestCall({
   );
 }
 
-/** Call parameters, sent as CreateCall's metadata. Closed each time the drawer opens. */
+type Row = ParameterRow & { key: number };
+
+/** Call parameters, sent as CreateCall's metadata. Closed and empty each time the drawer opens. */
 function Parameters({
-  value,
-  onChange,
+  rows,
+  onRowsChange,
   open,
   onOpenChange,
-  invalid,
+  errors,
   readOnly
 }: {
-  value: string;
-  onChange: (value: string) => void;
+  rows: Row[];
+  onRowsChange: (rows: Row[]) => void;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  invalid: boolean;
+  /** Messages by row key. */
+  errors: Record<number, string>;
   readOnly: boolean;
 }) {
   const id = useId();
-  const hintId = `${id}-hint`;
-  const errorId = `${id}-error`;
+  const nextKey = useRef(0);
+  // The row "+ Add parameter" just added: its Name takes focus once it renders.
+  const focusKey = useRef<number | undefined>(undefined);
+  const names = useRef(new Map<number, HTMLInputElement>());
+
+  useEffect(() => {
+    if (focusKey.current === undefined) return;
+    names.current.get(focusKey.current)?.focus();
+    focusKey.current = undefined;
+  }, [rows]);
+
+  const add = () => {
+    const key = nextKey.current++;
+    focusKey.current = key;
+    onRowsChange([...rows, { key, name: "", value: "" }]);
+  };
+  const update = (key: number, change: Partial<ParameterRow>) =>
+    onRowsChange(rows.map((r) => (r.key === key ? { ...r, ...change } : r)));
+  const remove = (key: number) =>
+    onRowsChange(rows.filter((r) => r.key !== key));
+  const field = cn(readOnly && "bg-muted text-muted-foreground");
+
   return (
     <div className="flex flex-col gap-2">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => onOpenChange(!open)}
-        className="flex w-fit cursor-pointer items-center gap-1.5 rounded-control font-display text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <ChevronRight
-          className={cn("size-3.5 transition-transform", open && "rotate-90")}
-          aria-hidden
-        />
-        Parameters
-      </button>
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => onOpenChange(!open)}
+          className="flex w-fit cursor-pointer items-center gap-1.5 rounded-control font-display text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <ChevronRight
+            className={cn("size-3.5 transition-transform", open && "rotate-90")}
+            aria-hidden
+          />
+          Parameters
+        </button>
+        {open && !readOnly && (
+          <PanelAction className="text-xs" onClick={add}>
+            + Add parameter
+          </PanelAction>
+        )}
+      </div>
       {open && (
         <div id={id} className="flex flex-col gap-2">
-          <p
-            id={hintId}
-            className="font-display text-[11px] text-text-secondary"
-          >
-            Sent to the app when the call starts. One per line, as name=value.
+          <p className="font-display text-[11px] text-text-secondary">
+            Sent to the app when the call starts, as text.
           </p>
-          <Textarea
-            aria-label="Parameters"
-            aria-describedby={invalid ? `${hintId} ${errorId}` : hintId}
-            aria-invalid={invalid}
-            value={value}
-            onChange={(event) => onChange(event.target.value)}
-            readOnly={readOnly}
-            spellCheck={false}
-            className={cn(
-              "font-mono",
-              readOnly && "bg-muted text-muted-foreground"
-            )}
-          />
-          {invalid && (
-            <p
-              id={errorId}
-              role="alert"
-              className="font-display text-[11px] text-destructive"
-            >
-              Write each parameter as name=value.
+          {rows.length === 0 ? (
+            <p className="font-display text-xs text-muted-foreground">
+              No parameters.
             </p>
+          ) : (
+            <div className="rounded-control border border-border">
+              <table
+                className="w-full text-left font-mono text-xs"
+                aria-label="Parameters"
+              >
+                <thead>
+                  <tr className="h-8 font-display text-[11px] uppercase text-muted-foreground">
+                    <th scope="col" className="w-36 px-3 font-normal">
+                      Name
+                    </th>
+                    <th scope="col" className="px-3 font-normal">
+                      Value
+                    </th>
+                    <th scope="col" className="w-10 px-3 font-normal">
+                      <span className="sr-only">Remove</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row, i) => {
+                    const error = errors[row.key];
+                    const errorId = `${id}-${row.key}-error`;
+                    return (
+                      <tr
+                        key={row.key}
+                        className="group border-t border-border align-top"
+                      >
+                        <td className="px-1.5 py-1">
+                          <Input
+                            ref={(el) => {
+                              if (el) names.current.set(row.key, el);
+                              else names.current.delete(row.key);
+                            }}
+                            aria-label={`Parameter ${i + 1} name`}
+                            aria-invalid={Boolean(error)}
+                            aria-describedby={error ? errorId : undefined}
+                            compact
+                            spellCheck={false}
+                            autoComplete="off"
+                            value={row.name}
+                            readOnly={readOnly}
+                            onChange={(e) =>
+                              update(row.key, { name: e.target.value })
+                            }
+                            className={field}
+                          />
+                          {error && (
+                            <p
+                              id={errorId}
+                              role="alert"
+                              className="pt-1 font-display text-[11px] text-destructive"
+                            >
+                              {error}
+                            </p>
+                          )}
+                        </td>
+                        <td className="px-1.5 py-1">
+                          <Input
+                            aria-label={`Parameter ${i + 1} value`}
+                            compact
+                            spellCheck={false}
+                            autoComplete="off"
+                            value={row.value}
+                            readOnly={readOnly}
+                            onChange={(e) =>
+                              update(row.key, { value: e.target.value })
+                            }
+                            className={field}
+                          />
+                        </td>
+                        <td className="px-1.5 py-1">
+                          {!readOnly && (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              className="size-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                              aria-label={`Remove parameter ${i + 1}`}
+                              onClick={() => remove(row.key)}
+                            >
+                              <Trash2 className="size-3.5" aria-hidden />
+                            </Button>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       )}
