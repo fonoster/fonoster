@@ -274,6 +274,46 @@ describe("@sipnet[sipnet/linkTwilio]", function () {
     );
   });
 
+  it("creates a new trunk with rewriteFromWithNumber on, so From carries the caller's number", async function () {
+    // Arrange
+    const { trunks, invoke } = await setup();
+
+    // Act
+    await invoke();
+
+    // Assert
+    expect(trunks.createTrunk).to.have.been.calledOnceWith(
+      sinon.match({ rewriteFromWithNumber: true })
+    );
+  });
+
+  it("sends no rewriteFromWithNumber to a trunk from an earlier link", async function () {
+    // Arrange
+    const { trunks, invoke } = await setup({
+      trunks: [
+        {
+          ref: "trunk-earlier",
+          name: "Twilio Trunk",
+          inboundUri: INBOUND_URI,
+          sendRegister: false,
+          rewriteFromWithNumber: false,
+          uris: [TLS_URI],
+          extended: owned
+        }
+      ]
+    });
+
+    // Act
+    await invoke();
+
+    // Assert
+    expect(trunks.createTrunk).to.not.have.been.called;
+    expect(trunks.updateTrunk).to.have.been.calledOnce;
+    expect(trunks.updateTrunk.firstCall.args[0]).to.not.have.property(
+      "rewriteFromWithNumber"
+    );
+  });
+
   it("moves a trunk an earlier link made from UDP 5060 to TLS 5061 and keeps its ref (Secure Trunking)", async function () {
     // Arrange
     const { trunks, credentials, invoke } = await setup({

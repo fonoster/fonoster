@@ -1126,3 +1126,15 @@ sipnet's CreateAgent handler built with a key Routr 3 doesn't hold.
 A Number on a Trunk routed to an app, and an Agent on a Domain, through each client against Routr 3.
 
 **Pass.** After an update with only a new name, get returns the Trunk and the app; after `trunkRef: ""` and `appRef: ""`, get returns no Trunk, no `appRef` and no `agentAor`; after `domainRef: ""`, the Agent has no Domain. **Fail.** A rename drops a ref, or an empty ref leaves the old one.
+
+### API-085 A new Trunk has rewriteFromWithNumber on unless the request says no
+
+- **Spec:** management-api / A new Trunk presents the caller's number in From / On unless the request says no
+- **Priority:** P0
+- **Proof:** Drop the default in sipnet's `createTrunk` (`sipnet/src/trunks/operations.ts`); Routr stores its own default, the first get returns `false` and the test goes red.
+- **Fault:** faults/API-085.patch
+- **Test:** mods/conformance/test/api/numberMatching.api.ts
+
+A Trunk created without `rewriteFromWithNumber` and one created with `false`, through each client, against Routr 3.
+
+**Pass.** Get returns `rewriteFromWithNumber: true` for the Trunk created without the field. For the one created with `false`: `false` after the create and after an update that only renames it, `true` after an update with `true`, and `false` again after an update with `false`. **Fail.** The first Trunk comes back `false`, a rename changes the value, or an update with `true` or `false` doesn't set it.

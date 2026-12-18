@@ -24,10 +24,15 @@ import { AuthenticatedCommand } from "../../../AuthenticatedCommand";
 import errorHandler from "../../../errorHandler";
 import { askNumberFormats } from "../../../utils/numberFormatQuestions";
 import { refChange } from "../../../utils/refChange";
+import { rewriteFromWithNumberOf, trunkFlags } from "../../../utils/trunkFlags";
 
 export default class Update extends AuthenticatedCommand<typeof Update> {
   static override readonly description = "modify the configuration of a Trunk";
-  static override readonly examples = ["<%= config.bin %> <%= command.id %>"];
+  static override readonly examples = [
+    "<%= config.bin %> <%= command.id %> <ref>",
+    "<%= config.bin %> <%= command.id %> <ref> --rewrite-from-with-number"
+  ];
+  static override readonly flags = trunkFlags;
   static override readonly args = {
     ref: Args.string({ description: "the Trunk to update", required: true })
   };
@@ -37,7 +42,7 @@ export default class Update extends AuthenticatedCommand<typeof Update> {
     this.log("Press ^C at any time to quit.");
     this.log("(The previous outbound values will be lost.)");
 
-    const { args } = await this.parse(Update);
+    const { args, flags } = await this.parse(Update);
     const { ref } = args;
     const client = await this.createSdkClient();
     const trunks = new SDK.Trunks(client);
@@ -166,7 +171,8 @@ export default class Update extends AuthenticatedCommand<typeof Update> {
               )
             }
           : {}),
-        ...numberFormats
+        ...numberFormats,
+        ...rewriteFromWithNumberOf(flags)
       } as unknown as UpdateTrunkRequest);
 
       this.log("Done!");

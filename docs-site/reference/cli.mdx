@@ -235,10 +235,10 @@ See [Numbers and routing](/telephony/numbers), [Link a Twilio number](/telephony
 
 | Command | What it does |
 | --- | --- |
-| `sipnet:trunks:create` | Adds a trunk. Asks for a friendly name, the inbound URI, an access control list and, if you need one, the outbound URI (credentials, host, port, transport, user), then the called and caller number formats and, after E.164 without +, National or International, a prefix (digits, `*` and `#`). |
+| `sipnet:trunks:create` | Adds a trunk. Asks for a friendly name, the inbound URI, an access control list and, if you need one, the outbound URI (credentials, host, port, transport, user), then the called and caller number formats and, after E.164 without +, National or International, a prefix (digits, `*` and `#`). Flag: `--no-rewrite-from-with-number` creates the trunk without your number in the From header of outbound calls (a new trunk has it on). |
 | `sipnet:trunks:list` | Lists the trunks. Flag: `--page-size`, `-s` (default `1000`). |
 | `sipnet:trunks:get <ref>` | Shows a trunk. |
-| `sipnet:trunks:update <ref>` | Changes a trunk. Asks for the same values as create, plus inbound credentials. |
+| `sipnet:trunks:update <ref>` | Changes a trunk. Asks for the same values as create, plus inbound credentials. Flags: `--rewrite-from-with-number` and `--no-rewrite-from-with-number` turn your number in the From header of outbound calls on or off; without either, the trunk keeps its value. |
 | `sipnet:trunks:delete <ref>` | Deletes a trunk. |
 
 See [Connect a SIP trunk](/telephony/trunks).

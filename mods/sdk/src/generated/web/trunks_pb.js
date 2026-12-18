@@ -671,7 +671,8 @@ urisList: jspb.Message.toObjectList(msg.getUrisList(),
 calledNumberFormat: jspb.Message.getFieldWithDefault(msg, 11, 0),
 calledNumberPrefix: jspb.Message.getFieldWithDefault(msg, 12, ""),
 callerNumberFormat: jspb.Message.getFieldWithDefault(msg, 13, 0),
-callerNumberPrefix: jspb.Message.getFieldWithDefault(msg, 14, "")
+callerNumberPrefix: jspb.Message.getFieldWithDefault(msg, 14, ""),
+rewriteFromWithNumber: jspb.Message.getBooleanFieldWithDefault(msg, 15, false)
   };
 
   if (includeInstance) {
@@ -767,6 +768,10 @@ proto.fonoster.trunks.v1beta2.Trunk.deserializeBinaryFromReader = function(msg, 
     case 14:
       var value = /** @type {string} */ (reader.readString());
       msg.setCallerNumberPrefix(value);
+      break;
+    case 15:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRewriteFromWithNumber(value);
       break;
     default:
       reader.skipField();
@@ -896,6 +901,13 @@ proto.fonoster.trunks.v1beta2.Trunk.serializeBinaryToWriter = function(message, 
   if (f.length > 0) {
     writer.writeString(
       14,
+      f
+    );
+  }
+  f = message.getRewriteFromWithNumber();
+  if (f) {
+    writer.writeBool(
+      15,
       f
     );
   }
@@ -1686,6 +1698,24 @@ proto.fonoster.trunks.v1beta2.Trunk.prototype.setCallerNumberPrefix = function(v
 };
 
 
+/**
+ * optional bool rewrite_from_with_number = 15;
+ * @return {boolean}
+ */
+proto.fonoster.trunks.v1beta2.Trunk.prototype.getRewriteFromWithNumber = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 15, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.fonoster.trunks.v1beta2.Trunk} returns this
+ */
+proto.fonoster.trunks.v1beta2.Trunk.prototype.setRewriteFromWithNumber = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 15, value);
+};
+
+
 
 /**
  * List of repeated fields within this message type.
@@ -1736,7 +1766,8 @@ urisList: jspb.Message.toObjectList(msg.getUrisList(),
 calledNumberFormat: jspb.Message.getFieldWithDefault(msg, 8, 0),
 calledNumberPrefix: jspb.Message.getFieldWithDefault(msg, 9, ""),
 callerNumberFormat: jspb.Message.getFieldWithDefault(msg, 10, 0),
-callerNumberPrefix: jspb.Message.getFieldWithDefault(msg, 11, "")
+callerNumberPrefix: jspb.Message.getFieldWithDefault(msg, 11, ""),
+rewriteFromWithNumber: (f = jspb.Message.getBooleanField(msg, 12)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -1817,6 +1848,10 @@ proto.fonoster.trunks.v1beta2.CreateTrunkRequest.deserializeBinaryFromReader = f
     case 11:
       var value = /** @type {string} */ (reader.readString());
       msg.setCallerNumberPrefix(value);
+      break;
+    case 12:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRewriteFromWithNumber(value);
       break;
     default:
       reader.skipField();
@@ -1922,6 +1957,13 @@ proto.fonoster.trunks.v1beta2.CreateTrunkRequest.serializeBinaryToWriter = funct
   if (f.length > 0) {
     writer.writeString(
       11,
+      f
+    );
+  }
+  f = /** @type {boolean} */ (jspb.Message.getField(message, 12));
+  if (f != null) {
+    writer.writeBool(
+      12,
       f
     );
   }
@@ -2146,6 +2188,42 @@ proto.fonoster.trunks.v1beta2.CreateTrunkRequest.prototype.setCallerNumberPrefix
 };
 
 
+/**
+ * optional bool rewrite_from_with_number = 12;
+ * @return {boolean}
+ */
+proto.fonoster.trunks.v1beta2.CreateTrunkRequest.prototype.getRewriteFromWithNumber = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 12, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.fonoster.trunks.v1beta2.CreateTrunkRequest} returns this
+ */
+proto.fonoster.trunks.v1beta2.CreateTrunkRequest.prototype.setRewriteFromWithNumber = function(value) {
+  return jspb.Message.setField(this, 12, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.fonoster.trunks.v1beta2.CreateTrunkRequest} returns this
+ */
+proto.fonoster.trunks.v1beta2.CreateTrunkRequest.prototype.clearRewriteFromWithNumber = function() {
+  return jspb.Message.setField(this, 12, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.fonoster.trunks.v1beta2.CreateTrunkRequest.prototype.hasRewriteFromWithNumber = function() {
+  return jspb.Message.getField(this, 12) != null;
+};
+
+
 
 
 
@@ -2327,7 +2405,8 @@ urisList: jspb.Message.toObjectList(msg.getUrisList(),
 calledNumberFormat: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f,
 calledNumberPrefix: (f = jspb.Message.getField(msg, 10)) == null ? undefined : f,
 callerNumberFormat: (f = jspb.Message.getField(msg, 11)) == null ? undefined : f,
-callerNumberPrefix: (f = jspb.Message.getField(msg, 12)) == null ? undefined : f
+callerNumberPrefix: (f = jspb.Message.getField(msg, 12)) == null ? undefined : f,
+rewriteFromWithNumber: (f = jspb.Message.getBooleanField(msg, 13)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -2412,6 +2491,10 @@ proto.fonoster.trunks.v1beta2.UpdateTrunkRequest.deserializeBinaryFromReader = f
     case 12:
       var value = /** @type {string} */ (reader.readString());
       msg.setCallerNumberPrefix(value);
+      break;
+    case 13:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRewriteFromWithNumber(value);
       break;
     default:
       reader.skipField();
@@ -2524,6 +2607,13 @@ proto.fonoster.trunks.v1beta2.UpdateTrunkRequest.serializeBinaryToWriter = funct
   if (f != null) {
     writer.writeString(
       12,
+      f
+    );
+  }
+  f = /** @type {boolean} */ (jspb.Message.getField(message, 13));
+  if (f != null) {
+    writer.writeBool(
+      13,
       f
     );
   }
@@ -2889,6 +2979,42 @@ proto.fonoster.trunks.v1beta2.UpdateTrunkRequest.prototype.clearCallerNumberPref
  */
 proto.fonoster.trunks.v1beta2.UpdateTrunkRequest.prototype.hasCallerNumberPrefix = function() {
   return jspb.Message.getField(this, 12) != null;
+};
+
+
+/**
+ * optional bool rewrite_from_with_number = 13;
+ * @return {boolean}
+ */
+proto.fonoster.trunks.v1beta2.UpdateTrunkRequest.prototype.getRewriteFromWithNumber = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 13, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.fonoster.trunks.v1beta2.UpdateTrunkRequest} returns this
+ */
+proto.fonoster.trunks.v1beta2.UpdateTrunkRequest.prototype.setRewriteFromWithNumber = function(value) {
+  return jspb.Message.setField(this, 13, value);
+};
+
+
+/**
+ * Clears the field making it undefined.
+ * @return {!proto.fonoster.trunks.v1beta2.UpdateTrunkRequest} returns this
+ */
+proto.fonoster.trunks.v1beta2.UpdateTrunkRequest.prototype.clearRewriteFromWithNumber = function() {
+  return jspb.Message.setField(this, 13, undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.fonoster.trunks.v1beta2.UpdateTrunkRequest.prototype.hasRewriteFromWithNumber = function() {
+  return jspb.Message.getField(this, 13) != null;
 };
 
 

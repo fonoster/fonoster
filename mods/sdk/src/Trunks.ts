@@ -145,6 +145,7 @@ class Trunks {
    * @param {string} request.calledNumberPrefix - Optional: 1 to 20 digits, * or #, with E164_WITHOUT_PLUS, NATIONAL or INTERNATIONAL
    * @param {NumberFormat} request.callerNumberFormat - Optional: as calledNumberFormat, for the caller number
    * @param {string} request.callerNumberPrefix - Optional: as calledNumberPrefix, for the caller number
+   * @param {boolean} request.rewriteFromWithNumber - Optional: put the caller's number in the From header of outbound calls. On when left out; send false for a carrier that needs another From
    * @return {Promise<BaseApiObject>} - The response object that contains the reference to the created Trunk
    * @example
    * const trunks = new SDK.Trunks(client); // Existing client object
@@ -192,6 +193,11 @@ class Trunks {
       createTrunkRequest.addUris(current);
     });
     setNumberFormats(createTrunkRequest, request);
+    // Sent only when given: left out, a new Trunk has it on and an update keeps the value
+    if (request.rewriteFromWithNumber !== undefined)
+      createTrunkRequest.setRewriteFromWithNumber(
+        request.rewriteFromWithNumber
+      );
 
     return new Promise((resolve, reject) => {
       client.createTrunk(
@@ -283,6 +289,7 @@ class Trunks {
    * @param {string} request.calledNumberPrefix - Optional: 1 to 20 digits, * or #, with E164_WITHOUT_PLUS, NATIONAL or INTERNATIONAL
    * @param {NumberFormat} request.callerNumberFormat - Optional: as calledNumberFormat, for the caller number
    * @param {string} request.callerNumberPrefix - Optional: as calledNumberPrefix, for the caller number
+   * @param {boolean} request.rewriteFromWithNumber - Optional: put the caller's number in the From header of outbound calls (true or false). Leave it out to keep the Trunk's value
    * @return {Promise<BaseApiObject>} - The response object that contains the reference to the updated Trunk
    * @example
    * const trunks = new SDK.Trunks(client); // Existing client object
@@ -336,6 +343,11 @@ class Trunks {
       updateTrunkRequest.addUris(current);
     });
     setNumberFormats(updateTrunkRequest, request);
+    // Sent only when given: left out, a new Trunk has it on and an update keeps the value
+    if (request.rewriteFromWithNumber !== undefined)
+      updateTrunkRequest.setRewriteFromWithNumber(
+        request.rewriteFromWithNumber
+      );
 
     return new Promise((resolve, reject) => {
       client.updateTrunk(
