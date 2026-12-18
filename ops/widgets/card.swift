@@ -4,7 +4,7 @@
 //
 // Input lines from menu.py --card: "\u{1D}ROLE\tTEXT" (text in a role), "| image=<base64 PNG> width=W
 // height=H" (logo, sparkline) and "---" (a section break). Anything else is ignored. The card is the
-// dropdown frame in designs/widget.nib (fill $bg, radius 14, padding 18/20, width 420, 1px $line
+// dropdown frame in designs/widget.nib (fill $bg, square corners, padding 18/20, width 420, 1px $line
 // border) with the fonts and colors of the menu. Exits 1 when there is nothing to draw or the file
 // can't be written. Built by install.sh (needs swiftc from the Xcode command line tools).
 import AppKit
@@ -99,7 +99,7 @@ rep.size = NSSize(width: width, height: height)
 NSGraphicsContext.saveGraphicsState()
 NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
 NSGraphicsContext.current?.imageInterpolation = .high
-let frame = NSBezierPath(roundedRect: NSRect(x: 0.5, y: 0.5, width: width - 1, height: height - 1), xRadius: 14, yRadius: 14)
+let frame = NSBezierPath(rect: NSRect(x: 0.5, y: 0.5, width: width - 1, height: height - 1))
 bg.setFill()
 frame.fill()
 lineColor.setStroke()
