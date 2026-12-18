@@ -265,7 +265,7 @@ async function placeTestCall(page: Page, api: GrpcWebMock) {
   return drawer;
 }
 
-test("[DSH-070] Hang up on a ringing call sends EndCall with its ref and shows Call ended", async ({
+test("[DSH-071] Hang up on a ringing call sends EndCall with its ref and shows Call ended", async ({
   page,
   api
 }) => {
@@ -299,7 +299,7 @@ test("[DSH-070] Hang up on a ringing call sends EndCall with its ref and shows C
   expect(endCallRefs(api)).toEqual(["call-1"]);
 });
 
-test("[DSH-070] Hang up on an answered call shows Call ended with the call time", async ({
+test("[DSH-071] Hang up on an answered call shows Call ended with the call time", async ({
   page,
   api
 }) => {
@@ -315,7 +315,7 @@ test("[DSH-070] Hang up on an answered call shows Call ended with the call time"
   expect(endCallRefs(api)).toEqual(["call-1"]);
 });
 
-test("[DSH-070] Hang up on a call already over shows Call ended; a failed one says so and can be retried", async ({
+test("[DSH-071] Hang up on a call already over shows Call ended; a failed one says so and can be retried", async ({
   page,
   api
 }) => {
@@ -349,7 +349,7 @@ test("[DSH-070] Hang up on a call already over shows Call ended; a failed one sa
   expect(endCallRefs(api)).toEqual(["call-1", "call-2", "call-2"]);
 });
 
-test("[DSH-070] closing the drawer mid-call sends EndCall once and returns focus to the row", async ({
+test("[DSH-071] closing the drawer mid-call sends EndCall once and returns focus to the row", async ({
   page,
   api
 }) => {
@@ -369,7 +369,7 @@ test("[DSH-070] closing the drawer mid-call sends EndCall once and returns focus
   expect(endCallRefs(api)).toEqual(["call-1"]);
 });
 
-test("[DSH-070] closing the drawer before CreateCall answers sends EndCall once the ref arrives", async ({
+test("[DSH-071] closing the drawer before CreateCall answers sends EndCall once the ref arrives", async ({
   page,
   api
 }) => {

@@ -386,5 +386,5 @@
   "API-084": "An empty ref clears, an absent one keeps",
   "APB-054": "Answering-machine detection hangs up on a machine when the app asks",
   "API-085": "A workspace ends its own live call, and only its own",
-  "DSH-070": "Hang up and closing the Test call drawer end the call"
+  "DSH-071": "Hang up and closing the Test call drawer end the call"
 }

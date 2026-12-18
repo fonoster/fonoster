@@ -309,14 +309,14 @@ The seed creates a second workspace of the same user, `Other`, with an app. The 
 
 **Pass.** The rewritten INVITE carried the Demo app's ref before the rewrite; the drawer shows Call failed and never Connected; within 90 s the `Other` app has one more call record with `failureReason: test_call_denied`. **Fail.** The call connects, the drawer shows another state, or no such record appears.
 
-### DSH-070 Hang up and closing the Test call drawer end the call
+### DSH-071 Hang up and closing the Test call drawer end the call
 
 - **Spec:** dashboard / Numbers have a test call / Hang up from the drawer
 - **Spec:** dashboard / Numbers have a test call / Closing the drawer ends the call
 - **Priority:** P1
 - **Tier:** pr
 - **Proof:** Make Hang up only stop reading the stream (no `EndCall` in `hangUp` of `dashboard/src/numbers/use-test-call.ts`); the test must go red on the missing EndCall request.
-- **Fault:** faults/DSH-070.patch
+- **Fault:** faults/DSH-071.patch
 - **Test:** mods/dashboard/e2e/numbers.community.spec.ts
 
 The SDK's `calls.createCall` and `calls.endCall` against mocked gRPC-Web: CreateCall answers a ref, TrackCall streams statuses and stays open, EndCall answers OK, NOT_FOUND or UNAVAILABLE. The stack has no carrier that answers an outbound call, so this case is mocked.

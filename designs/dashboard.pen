@@ -122884,9 +122884,9 @@
                     },
                     {
                       "type": "text",
-                      "name": "Closing this panel doesn",
+                      "name": "Closing this panel ends the call.",
                       "fill": "$ui:--muted-foreground",
-                      "content": "Closing this panel doesn't end the call. Hang up the phone to end it.",
+                      "content": "Closing this panel ends the call.",
                       "fontFamily": "$ui:--font-secondary",
                       "fontSize": 12,
                       "fontWeight": "normal",
@@ -122900,6 +122900,52 @@
                 }
               ],
               "id": "L4221k"
+            },
+            {
+              "type": "frame",
+              "name": "Drawer footer",
+              "width": "fill_container",
+              "stroke": "$ui:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "padding": [
+                16,
+                24
+              ],
+              "justifyContent": "end",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "ref": "ui:ftEoU",
+                  "name": "Hang up",
+                  "descendants": {
+                    "ui:6KqSk": {
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "lEKk8r",
+                          "name": "phone-off",
+                          "x": 2,
+                          "y": 2,
+                          "width": 16,
+                          "height": 16,
+                          "icon": "phone-off",
+                          "library": "lucide",
+                          "fill": "$ui:--foreground"
+                        }
+                      ]
+                    },
+                    "ui:UQdcX": {
+                      "content": "Hang up"
+                    }
+                  },
+                  "id": "VGoxwQ"
+                }
+              ],
+              "id": "ZtfNzK"
             }
           ],
           "id": "st8Say"
@@ -124662,9 +124708,9 @@
                     },
                     {
                       "type": "text",
-                      "name": "Closing this panel doesn",
+                      "name": "Closing this panel ends the call.",
                       "fill": "$ui:--muted-foreground",
-                      "content": "Closing this panel doesn't end the call. Hang up the phone to end it.",
+                      "content": "Closing this panel ends the call.",
                       "fontFamily": "$ui:--font-secondary",
                       "fontSize": 12,
                       "fontWeight": "normal",
@@ -124678,6 +124724,52 @@
                 }
               ],
               "id": "DM6erQ"
+            },
+            {
+              "type": "frame",
+              "name": "Drawer footer",
+              "width": "fill_container",
+              "stroke": "$ui:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "padding": [
+                16,
+                24
+              ],
+              "justifyContent": "end",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "ref": "ui:ftEoU",
+                  "name": "Hang up",
+                  "descendants": {
+                    "ui:6KqSk": {
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "AOuRNG",
+                          "name": "phone-off",
+                          "x": 2,
+                          "y": 2,
+                          "width": 16,
+                          "height": 16,
+                          "icon": "phone-off",
+                          "library": "lucide",
+                          "fill": "$ui:--foreground"
+                        }
+                      ]
+                    },
+                    "ui:UQdcX": {
+                      "content": "Hang up"
+                    }
+                  },
+                  "id": "9oTLn6"
+                }
+              ],
+              "id": "m5f2Xk"
             }
           ],
           "id": "2TUbDJ"
@@ -129934,7 +130026,7 @@
       "x": 12320,
       "y": 9060,
       "width": 1440,
-      "content": "Test call (#1391). Row menu: Edit, Test call, Delete. Test call is enabled when the Number has an appRef (Agent or app); otherwise disabled with the reason as visible text. Nothing is sent.\n\nDrawer: title is the Number (mono), subtitle \"Test call. <Agent or app> answers the call.\" One field, one button. Focus starts in the field; Enter submits. Not E.164: field error, nothing sent.\n\nLive call (Calling…, Ringing…, Answered + timer): field read-only, no button, note \"Closing this panel doesn't end the call. Hang up the phone to end it.\" The status block is aria-live=\"polite\". Calling… uses the Ringing frame's layout.\n\nFinal states use the Ended/No answer layout, field editable, button \"Call again\":\n· stream ends after ANSWER → Call ended, duration\n· BUSY → Busy · The line was busy. Try again later.\n· ERROR → No answer · Nobody answered. Try again, or check the number.\n· FAILED → Call failed · The call couldn't be completed. Try again.\n· stream error → Can't show progress · The call may still be ringing. Check Calls for its result.\n\nCreateCall refused: error alert above the button (focus moves to it); typed number kept. trial_ended, insufficient_balance, concurrency_limit, RESOURCE_EXHAUSTED map to the copy in #1391.\n\nClosing the drawer stops reading the stream; it doesn't hang up. Focus returns to the row's Actions button.",
+      "content": "Test call (#1391). Row menu: Edit, Test call, Delete. Test call is enabled when the Number has an appRef (Agent or app); otherwise disabled with the reason as visible text. Nothing is sent.\n\nDrawer: title is the Number (mono), subtitle \"Test call. <Agent or app> answers the call.\" One field, one button (Call; Hang up while the call is live). Focus starts in the field; Enter submits. Not E.164: field error, nothing sent.\n\nLive call (Calling…, Ringing…, Answered + timer): field read-only, one button \"Hang up\" (destructive, phone-off icon; disabled until CreateCall returns the ref and while EndCall is in flight), note \"Closing this panel ends the call.\" The status block is aria-live=\"polite\". Calling… uses the Ringing frame's layout.\n\nFinal states use the Ended/No answer layout, field editable, button \"Call again\":\n· stream ends after ANSWER → Call ended, duration\n· BUSY → Busy · The line was busy. Try again later.\n· ERROR → No answer · Nobody answered. Try again, or check the number.\n· FAILED → Call failed · The call couldn't be completed. Try again.\n· stream error → Can't show progress · The call may still be ringing. Check Calls for its result.\n\nCreateCall refused: error alert above the button (focus moves to it); typed number kept. trial_ended, insufficient_balance, concurrency_limit, RESOURCE_EXHAUSTED map to the copy in #1391.\n\nHang up (#1476) sends EndCall once and shows Call ended (the duration only when the call was answered) with Call again; a status that streams afterwards changes nothing. EndCall NOT_FOUND also shows Call ended; any other error shows the error alert \"Couldn't end the call. Try again, or hang up the phone.\", keeps the call's view and enables Hang up again.\n\nClosing the drawer while the call is live ends the call too: it sends EndCall once without waiting (as soon as the ref arrives, when CreateCall hasn't answered yet). Closing with no live call sends nothing. Focus returns to the row's Actions button.",
       "id": "1a11Uh"
     },
     {
