@@ -30,7 +30,7 @@ export type TestCallStatus =
   | "failed"
   | "lost";
 
-/** The call is still going: the field is read-only and there is no button. */
+/** The call is still going: the field is read-only and the button is Hang up. */
 export const LIVE: TestCallStatus[] = ["calling", "ringing", "answered"];
 
 export const VIEWS: Record<

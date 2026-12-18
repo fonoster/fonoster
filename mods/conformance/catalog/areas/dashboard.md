@@ -309,6 +309,20 @@ The seed creates a second workspace of the same user, `Other`, with an app. The 
 
 **Pass.** The rewritten INVITE carried the Demo app's ref before the rewrite; the drawer shows Call failed and never Connected; within 90 s the `Other` app has one more call record with `failureReason: test_call_denied`. **Fail.** The call connects, the drawer shows another state, or no such record appears.
 
+### DSH-070 Hang up and closing the Test call drawer end the call
+
+- **Spec:** dashboard / Numbers have a test call / Hang up from the drawer
+- **Spec:** dashboard / Numbers have a test call / Closing the drawer ends the call
+- **Priority:** P1
+- **Tier:** pr
+- **Proof:** Make Hang up only stop reading the stream (no `EndCall` in `hangUp` of `dashboard/src/numbers/use-test-call.ts`); the test must go red on the missing EndCall request.
+- **Fault:** faults/DSH-070.patch
+- **Test:** mods/dashboard/e2e/numbers.community.spec.ts
+
+The SDK's `calls.createCall` and `calls.endCall` against mocked gRPC-Web: CreateCall answers a ref, TrackCall streams statuses and stays open, EndCall answers OK, NOT_FOUND or UNAVAILABLE. The stack has no carrier that answers an outbound call, so this case is mocked.
+
+**Pass.** Hang up on a ringing call and on an answered call sends EndCall with the call's ref and shows Call ended (the call time only for the answered one) and Call again, and a FAILED that streams afterwards changes nothing; NOT_FOUND shows Call ended; UNAVAILABLE shows "Couldn't end the call. Try again, or hang up the phone." and Hang up works again; closing the drawer mid-call sends EndCall once and returns focus to the row; closing before CreateCall answers sends EndCall once the ref arrives. **Fail.** No EndCall, a second one, Call failed after Hang up, or a drawer that keeps the call live.
+
 ### DSH-018 Create a trunk, refuse a taken inbound URI, and say what deleting it stops
 
 - **Spec:** dashboard / Trunks connect a carrier / Create a trunk

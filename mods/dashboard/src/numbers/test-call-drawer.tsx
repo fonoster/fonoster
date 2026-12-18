@@ -71,7 +71,7 @@ export function TestCallDrawer({
   );
 }
 
-/** Mounted while the drawer is open: closing it stops reading the call's stream. */
+/** Mounted while the drawer is open: closing it ends a live call. */
 function TestCall({
   number,
   appName,
@@ -88,6 +88,7 @@ function TestCall({
   const alertRef = useRef<HTMLDivElement>(null);
   const noteId = useId();
   const alertId = useId();
+  const hangUpAlertId = useId();
 
   useEffect(() => {
     if (call.error) alertRef.current?.focus();
@@ -120,8 +121,20 @@ function TestCall({
         target.focus();
       }}
       footer={
-        // No button while the call is live: there is no hang-up.
-        !call.live && (
+        call.live ? (
+          <>
+            <span />
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={!call.ref || call.hangingUp}
+              onClick={() => void call.hangUp()}
+              aria-describedby={call.hangUpFailed ? hangUpAlertId : undefined}
+            >
+              <PhoneOff aria-hidden /> Hang up
+            </Button>
+          </>
+        ) : (
           <>
             {paused && !call.error ? (
               <span id={noteId} className="text-sm text-muted-foreground">
@@ -183,9 +196,11 @@ function TestCall({
         </Field>
         {call.status !== "idle" && <CallStatus {...call} />}
         {call.live && (
-          <Alert variant="note">
-            Closing this panel doesn't end the call. Hang up the phone to end
-            it.
+          <Alert variant="note">Closing this panel ends the call.</Alert>
+        )}
+        {call.live && call.hangUpFailed && (
+          <Alert variant="error" id={hangUpAlertId}>
+            Couldn't end the call. Try again, or hang up the phone.
           </Alert>
         )}
         {call.error && (
@@ -227,7 +242,8 @@ function CallStatus({
   if (status === "idle") return null;
   const view = VIEWS[status];
   const Icon = ICONS[status] ?? Phone;
-  const timed = status === "answered" || status === "ended";
+  // A call ended before the answer has no call time.
+  const timed = status === "answered" || (status === "ended" && !!answeredAt);
 
   return (
     <section

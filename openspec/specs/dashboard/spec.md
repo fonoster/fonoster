@@ -451,9 +451,15 @@ that takes one E.164 number to call and places the call with `CreateCall` from t
 (no `tel:`), to that number, with the Number's `appRef`. The drawer SHALL show each TrackCall status
 in a polite live region: Calling…, Ringing…, Answered with a timer, then Call ended when the stream of
 an answered call closes, or Busy, No answer or Call failed. While the call is live the field SHALL
-be read-only, there SHALL be no button, and the drawer SHALL say that closing it doesn't end the call.
-A refused `CreateCall` SHALL show its reason in plain words, never a raw code. Closing the drawer
-SHALL only stop reading the status stream: it sends nothing, and focus returns to the row's actions.
+be read-only, the footer SHALL have one button, Hang up, and the drawer SHALL say "Closing this panel
+ends the call." Hang up SHALL send `EndCall` once with the call's ref; when it answers OK or
+NOT_FOUND the drawer SHALL stop reading the status stream and show Call ended, with the call time
+only when the call was answered, and Call again. When `EndCall` fails otherwise the drawer SHALL say
+"Couldn't end the call. Try again, or hang up the phone." and keep the call's view. A refused
+`CreateCall` SHALL show its reason in plain words, never a raw code. Closing the drawer while the
+call is live SHALL send `EndCall` once without waiting for the answer (as soon as `CreateCall`
+answers with the ref, when it hasn't yet); closing it when no call is live sends nothing. Focus
+returns to the row's actions.
 
 #### Scenario: Call from a routed number
 
@@ -470,6 +476,17 @@ SHALL only stop reading the status stream: it sends nothing, and focus returns t
 
 - **WHEN** TrackCall streams TRYING then BUSY, NOANSWER or FAILED and closes
 - **THEN** the drawer shows Busy, No answer or Call failed with what to do next, never Answered, and offers Call again
+
+#### Scenario: Hang up from the drawer
+
+- **WHEN** a test call is ringing or answered and the user presses Hang up
+- **THEN** `EndCall` is sent once with the ref `CreateCall` returned
+- **AND** the drawer shows Call ended, with the call time only when the call was answered, and Call again, whatever the stream sends next
+
+#### Scenario: Closing the drawer ends the call
+
+- **WHEN** a test call is live and the user closes the drawer
+- **THEN** `EndCall` is sent once with the call's ref and focus returns to the row's actions button
 
 #### Scenario: A number not routed to an Agent or app
 

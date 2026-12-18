@@ -1,0 +1,11 @@
+--- a/mods/dashboard/src/numbers/use-test-call.ts
++++ b/mods/dashboard/src/numbers/use-test-call.ts
+@@ -150,7 +150,7 @@
+     call.hangingUp = true;
+     setState((s) => ({ ...s, hangingUp: true, hangUpFailed: false }));
+     try {
+-      await endCall(call, call.ref);
++      call.done = true;
+     } catch (e) {
+       // NOT_FOUND: the call was already over.
+       if (grpcCode(e) !== GrpcCode.NOT_FOUND) {
