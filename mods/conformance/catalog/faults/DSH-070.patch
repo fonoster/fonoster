@@ -1,7 +1,7 @@
 diff --git a/mods/dashboard/src/numbers/test-call-drawer.tsx b/mods/dashboard/src/numbers/test-call-drawer.tsx
 --- a/mods/dashboard/src/numbers/test-call-drawer.tsx
 +++ b/mods/dashboard/src/numbers/test-call-drawer.tsx
-@@ -116,8 +116,7 @@ function TestCall({
+@@ -131,8 +131,7 @@ function TestCall({
      void call.start({
        from: fromNumber(number.telUrl),
        to: e164,
