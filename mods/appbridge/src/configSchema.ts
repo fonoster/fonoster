@@ -92,7 +92,8 @@ const app = z.object({
       z.boolean(),
       z.object({
         enabled: z.boolean().optional(),
-        windowMs: z.number().optional()
+        windowMs: z.number().optional(),
+        hangupOnMachine: z.boolean().optional()
       })
     ])
     .optional()

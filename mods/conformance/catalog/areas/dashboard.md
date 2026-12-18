@@ -296,6 +296,19 @@ The SDK's `calls.createCall` against mocked gRPC-Web: CreateCall answers a ref, 
 
 **Pass.** Test call to +15551234567 sends CreateCall with the Number's E.164, that destination and its appRef; the drawer shows Calling, Ringing, Answered, then Call ended when the stream closes; a refused CreateCall shows its mapped message (`insufficient_balance`: "Credits have run out. Calls are paused in this workspace."); a BUSY stream shows Busy; a SIP agent Number's Test call is disabled with its note. **Fail.** A wrong from/to/appRef, a drawer stuck on a status, Answered on an unanswered call, a raw error code, or an enabled Test call on a SIP agent Number.
 
+### DSH-070 Test call parameters reach the app as the call's metadata
+
+- **Spec:** dashboard / Numbers have a test call / Call parameters reach the app
+- **Priority:** P1
+- **Tier:** pr
+- **Proof:** Stop passing `metadata` from the drawer's `call.start`; the test must go red on the CreateCall request.
+- **Fault:** faults/DSH-070.patch
+- **Test:** mods/dashboard/e2e/numbers.community.spec.ts
+
+The SDK's `calls.createCall` against mocked gRPC-Web, as in DSH-068; the test decodes the serialized `CreateCall` request's metadata Struct.
+
+**Pass.** With the Parameters rows `name` = `Juan Pérez` and `amount` = `15000`, the serialized `CreateCall` request's metadata decodes to `{ name: "Juan Pérez", amount: "15000" }`; with a row that has a value and no name, no `CreateCall` is sent and "Give this parameter a name." shows. **Fail.** No metadata, a value sent as anything but text, or a call placed with a bad row.
+
 ### DSH-069 A test call naming another workspace's app is refused
 
 - **Spec:** talk-in-browser / Test tokens stay in their workspace / Another workspace's agent
@@ -308,6 +321,20 @@ The SDK's `calls.createCall` against mocked gRPC-Web: CreateCall answers a ref, 
 The seed creates a second workspace of the same user, `Other`, with an app. The browser signs in to the Demo workspace and calls its agent; the test rewrites the INVITE's `X-App-Ref` on the browser's WebSocket to the `Other` app's ref, so the token (Demo's) and the app (Other's) disagree. This is the call path through the real Routr 3, which removes `X-Connect-Token` unless `forwardConnectToken` is on (#1423).
 
 **Pass.** The rewritten INVITE carried the Demo app's ref before the rewrite; the drawer shows Call failed and never Connected; within 90 s the `Other` app has one more call record with `failureReason: test_call_denied`. **Fail.** The call connects, the drawer shows another state, or no such record appears.
+
+### DSH-071 Hang up and closing the Test call drawer end the call
+
+- **Spec:** dashboard / Numbers have a test call / Hang up from the drawer
+- **Spec:** dashboard / Numbers have a test call / Closing the drawer ends the call
+- **Priority:** P1
+- **Tier:** pr
+- **Proof:** Make Hang up only stop reading the stream (no `EndCall` in `hangUp` of `dashboard/src/numbers/use-test-call.ts`); the test must go red on the missing EndCall request.
+- **Fault:** faults/DSH-071.patch
+- **Test:** mods/dashboard/e2e/numbers.community.spec.ts
+
+The SDK's `calls.createCall` and `calls.endCall` against mocked gRPC-Web: CreateCall answers a ref, TrackCall streams statuses and stays open, EndCall answers OK, NOT_FOUND or UNAVAILABLE. The stack has no carrier that answers an outbound call, so this case is mocked.
+
+**Pass.** Hang up on a ringing call and on an answered call sends EndCall with the call's ref and shows Call ended (the call time only for the answered one) and Call again, and a FAILED that streams afterwards changes nothing; NOT_FOUND shows Call ended; UNAVAILABLE shows "Couldn't end the call. Try again, or hang up the phone." and Hang up works again; closing the drawer mid-call sends EndCall once and returns focus to the row; closing before CreateCall answers sends EndCall once the ref arrives. **Fail.** No EndCall, a second one, Call failed after Hang up, or a drawer that keeps the call live.
 
 ### DSH-018 Create a trunk, refuse a taken inbound URI, and say what deleting it stops
 

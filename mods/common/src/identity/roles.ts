@@ -81,6 +81,7 @@ const workspaceResourceAccess = [
   "/fonoster.secrets.v1beta2.Secrets/ListSecrets",
   "/fonoster.usage.v1beta2.Usage/GetUsage",
   "/fonoster.calls.v1beta2.Calls/CreateCall",
+  "/fonoster.calls.v1beta2.Calls/EndCall",
   "/fonoster.calls.v1beta2.Calls/ListCalls",
   "/fonoster.calls.v1beta2.Calls/GetCall",
   "/fonoster.calls.v1beta2.Calls/TrackCall",

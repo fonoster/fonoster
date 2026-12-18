@@ -42,6 +42,12 @@ New releases are listed newest first. For releases up to 0.27, see the
   numbers again to move them. See [Link a Twilio number](/telephony/link-twilio#what-linking-sets-up).
 - **Calls to a Twilio Elastic SIP trunk over TCP or TLS now end when either side hangs up**
   (Routr 3.1.2).
+- **Carriers now get an address they can reach on calls placed by an app**, so the callee's hang-up
+  arrives with carriers that use it (Routr 3.1.4).
+- **A SIP agent's login digest no longer leaves Fonoster during a call.** Some softphones repeat it
+  when they hang up (Routr 3.1.4).
+- **Calls stay up when a carrier moves the audio or renumbers its keypad tones mid-call.** Fonoster
+  used to refuse the change, and some carriers then hung up (Roomr 0.5.1).
 - **Recording is set only on the application, `off` or `on`.** `consent` and its prompt are gone,
   and there is no workspace or install default. Applications left on **Workspace default** are no
   longer recorded: set recording to on for each application that needs it. See

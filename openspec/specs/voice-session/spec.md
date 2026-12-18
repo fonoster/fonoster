@@ -273,7 +273,10 @@ AppBridge SHALL send exactly one `amd.result` per call to an app with answering-
 detection on (the app setting `amd`, with an optional window of caller audio, default 4 s), with
 `status` (`human`, `voicemail`, `ivr`, `machine` or `unknown`), `confidence`, `detector`, `audioMs`
 and, when detection could not run, `reason`. It SHALL be sent whether or not the app uses the Speech layer. AppBridge
-SHALL NOT act on the verdict: hanging up or leaving a message is the app's decision.
+SHALL NOT act on the verdict, except that an app with `amd.hangupOnMachine` SHALL have its call hung
+up right after `amd.result` when the status is `voicemail`, `machine` or `ivr`; the session then
+ends with `app_hangup` and the call record keeps `amd.hangup`. Any other choice (leaving a
+message, going on) is the app's decision.
 
 #### Scenario: Voicemail answers an outbound call
 - **WHEN** an app with `amd` on places a call that a voicemail greeting answers
@@ -283,6 +286,11 @@ SHALL NOT act on the verdict: hanging up or leaving a message is the app's decis
 #### Scenario: Detection off
 - **WHEN** an app has `amd` off
 - **THEN** it receives no `amd.result`
+
+#### Scenario: Hang up on a machine
+- **WHEN** an app with `amd` on and `hangupOnMachine` set gets a `voicemail`, `machine` or `ivr` verdict
+- **THEN** the app receives the `amd.result`, then `session.end` with `app_hangup`, and the call is hung up
+- **AND** a `human` or `unknown` verdict, or an app without `hangupOnMachine`, keeps the call up
 
 ### Requirement: Changing how the caller is heard
 

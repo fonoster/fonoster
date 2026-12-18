@@ -95,6 +95,9 @@ export class Trunk extends jspb.Message {
   getCallerNumberPrefix(): string;
   setCallerNumberPrefix(value: string): Trunk;
 
+  getRewriteFromWithNumber(): boolean;
+  setRewriteFromWithNumber(value: boolean): Trunk;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Trunk.AsObject;
   static toObject(includeInstance: boolean, msg: Trunk): Trunk.AsObject;
@@ -119,6 +122,7 @@ export namespace Trunk {
     calledNumberPrefix: string,
     callerNumberFormat: NumberFormat,
     callerNumberPrefix: string,
+    rewriteFromWithNumber: boolean,
   }
 
   export class Acl extends jspb.Message {
@@ -220,6 +224,11 @@ export class CreateTrunkRequest extends jspb.Message {
   getCallerNumberPrefix(): string;
   setCallerNumberPrefix(value: string): CreateTrunkRequest;
 
+  getRewriteFromWithNumber(): boolean;
+  setRewriteFromWithNumber(value: boolean): CreateTrunkRequest;
+  hasRewriteFromWithNumber(): boolean;
+  clearRewriteFromWithNumber(): CreateTrunkRequest;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): CreateTrunkRequest.AsObject;
   static toObject(includeInstance: boolean, msg: CreateTrunkRequest): CreateTrunkRequest.AsObject;
@@ -241,6 +250,12 @@ export namespace CreateTrunkRequest {
     calledNumberPrefix: string,
     callerNumberFormat: NumberFormat,
     callerNumberPrefix: string,
+    rewriteFromWithNumber?: boolean,
+  }
+
+  export enum RewriteFromWithNumberCase { 
+    _REWRITE_FROM_WITH_NUMBER_NOT_SET = 0,
+    REWRITE_FROM_WITH_NUMBER = 12,
   }
 }
 
@@ -315,6 +330,11 @@ export class UpdateTrunkRequest extends jspb.Message {
   hasCallerNumberPrefix(): boolean;
   clearCallerNumberPrefix(): UpdateTrunkRequest;
 
+  getRewriteFromWithNumber(): boolean;
+  setRewriteFromWithNumber(value: boolean): UpdateTrunkRequest;
+  hasRewriteFromWithNumber(): boolean;
+  clearRewriteFromWithNumber(): UpdateTrunkRequest;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): UpdateTrunkRequest.AsObject;
   static toObject(includeInstance: boolean, msg: UpdateTrunkRequest): UpdateTrunkRequest.AsObject;
@@ -337,6 +357,7 @@ export namespace UpdateTrunkRequest {
     calledNumberPrefix?: string,
     callerNumberFormat?: NumberFormat,
     callerNumberPrefix?: string,
+    rewriteFromWithNumber?: boolean,
   }
 
   export enum AccessControlListRefCase { 
@@ -372,6 +393,11 @@ export namespace UpdateTrunkRequest {
   export enum CallerNumberPrefixCase { 
     _CALLER_NUMBER_PREFIX_NOT_SET = 0,
     CALLER_NUMBER_PREFIX = 12,
+  }
+
+  export enum RewriteFromWithNumberCase { 
+    _REWRITE_FROM_WITH_NUMBER_NOT_SET = 0,
+    REWRITE_FROM_WITH_NUMBER = 13,
   }
 }
 

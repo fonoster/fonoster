@@ -37,10 +37,11 @@ model Application {
   // the Pacing policy's patience (low | normal | high; null is normal).
   recording        String? @db.VarChar(16)
   patience         String? @db.VarChar(16)
-  // rebuild: amdopus (AO-B1). Answering-machine detection: on/off and the window of caller
-  // audio to classify in ms (null: 4000).
-  amd              Boolean @default(false)
-  amdWindowMs      Int?    @map("amd_window_ms")
+  // rebuild: amdopus (AO-B1). Answering-machine detection: on/off, the window of caller
+  // audio to classify in ms (null: 4000), and whether AppBridge hangs up on a machine verdict.
+  amd                Boolean @default(false)
+  amdWindowMs        Int?    @map("amd_window_ms")
+  amdHangupOnMachine Boolean @default(false) @map("amd_hangup_on_machine")
 
   // Relations
   textToSpeech TextToSpeech?

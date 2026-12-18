@@ -1,0 +1,13 @@
+diff --git a/mods/sipnet/src/trunks/operations.ts b/mods/sipnet/src/trunks/operations.ts
+index f8b894c03..debcad0a5 100644
+--- a/mods/sipnet/src/trunks/operations.ts
++++ b/mods/sipnet/src/trunks/operations.ts
+@@ -69,7 +69,7 @@ function createTrunk(routrTrunks: TrunkApi, checkRefs?: CheckRefs) {
+       createTrunk: (request: CreateTrunkRequestExtended) =>
+         trunks.createTrunk({
+           ...request,
+-          rewriteFromWithNumber: request.rewriteFromWithNumber ?? true
++          rewriteFromWithNumber: request.rewriteFromWithNumber
+         })
+     },
+     RESOURCE,

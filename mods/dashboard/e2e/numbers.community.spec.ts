@@ -21,6 +21,7 @@ import { ada, expect, test, tokens } from "./fixtures";
 import {
   applications,
   calls,
+  emptyReply,
   gate,
   grpcError,
   type GrpcWebMock,
@@ -36,6 +37,8 @@ const SIP_ROUTED = "+1 809 555 0100";
 
 const FAILED_PRECONDITION = 9;
 const RESOURCE_EXHAUSTED = 8;
+const NOT_FOUND = 5;
+const UNAVAILABLE = 14;
 
 const Status = calls.TrackCallResponse.Status;
 const update = (status: keyof typeof Status, after?: Promise<unknown>) => {
@@ -87,7 +90,10 @@ async function signIn(page: Page, api: GrpcWebMock) {
   ).toContainText("Receptionist");
 }
 
-/** CreateCall answers each call with the next reply; TrackCall streams the next steps. */
+/**
+ * CreateCall answers each call with the next reply (refs call-1, call-2…); TrackCall streams the
+ * next steps; EndCall answers OK.
+ */
 function placeCalls(
   api: GrpcWebMock,
   calls_: ({ error: { code: number; message: string } } | StreamStep[])[]
@@ -104,8 +110,18 @@ function placeCalls(
       response.setRef(`call-${n}`);
       return response;
     })
-    .on("Calls/TrackCall", () => ({ stream: current }));
+    .on("Calls/TrackCall", () => ({ stream: current }))
+    .on("Calls/EndCall", () => emptyReply());
 }
+
+/** A stream step that never comes: the call's stream stays open, as TrackCall's does. */
+const open = () => ({ end: true, after: gate().promise }) as StreamStep;
+
+/** The refs EndCall was sent, in order. */
+const endCallRefs = (api: GrpcWebMock) =>
+  api
+    .callsTo("Calls/EndCall")
+    .map((c) => calls.EndCallRequest.deserializeBinary(c.request).getRef());
 
 async function openTestCall(page: Page, number: string) {
   await page.getByRole("button", { name: `Actions for ${number}` }).click();
@@ -161,13 +177,12 @@ test("[DSH-068] a test call from a routed number sends its E.164 and follows the
     appRef: "app-receptionist"
   });
 
-  // While the call is live: read-only, no button, and the note.
+  // While the call is live: read-only, Hang up instead of Call, and the note.
   await expect(field).toHaveAttribute("readonly", "");
   await expect(drawer.getByRole("button", { name: /Call/ })).toHaveCount(0);
+  await expect(drawer.getByRole("button", { name: "Hang up" })).toBeVisible();
   await expect(
-    drawer.getByText(
-      "Closing this panel doesn't end the call. Hang up the phone to end it."
-    )
+    drawer.getByText("Closing this panel ends the call.")
   ).toBeVisible();
 
   ring.open();
@@ -241,27 +256,142 @@ test("[DSH-068] a refused test call says why, and an unanswered one says how it 
   expect(api.callsTo("Calls/CreateCall")).toHaveLength(5);
 });
 
-test("[DSH-068] closing the drawer mid-call sends nothing more and returns focus to the row", async ({
+/** Signs in, opens the Test call drawer on the routed number and places a call. */
+async function placeTestCall(page: Page, api: GrpcWebMock) {
+  await signIn(page, api);
+  const drawer = await openTestCall(page, ROUTED);
+  await drawer.getByLabel("Number to call").fill("+15551234567");
+  await drawer.getByRole("button", { name: "Call" }).click();
+  return drawer;
+}
+
+test("[DSH-071] Hang up on a ringing call sends EndCall with its ref and shows Call ended", async ({
+  page,
+  api
+}) => {
+  const fail = gate();
+  // A ringing call ended this way streams FAILED: the drawer still says Call ended.
+  placeCalls(api, [
+    [update("TRYING"), update("PROGRESS"), update("FAILED", fail.promise)]
+  ]);
+  const drawer = await placeTestCall(page, api);
+  await expect(drawer.getByText("Ringing…", { exact: true })).toBeVisible();
+  await expect(drawer.getByRole("status")).toHaveText(
+    "Closing this panel ends the call."
+  );
+
+  await drawer.getByRole("button", { name: "Hang up" }).click();
+  await expect(drawer.getByText("Call ended", { exact: true })).toBeVisible();
+  expect(endCallRefs(api)).toEqual(["call-1"]);
+  await expect(drawer.getByLabel("Call time")).toHaveCount(0);
+  await expect(
+    drawer.getByRole("button", { name: "Call again" })
+  ).toBeVisible();
+  await expect(drawer.getByLabel("Number to call")).not.toHaveAttribute(
+    "readonly",
+    ""
+  );
+
+  fail.open();
+  await page.waitForTimeout(300);
+  await expect(drawer.getByText("Call ended", { exact: true })).toBeVisible();
+  await expect(drawer.getByText("Call failed")).toHaveCount(0);
+  expect(endCallRefs(api)).toEqual(["call-1"]);
+});
+
+test("[DSH-071] Hang up on an answered call shows Call ended with the call time", async ({
+  page,
+  api
+}) => {
+  placeCalls(api, [
+    [update("TRYING"), update("PROGRESS"), update("ANSWER"), open()]
+  ]);
+  const drawer = await placeTestCall(page, api);
+  await expect(drawer.getByText("Answered", { exact: true })).toBeVisible();
+
+  await drawer.getByRole("button", { name: "Hang up" }).click();
+  await expect(drawer.getByText("Call ended", { exact: true })).toBeVisible();
+  await expect(drawer.getByLabel("Call time")).toHaveText(/^0:0\d$/);
+  expect(endCallRefs(api)).toEqual(["call-1"]);
+});
+
+test("[DSH-071] Hang up on a call already over shows Call ended; a failed one says so and can be retried", async ({
+  page,
+  api
+}) => {
+  placeCalls(api, [
+    [update("TRYING"), update("PROGRESS"), open()],
+    [update("TRYING"), update("PROGRESS"), update("ANSWER"), open()]
+  ]);
+  api.on("Calls/EndCall", () => grpcError(NOT_FOUND, "Call not found: call-1"));
+  const drawer = await placeTestCall(page, api);
+  await expect(drawer.getByText("Ringing…", { exact: true })).toBeVisible();
+  await drawer.getByRole("button", { name: "Hang up" }).click();
+  await expect(drawer.getByText("Call ended", { exact: true })).toBeVisible();
+
+  // The second call: the node can't be reached, so the call goes on.
+  api.on("Calls/EndCall", () =>
+    grpcError(UNAVAILABLE, "The call could not be ended: timed out")
+  );
+  await drawer.getByRole("button", { name: "Call again" }).click();
+  await expect(drawer.getByText("Answered", { exact: true })).toBeVisible();
+  await drawer.getByRole("button", { name: "Hang up" }).click();
+  await expect(
+    drawer.getByText("Couldn't end the call. Try again, or hang up the phone.")
+  ).toBeVisible();
+  await expect(drawer.getByText("Answered", { exact: true })).toBeVisible();
+  const hangUp = drawer.getByRole("button", { name: "Hang up" });
+  await expect(hangUp).toBeEnabled();
+
+  api.on("Calls/EndCall", () => emptyReply());
+  await hangUp.click();
+  await expect(drawer.getByText("Call ended", { exact: true })).toBeVisible();
+  expect(endCallRefs(api)).toEqual(["call-1", "call-2", "call-2"]);
+});
+
+test("[DSH-071] closing the drawer mid-call sends EndCall once and returns focus to the row", async ({
   page,
   api
 }) => {
   const ring = gate();
   placeCalls(api, [[update("TRYING"), update("PROGRESS", ring.promise)]]);
-  await signIn(page, api);
-  const drawer = await openTestCall(page, ROUTED);
-  await drawer.getByLabel("Number to call").fill("+15551234567");
-  await drawer.getByRole("button", { name: "Call" }).click();
+  const drawer = await placeTestCall(page, api);
   await expect(drawer.getByText("Calling…", { exact: true })).toBeVisible();
+  await expect(drawer.getByRole("button", { name: "Hang up" })).toBeEnabled();
 
   await page.keyboard.press("Escape");
   await expect(drawer).toBeHidden();
   await expect(
     page.getByRole("button", { name: `Actions for ${ROUTED}` })
   ).toBeFocused();
-  const sent = api.calls.length;
   ring.open();
   await page.waitForTimeout(300);
-  expect(api.calls.slice(sent).map((c) => c.method)).toEqual([]);
+  expect(endCallRefs(api)).toEqual(["call-1"]);
+});
+
+test("[DSH-071] closing the drawer before CreateCall answers sends EndCall once the ref arrives", async ({
+  page,
+  api
+}) => {
+  const created = gate();
+  placeCalls(api, [[update("TRYING"), update("PROGRESS"), open()]]);
+  api.on("Calls/CreateCall", async () => {
+    await created.promise;
+    const response = new calls.CreateCallResponse();
+    response.setRef("call-1");
+    return response;
+  });
+  const drawer = await placeTestCall(page, api);
+  await expect(drawer.getByText("Calling…", { exact: true })).toBeVisible();
+  await expect(drawer.getByRole("button", { name: "Hang up" })).toBeDisabled();
+
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  expect(endCallRefs(api)).toEqual([]);
+  created.open();
+  await expect.poll(() => endCallRefs(api)).toEqual(["call-1"]);
+  await page.waitForTimeout(300);
+  expect(endCallRefs(api)).toEqual(["call-1"]);
 });
 
 test("[DSH-068] a number not routed to an Agent or app can't be tested", async ({
@@ -282,4 +412,39 @@ test("[DSH-068] a number not routed to an Agent or app can't be tested", async (
     await page.keyboard.press("Escape");
   }
   expect(api.callsTo("Calls/CreateCall")).toHaveLength(0);
+});
+
+test("[DSH-070] call parameters reach the app as the CreateCall request's metadata", async ({
+  page,
+  api
+}) => {
+  placeCalls(api, [[update("BUSY")]]);
+  await signIn(page, api);
+
+  const drawer = await openTestCall(page, ROUTED);
+  await drawer.getByLabel("Number to call").fill("+15551234567");
+  await drawer.getByRole("button", { name: "Parameters" }).click();
+  const add = drawer.getByRole("button", { name: "+ Add parameter" });
+  await add.click();
+  await add.click();
+  await drawer.getByLabel("Parameter 1 name").fill("name");
+  await drawer.getByLabel("Parameter 1 value").fill("Juan Pérez");
+  await drawer.getByLabel("Parameter 2 value").fill("15000");
+
+  // A value with no name: no call, and the message.
+  await drawer.getByRole("button", { name: "Call" }).click();
+  await expect(drawer.getByText("Give this parameter a name.")).toBeVisible();
+  expect(api.callsTo("Calls/CreateCall")).toHaveLength(0);
+
+  await drawer.getByLabel("Parameter 2 name").fill("amount");
+  await drawer.getByRole("button", { name: "Call" }).click();
+  await expect(drawer.getByText("Busy", { exact: true })).toBeVisible();
+  const sent = api.callsTo("Calls/CreateCall");
+  expect(sent).toHaveLength(1);
+  expect(
+    calls.CreateCallRequest.deserializeBinary(sent[0].request)
+      .getMetadata()
+      ?.toJavaScript()
+  ).toEqual({ name: "Juan Pérez", amount: "15000" });
+  await expect(drawer.getByText("Give this parameter a name.")).toHaveCount(0);
 });

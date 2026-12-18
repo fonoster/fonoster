@@ -21,6 +21,7 @@
 'use strict';
 var grpc = require('@grpc/grpc-js');
 var calls_pb = require('./calls_pb.js');
+var google_protobuf_empty_pb = require('google-protobuf/google/protobuf/empty_pb.js');
 var google_protobuf_struct_pb = require('google-protobuf/google/protobuf/struct_pb.js');
 
 function serialize_fonoster_calls_v1beta2_CallDetailRecord(arg) {
@@ -54,6 +55,17 @@ function serialize_fonoster_calls_v1beta2_CreateCallResponse(arg) {
 
 function deserialize_fonoster_calls_v1beta2_CreateCallResponse(buffer_arg) {
   return calls_pb.CreateCallResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_fonoster_calls_v1beta2_EndCallRequest(arg) {
+  if (!(arg instanceof calls_pb.EndCallRequest)) {
+    throw new Error('Expected argument of type fonoster.calls.v1beta2.EndCallRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_fonoster_calls_v1beta2_EndCallRequest(buffer_arg) {
+  return calls_pb.EndCallRequest.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
 function serialize_fonoster_calls_v1beta2_GetCallRequest(arg) {
@@ -111,6 +123,17 @@ function deserialize_fonoster_calls_v1beta2_TrackCallResponse(buffer_arg) {
   return calls_pb.TrackCallResponse.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
+function serialize_google_protobuf_Empty(arg) {
+  if (!(arg instanceof google_protobuf_empty_pb.Empty)) {
+    throw new Error('Expected argument of type google.protobuf.Empty');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_google_protobuf_Empty(buffer_arg) {
+  return google_protobuf_empty_pb.Empty.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
 
 // Calls service definition
 var CallsService = exports.CallsService = {
@@ -161,6 +184,18 @@ trackCall: {
     requestDeserialize: deserialize_fonoster_calls_v1beta2_TrackCallRequest,
     responseSerialize: serialize_fonoster_calls_v1beta2_TrackCallResponse,
     responseDeserialize: deserialize_fonoster_calls_v1beta2_TrackCallResponse,
+  },
+  // End a live call of the workspace
+endCall: {
+    path: '/fonoster.calls.v1beta2.Calls/EndCall',
+    requestStream: false,
+    responseStream: false,
+    requestType: calls_pb.EndCallRequest,
+    responseType: google_protobuf_empty_pb.Empty,
+    requestSerialize: serialize_fonoster_calls_v1beta2_EndCallRequest,
+    requestDeserialize: deserialize_fonoster_calls_v1beta2_EndCallRequest,
+    responseSerialize: serialize_google_protobuf_Empty,
+    responseDeserialize: deserialize_google_protobuf_Empty,
   },
 };
 

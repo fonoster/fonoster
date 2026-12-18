@@ -36,7 +36,12 @@ import {
 import { getLogger } from "@fonoster/logger";
 import Ajv, { ValidateFunction } from "ajv";
 import WebSocket from "ws";
-import { AmdClassifier, AmdListener, amdWindowMs } from "../amd/AmdListener";
+import {
+  AmdClassifier,
+  amdHangsUp,
+  AmdListener,
+  amdWindowMs
+} from "../amd/AmdListener";
 import { FRAME_MS } from "../audio/pcm";
 import {
   AppBridgeConfig,
@@ -454,7 +459,8 @@ export class Call {
 
   /**
    * AMD as a voice-worker listener: one RTP stream (the caller's track) to an AmdListener, then
-   * `amd.result` to the session and the call record. Never affects the call itself.
+   * `amd.result` to the session and the call record. The call is affected only when the app
+   * sets `amd.hangupOnMachine`: a voicemail, machine or ivr verdict then hangs it up.
    */
   private async detectAnsweringMachine(app: AppConfig) {
     const windowMs = amdWindowMs(app.amd);
@@ -493,6 +499,11 @@ export class Call {
       this.usage.addMillis({ meter: "amd.seconds" }, result.audioMs);
     }
     report(result);
+    // Recorded only when this hang-up happens: not when the app or the caller already ended it.
+    if (amdHangsUp(app.amd, result.status) && !this.ended && !this.hangingUp) {
+      this.record("event", { type: "amd.hangup", status: result.status });
+      await this.hangup("app_hangup");
+    }
   }
 
   private async startRecording(policy: ReturnType<typeof recordingPolicy>) {

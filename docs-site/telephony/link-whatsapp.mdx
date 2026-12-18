@@ -6,7 +6,8 @@ description: "Link a WhatsApp Business number from the dashboard or the CLI, and
 Link a WhatsApp Business number, and calls from WhatsApp users reach the agent, app or SIP agent
 you choose. Fonoster sets up a SIP trunk to Meta in your workspace and, with a Meta access token,
 turns on SIP calling for the number in Meta and points it at Fonoster. You can also place outbound
-calls to a WhatsApp user from it, once that user has granted call permission.
+calls to a WhatsApp user from it, once that user has
+[granted call permission](/telephony/whatsapp-call-permission).
 
 ## Before you begin
 
@@ -252,7 +253,7 @@ declares one.
   match the one Fonoster printed, SRTP must be set to SDES, and the password must be set (the
   command's last line says `SIP password: not set yet` until it is).
 - **Outbound calls fail.** A WhatsApp user must grant your business
-  [call permission](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-call-permissions)
+  [call permission](/telephony/whatsapp-call-permission)
   before you can call them, and Meta restricts calling in some
   [countries](https://developers.facebook.com/documentation/business-messaging/whatsapp/support#country-restrictions).
   Fonoster doesn't request call permission for you.

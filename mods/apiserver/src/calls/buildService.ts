@@ -17,8 +17,9 @@
  * limitations under the License.
  */
 import { AuthzClient } from "@fonoster/authz";
+import { Roomr, Sessions } from "@fonoster/common";
 import { getLogger } from "@fonoster/logger";
-import { connect } from "nats";
+import { connect, KV, NatsConnection } from "nats";
 import { prisma } from "../core/db";
 import { routrNumbers } from "../core/routrConfig";
 import {
@@ -36,7 +37,9 @@ import {
 import { AdmitCall, createCall } from "./createCall";
 import { createCallPublisher } from "./createCallPublisher";
 import { createIsWorkspaceNumber } from "./createIsWorkspaceNumber";
+import { createLiveCalls } from "./createLiveCalls";
 import { createTrackCall } from "./createTrackCall";
+import { endCall } from "./endCall";
 import { getCall } from "./getCall";
 import { listCalls } from "./listCalls";
 
@@ -71,9 +74,33 @@ function authzAdmission(): AdmitCall | undefined {
       });
 }
 
+/**
+ * A call's `calls.<ref>` entry in the session registry. The bucket opens on first use; a registry
+ * that can't be read counts as no entry.
+ */
+function createRegistryCalls(nc: NatsConnection) {
+  let kv: Promise<KV> | undefined;
+  return async (ref: string) => {
+    kv ??= Sessions.openSessions(nc);
+    try {
+      return await Sessions.getSession(await kv, "calls", ref);
+    } catch (e) {
+      kv = undefined;
+      logger.warn("session registry unavailable", {
+        error: (e as Error).message
+      });
+      return undefined;
+    }
+  };
+}
+
 async function buildService() {
   const callPublisher = await createCallPublisher(NATS_CONNECTION);
   const nc = await connect({ ...NATS, maxReconnectAttempts: -1 });
+  const liveCalls = createLiveCalls(nc);
+  const fetchSingleCall = createFetchSingleCallFromIndex(
+    prisma as unknown as RecordsDb
+  );
 
   return {
     definition: {
@@ -93,10 +120,20 @@ async function buildService() {
       listCalls: listCalls(
         createFetchCallsFromIndex(prisma as unknown as RecordsDb)
       ),
-      getCall: getCall(
-        createFetchSingleCallFromIndex(prisma as unknown as RecordsDb)
-      ),
-      trackCall: createTrackCall(nc)
+      getCall: getCall(fetchSingleCall),
+      trackCall: createTrackCall(nc),
+      endCall: endCall({
+        registryCall: createRegistryCalls(nc),
+        nodeCall: liveCalls.nodeCall,
+        isWorkspaceApp: async (accessKeyId, appRef) =>
+          !!(await prisma.application.findUnique({
+            where: { ref: appRef, accessKeyId },
+            select: { ref: true }
+          })),
+        addressOf: liveCalls.addressOf,
+        roomr: Roomr.createRoomrPool(),
+        fetchSingleCall
+      })
     }
   };
 }

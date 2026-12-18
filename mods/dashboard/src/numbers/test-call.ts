@@ -30,7 +30,7 @@ export type TestCallStatus =
   | "failed"
   | "lost";
 
-/** The call is still going: the field is read-only and there is no button. */
+/** The call is still going: the field is read-only and the button is Hang up. */
 export const LIVE: TestCallStatus[] = ["calling", "ringing", "answered"];
 
 export const VIEWS: Record<
@@ -119,4 +119,31 @@ export function testCallError(error: unknown): string {
   const reason = refusal(error);
   if (reason && REFUSALS[reason]) return REFUSALS[reason];
   return errorMessage(error);
+}
+
+/** One Parameters row as typed. */
+export type ParameterRow = { name: string; value: string };
+
+/**
+ * The Parameters rows as CreateCall's metadata: names and values trimmed, empty rows skipped,
+ * values kept as text. A row with a value and no name, or a name an earlier row used, is an error
+ * keyed by its index.
+ */
+export function readParameters(
+  rows: ParameterRow[]
+): { parameters: Record<string, string> } | { errors: Record<number, string> } {
+  // A Map, so names like "constructor" or "__proto__" are ordinary names.
+  const parameters = new Map<string, string>();
+  const errors: Record<number, string> = {};
+  rows.forEach((row, i) => {
+    const name = row.name.trim();
+    const value = row.value.trim();
+    if (!name && !value) return;
+    if (!name) errors[i] = "Give this parameter a name.";
+    else if (parameters.has(name)) errors[i] = "This name is already used.";
+    else parameters.set(name, value);
+  });
+  return Object.keys(errors).length
+    ? { errors }
+    : { parameters: Object.fromEntries(parameters) };
 }

@@ -75,6 +75,8 @@ message AmdSettings {
   bool enabled = 1;
   // How much caller speech to classify, in milliseconds (0: 4000; 500 to 15000)
   int32 window_ms = 2;
+  // Hang up when the verdict is voicemail, machine or ivr (after amd.result reaches the app)
+  bool hangup_on_machine = 3;
 }
 
 // A listen-only socket dialed for every session of the app

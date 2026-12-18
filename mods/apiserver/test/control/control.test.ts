@@ -148,7 +148,11 @@ describe("@control: applications, webhooks and provider keys (database)", functi
         { url: "wss://qa.example.com/listen", tracks: "inbound" }
       ]);
       expect(app.recording).to.equal("on");
-      expect(app.amd).to.deep.equal({ enabled: false, windowMs: 0 });
+      expect(app.amd).to.deep.equal({
+        enabled: false,
+        windowMs: 0,
+        hangupOnMachine: false
+      });
     });
 
     it("rejects invalid apps with clear messages", async function () {
@@ -213,7 +217,7 @@ describe("@control: applications, webhooks and provider keys (database)", functi
           type: "AUTOPILOT",
           intelligence: { config: struct.encode(AGENT) },
           speech: { patience: "high" },
-          amd: { enabled: true, windowMs: 3000 }
+          amd: { enabled: true, windowMs: 3000, hangupOnMachine: true }
         }
       );
       const row = await db.prisma.application.findUnique({
@@ -223,7 +227,11 @@ describe("@control: applications, webhooks and provider keys (database)", functi
       expect(row.url).to.equal(CONFIG.autopilotUrl);
       expect(row.protocol).to.equal("fonoster");
       expect(row.patience).to.equal("high");
-      expect(row).to.include({ amd: true, amdWindowMs: 3000 });
+      expect(row).to.include({
+        amd: true,
+        amdWindowMs: 3000,
+        amdHangupOnMachine: true
+      });
       expect(row.intelligence.productRef).to.equal("llm.openai");
       expect(row.intelligence.config).to.deep.equal(AGENT);
 

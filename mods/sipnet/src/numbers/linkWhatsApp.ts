@@ -217,6 +217,17 @@ function linkWhatsApp(deps: LinkWhatsAppDeps) {
       return;
     }
 
+    // A new Number needs a country (Routr requires one), so a number with none stops here,
+    // before any write. A re-link updates the Number in place and never needs one.
+    const country = countryOf(phoneNumber);
+    if (!foreignNumber && !country) {
+      callback({
+        code: status.INVALID_ARGUMENT,
+        message: `${phoneNumber} has no country code we know`
+      });
+      return;
+    }
+
     // Meta first: if it refuses, nothing in Routr has changed. A trunk pointed at by Meta that
     // Routr then fails to create is fixed by linking again.
     let sipPassword = request.sipPassword;
@@ -349,7 +360,7 @@ function linkWhatsApp(deps: LinkWhatsAppDeps) {
       );
       ref = number.ref;
     } else {
-      const { countryIso2, countryIso3 } = phone(phoneNumber);
+      const { countryIso2, countryIso3 } = country!;
       ({ ref } = await numbers.createNumber(
         convertToRoutrNumber(
           {
@@ -391,3 +402,18 @@ function linkWhatsApp(deps: LinkWhatsAppDeps) {
 }
 
 export { linkWhatsApp, LinkWhatsAppDeps, SipEndpoint, WhatsAppLink };
+
+/**
+ * The country of an E.164 number. Real numbers get the country `phone()` gives them (+1 809 is
+ * the Dominican Republic). Meta's test numbers (+1 555) have no real mobile prefix, so they fall
+ * back to the country code alone.
+ */
+function countryOf(phoneNumber: string) {
+  const strict = phone(phoneNumber);
+  const result = strict.isValid
+    ? strict
+    : phone(phoneNumber, { validateMobilePrefix: false });
+  return result.isValid
+    ? { countryIso2: result.countryIso2, countryIso3: result.countryIso3 }
+    : undefined;
+}

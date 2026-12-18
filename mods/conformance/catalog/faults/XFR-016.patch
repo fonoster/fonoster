@@ -1,13 +1,12 @@
 diff --git a/mods/autopilot/src/session/Agent.ts b/mods/autopilot/src/session/Agent.ts
-index 533e68780..b035633fa 100644
 --- a/mods/autopilot/src/session/Agent.ts
 +++ b/mods/autopilot/src/session/Agent.ts
-@@ -497,7 +497,7 @@ export class Agent {
-     this.discardPrepared();
-     clearTimeout(this.idleTimer);
+@@ -636,7 +636,7 @@
      await this.safely(async () => {
--      await this.session.say(this.settings.goodbyeMessage, {
-+      void this.session.say(this.settings.goodbyeMessage, {
-         ...this.speechOptions(),
-         interruptible: false
-       });
+       // The model already said goodbye in the reply that called hangup: not twice.
+       if (!this.goodbyeHeard)
+-        await this.session.say(this.settings.goodbyeMessage, {
++        void this.session.say(this.settings.goodbyeMessage, {
+           ...this.speechOptions(),
+           interruptible: false
+         });

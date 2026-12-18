@@ -414,6 +414,21 @@
     "pri": "P0",
     "trials": null
   },
+  "API-084": {
+    "tier": "pr",
+    "pri": "P0",
+    "trials": null
+  },
+  "API-085": {
+    "tier": "pr",
+    "pri": "P0",
+    "trials": null
+  },
+  "API-086": {
+    "tier": "pr",
+    "pri": "P0",
+    "trials": null
+  },
   "APB-001": {
     "tier": "pr",
     "pri": "P0",
@@ -676,6 +691,11 @@
   },
   "APB-053": {
     "tier": "nightly",
+    "pri": "P1",
+    "trials": null
+  },
+  "APB-054": {
+    "tier": "pr",
     "pri": "P1",
     "trials": null
   },
@@ -1212,9 +1232,19 @@
     "pri": "P1",
     "trials": null
   },
+  "DSH-070": {
+    "tier": "pr",
+    "pri": "P1",
+    "trials": null
+  },
   "DSH-069": {
     "tier": "nightly",
     "pri": "P0",
+    "trials": null
+  },
+  "DSH-071": {
+    "tier": "pr",
+    "pri": "P1",
     "trials": null
   },
   "DSH-018": {

@@ -14,7 +14,7 @@ You need:
 - A number in your workspace, on a trunk that can send calls out. See
   [Link a Twilio number](/telephony/link-twilio),
   [Link a WhatsApp Business number](/telephony/link-whatsapp) (calls to a WhatsApp user need
-  that user's call permission) or [Connect a SIP trunk](/telephony/trunks).
+  that user's [call permission](/telephony/whatsapp-call-permission)) or [Connect a SIP trunk](/telephony/trunks).
 - An Autopilot agent or a stream, and its ref.
 - An API key. In the dashboard, go to **API keys** and create one.
 
@@ -147,6 +147,41 @@ hears about the call. To follow calls without keeping a stream open, use
 
 Each event carries the call's ref, the same one `createCall` returns. When the call ends, its
 [call record](/observe/call-records) has the transcript and, if recording is on, the recording.
+
+## End the call
+
+You can end a call while it rings or after it is answered. Pass the ref that `createCall`
+returned:
+
+<Tabs>
+  <Tab title="SDK">
+    ```javascript
+    const calls = new SDK.Calls(client);
+
+    const { ref, statusStream } = await calls.createCall({
+      from: "+18095550100",
+      to: "+18295550123",
+      appRef: "00000000-0000-0000-0000-000000000000"
+    });
+
+    // While it rings, or after it is answered:
+    await calls.endCall(ref);
+    ```
+  </Tab>
+  <Tab title="CLI">
+    ```bash
+    fonoster sipnet:calls:end 9d7a9b63-9a8d-4150-a2b9-0df3301a4944
+    ```
+
+    ```text
+    Done!
+    ```
+  </Tab>
+</Tabs>
+
+A call ended while it rings is recorded as a failed call, and its status stream ends with
+`FAILED`. An answered call ended this way is recorded with end reason `app_hangup`. A ref that
+isn't a live call of your workspace, and has no call record, gets `NOT_FOUND`.
 
 ## Use the metadata
 

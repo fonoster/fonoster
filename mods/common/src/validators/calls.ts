@@ -53,6 +53,10 @@ const getCallRequestSchema = z.object({
   ref: z.string().guid({ message: "Invalid call reference" })
 });
 
+const endCallRequestSchema = z.object({
+  ref: z.string().guid({ message: "Invalid call reference" })
+});
+
 const listCallsRequestSchema = z.object({
   after: z.string().datetime({ offset: true, message: VALID_DATE }).optional(),
   before: z.string().datetime({ offset: true, message: VALID_DATE }).optional(),
@@ -87,6 +91,7 @@ const listCallsRequestSchema = z.object({
 
 export {
   createCallRequestSchema,
+  endCallRequestSchema,
   getCallRequestSchema,
   listCallsRequestSchema
 };

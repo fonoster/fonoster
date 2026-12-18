@@ -71,6 +71,8 @@ type Trunk = {
   inboundCredentialsRef?: string;
   outboundCredentialsRef?: string;
   uris?: TrunkURI[];
+  /** The caller's number goes in the From header of outbound calls. */
+  rewriteFromWithNumber: boolean;
   createdAt: Date;
   updatedAt: Date;
 } & TrunkNumberFormats;
@@ -91,6 +93,8 @@ type CreateTrunkRequest = {
   inboundCredentialsRef?: string | null;
   outboundCredentialsRef?: string | null;
   uris?: TrunkURI[];
+  /** The caller's number goes in the From header of outbound calls. Left out: on when creating, kept when updating. */
+  rewriteFromWithNumber?: boolean;
 } & TrunkNumberFormats;
 
 type CreateTrunkRequestExtended = CreateTrunkRequest & {

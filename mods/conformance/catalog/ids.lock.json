@@ -383,5 +383,10 @@
   "APT-027": "The call's first message replaces the agent's",
   "APT-028": "A handoff keeps the agent's first message",
   "OPS-010": "Routr's SIP TLS certificate is issued by DNS-01 through a CNAME and renewed",
-  "API-084": "An empty ref clears, an absent one keeps"
+  "API-084": "An empty ref clears, an absent one keeps",
+  "APB-054": "Answering-machine detection hangs up on a machine when the app asks",
+  "DSH-070": "Test call parameters reach the app as the call's metadata",
+  "API-085": "A new Trunk has rewriteFromWithNumber on unless the request says no",
+  "API-086": "A workspace ends its own live call, and only its own",
+  "DSH-071": "Hang up and closing the Test call drawer end the call"
 }

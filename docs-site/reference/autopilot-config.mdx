@@ -338,6 +338,10 @@ These application fields apply to an Autopilot agent. Set them on the applicatio
       Milliseconds of answering-side audio to classify, from `500` to `15000`. CLI:
       `--amd-window`, which also turns detection on.
     </ParamField>
+    <ParamField path="hangupOnMachine" type="boolean" default="false">
+      Hangs up the call when the result is `voicemail`, `machine` or `ivr`, right after the agent
+      gets it. CLI: `--amd-hangup`, `--no-amd-hangup`, which also turns detection on.
+    </ParamField>
   </Expandable>
 </ParamField>
 

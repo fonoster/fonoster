@@ -20,9 +20,12 @@ import * as http from "http";
 import { FakeProvider } from "./FakeProvider";
 import { ProviderLedger } from "./ProviderLedger";
 
+type ScriptedToolCall = { name: string; arguments: Record<string, unknown> };
+
+/** A scripted reply: words, tool calls, or both (words first, as models do before hanging up). */
 export type LlmReply =
-  | { content: string; chunkDelayMs?: number }
-  | { tool_calls: { name: string; arguments: Record<string, unknown> }[] };
+  | { content: string; chunkDelayMs?: number; tool_calls?: ScriptedToolCall[] }
+  | { tool_calls: ScriptedToolCall[] };
 
 type ChatMessage = { role: string; content?: string };
 
@@ -32,7 +35,7 @@ type ChatMessage = { role: string; content?: string };
  *
  *   POST /v1/chat/completions  {messages, stream?}
  *
- * Replies come from the script in order ({content} or {tool_calls}); with an empty script the
+ * Replies come from the script in order ({content}, {tool_calls} or both); with an empty script the
  * reply is "Echo: <last user message>". Streaming sends one chunk per word.
  *
  * Usage is deterministic, so tests know the exact counts (add-usage-metering): prompt tokens are
@@ -90,7 +93,7 @@ export class FakeLlm extends FakeProvider {
     await this.delay();
 
     const toolCalls =
-      "tool_calls" in reply
+      "tool_calls" in reply && reply.tool_calls
         ? reply.tool_calls.map((t, i) => ({
             index: i,
             id: `call_${i}`,
@@ -141,7 +144,10 @@ export class FakeLlm extends FakeProvider {
           await new Promise((r) => setTimeout(r, reply.chunkDelayMs));
         }
       }
-      send({}, "stop");
+      if (toolCalls) {
+        send({ tool_calls: toolCalls });
+        send({}, "tool_calls");
+      } else send({}, "stop");
     } else {
       send({ tool_calls: toolCalls });
       send({}, "tool_calls");

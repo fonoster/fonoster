@@ -55,6 +55,8 @@ type AmdSettings = {
   enabled: boolean;
   /** Caller audio to classify in ms (default 4000; 500 to 15000). */
   windowMs?: number;
+  /** Hang up when the verdict is voicemail, machine or ivr (default false). */
+  hangupOnMachine?: boolean;
 };
 
 /** The application model (voice-session G2): a stream or an Autopilot agent. */

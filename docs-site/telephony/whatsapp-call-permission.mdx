@@ -1,0 +1,228 @@
+---
+title: "Get permission to call on WhatsApp"
+description: "Ask WhatsApp users for permission to call them, check who said yes, and stay within Meta's rules for calls from a business."
+---
+
+Meta lets your business call a WhatsApp user only after that person agrees. You ask with a WhatsApp
+message, they tap to allow calls, and then you call them like any other number. Fonoster places the
+call; you send the request from your own Meta account.
+
+## Before you begin
+
+You need:
+
+- A WhatsApp number linked to your workspace. See
+  [Link a WhatsApp Business number](/telephony/link-whatsapp).
+- The number's **Phone number ID** and its **WhatsApp Business Account ID**, both in the App
+  Dashboard under **API Setup**.
+- A Meta access token with the `whatsapp_business_messaging` and `whatsapp_business_management`
+  permissions. Linking a number only needs the second one, so check that yours has both.
+- A payment method on your WhatsApp Business Account. Meta bills you for these calls and messages.
+
+## Know the rules
+
+These are Meta's rules, checked in December 2026. Meta changes them, so follow the source before you
+plan a campaign.
+
+| Rule | Limit | Source |
+| --- | --- | --- |
+| Countries | You can't call from a business number with a US, Canada, Egypt, Vietnam or Nigeria country code. The person you call can be in any country Cloud API supports. | [Availability](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/#availability) |
+| Who the permission covers | One person and one business number. If you have two numbers, ask for each. | [Call permissions](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-call-permissions) |
+| How long it lasts | The person chooses: 7 days, or permanent. They can change it at any time. | [Call permissions](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-call-permissions) |
+| How often you can ask | Once in 24 hours and twice in 7 days, per person. A connected call resets both. | [Call permissions](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-call-permissions) |
+| Unanswered calls | After 2 in a row, WhatsApp asks the person to reconsider. After 4, it revokes the permission. Rejected calls count too. | [Call permissions](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-call-permissions) |
+| Calls to the same person | 100 answered calls in 24 hours, from each business number. Calls to other people don't count toward it. | [Twilio's guide](https://www.twilio.com/docs/voice/whatsapp-business-calling), [Meta's changelog](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/) |
+| Calls at the same time | 1,000 per business number. | [Error 138002](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/troubleshooting) |
+
+<Note>
+  Business numbers from Mexico and Colombia can get Meta's
+  [quality-based calling](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/call-settings),
+  which allows calls without asking first. Its availability is limited.
+</Note>
+
+## Choose how to ask
+
+| Way | When you can use it |
+| --- | --- |
+| **Template message** | Any time, once Meta approves the template. Use it for people who haven't written to you recently. |
+| **Free-form message** | Only within 24 hours of the person's last message or call to you. It needs no approval. |
+
+A person can also allow calls on their own, from your business profile in WhatsApp.
+
+## Create the template
+
+You create the template once and reuse it for everyone. What makes it a permission request is the
+`call_permission_request` component, which adds the button that allows calls.
+
+<Steps>
+  <Step title="Submit it to Meta">
+    This command creates a template named `call_permission` in English:
+
+    ```bash
+    curl -X POST "https://graph.facebook.com/v27.0/<WHATSAPP_BUSINESS_ACCOUNT_ID>/message_templates" \
+      -H "Authorization: Bearer $META_ACCESS_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "name": "call_permission",
+        "language": "en",
+        "category": "UTILITY",
+        "components": [
+          {
+            "type": "BODY",
+            "text": "We need to speak with you about the appointment you booked with Acme Dental. Can we call you on WhatsApp?"
+          },
+          { "type": "call_permission_request" }
+        ]
+      }'
+    ```
+
+    Say why you're calling. Meta can move a generic text, such as "Would you like a call from us?",
+    from `UTILITY` to `MARKETING`, which has its own price.
+
+  </Step>
+  <Step title="Wait for approval">
+    In WhatsApp Manager, open **Message templates** and wait until the template is **Active**.
+    Sending it earlier fails with error `132001`.
+  </Step>
+</Steps>
+
+## Ask and check with a script
+
+This script takes one or more WhatsApp numbers. For each one, it asks Meta whether you can call. If
+you can't, it sends the template, unless you've reached the limit on requests. It needs Node.js 20
+or later and no packages:
+
+```javascript whatsapp-permission.mjs
+const { META_ACCESS_TOKEN, PHONE_NUMBER_ID } = process.env;
+const TEMPLATE = { name: "call_permission", language: { code: "en" } };
+
+async function meta(path, body) {
+  const url = `https://graph.facebook.com/v27.0/${PHONE_NUMBER_ID}/${path}`;
+  const response = await fetch(url, {
+    method: body ? "POST" : "GET",
+    headers: {
+      Authorization: `Bearer ${META_ACCESS_TOKEN}`,
+      "Content-Type": "application/json"
+    },
+    body: body && JSON.stringify(body)
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error?.message ?? response.status);
+  return result;
+}
+
+async function askOrCheck(number) {
+  const to = number.replace(/\D/g, "");
+  const { permission, actions } = await meta(
+    `call_permissions?user_wa_id=${to}`
+  );
+  const can = (name) =>
+    actions.find((action) => action.action_name === name)?.can_perform_action;
+
+  if (can("start_call")) return `you can call (${permission.status})`;
+  if (permission.status !== "no_permission") return "call limit reached";
+  if (!can("send_call_permission_request")) return "request limit reached";
+
+  await meta("messages", {
+    messaging_product: "whatsapp",
+    recipient_type: "individual",
+    to,
+    type: "template",
+    template: TEMPLATE
+  });
+  return "request sent";
+}
+
+for (const number of process.argv.slice(2)) {
+  const result = await askOrCheck(number).catch((e) => `error: ${e.message}`);
+  console.log(`${number}: ${result}`);
+}
+```
+
+Run it with the numbers you want to call:
+
+```bash
+META_ACCESS_TOKEN=<your token> \
+PHONE_NUMBER_ID=106612345678901 \
+node whatsapp-permission.mjs +18095550188 +18095550142
+```
+
+It prints one line per number:
+
+```text
++18095550188: you can call (temporary)
++18095550142: request sent
+```
+
+Run it again later to see who agreed. It also sends a new request to anyone who hasn't, as soon as
+Meta allows one, so remove the people who said no.
+
+<Tip>
+  To hear about each answer as it happens, subscribe your Meta app to the `messages` webhook. The
+  answer arrives as a
+  [`call_permission_reply`](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/user-call-permissions).
+</Tip>
+
+### Ask in an open conversation
+
+If the person wrote to you in the last 24 hours, you can skip the template. In the script, replace
+the `type` and `template` fields with these:
+
+```javascript
+type: "interactive",
+interactive: {
+  type: "call_permission_request",
+  action: { name: "call_permission_request" },
+  body: { text: "Can we call you on WhatsApp about your appointment?" }
+}
+```
+
+## Place the call
+
+Once the person agrees, call them from your linked number. This command connects them to your agent:
+
+```bash
+fonoster sipnet:calls:create \
+  --from +525512345678 \
+  --to +18095550188 \
+  --app-ref 6c1e2f4a-8b3d-4e7a-9f10-2d5c7b9e4a31
+```
+
+For the SDK and the call's status, see [Make outbound calls](/telephony/outbound-calls).
+
+## Find the price
+
+Meta charges your WhatsApp Business Account for two things:
+
+- **The call.** The price depends on the country of the person you call, how long the call lasts (in
+  6-second steps) and your monthly volume. See the rate cards in
+  [Calling pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/pricing).
+- **The request.** It's priced like any other WhatsApp message. See
+  [Messaging pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
+
+Meta doesn't charge for calls that people make to you.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| The call fails, and Meta's SIP response is `403 No Approved Call Permission Found` | The person hasn't agreed, or the permission ended. Run the script for that number. |
+| Error `132001` | The template isn't approved yet, or its name or language doesn't match the script. |
+| Error `131047` | You sent a free-form request more than 24 hours after the person last wrote. Use the template. |
+| Error `131026` | WhatsApp couldn't deliver the request. The person may have an old version of the app. |
+| `request sent`, but nothing arrives | Meta accepts a message before it delivers it. Look for the error in your app's `messages` webhook. |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card
+    title="Make outbound calls"
+    icon="phone-arrow-up-right"
+    href="/telephony/outbound-calls"
+  >
+    Call from your code and follow the call's status.
+  </Card>
+  <Card title="Detect answering machines" icon="voicemail" href="/telephony/amd">
+    Know whether a person or a voicemail picked up.
+  </Card>
+</CardGroup>

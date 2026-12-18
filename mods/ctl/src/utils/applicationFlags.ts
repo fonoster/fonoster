@@ -105,6 +105,11 @@ export const applicationFlags = {
     description:
       "milliseconds of caller audio AMD classifies (500 to 15000, default 4000); implies --amd"
   }),
+  "amd-hangup": Flags.boolean({
+    description:
+      "hang up when AMD finds voicemail, a machine or an IVR; implies --amd (--no-amd-hangup keeps the call up)",
+    allowNo: true
+  }),
   "noise-cancelling": Flags.string({
     description:
       "noise cancelling on the caller's audio: none, or a noise-cancelling provider in your catalog (such as aicoustics)"

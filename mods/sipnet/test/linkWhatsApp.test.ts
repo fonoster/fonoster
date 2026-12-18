@@ -46,6 +46,12 @@ const DIGITS = "525512345678";
 const TEL_URL = `tel:${PHONE_NUMBER}`;
 const INBOUND_URI = `wa-${LABEL}-${DIGITS}.${PSTN_ROOT}`;
 const SECOND_NUMBER = "+525598765432";
+// Meta's free test numbers are fictional +1 555 numbers with no real mobile prefix.
+const TEST_NUMBER = "+15556459139";
+// A real +1 number outside the US: its country must stay DO, not US.
+const DR_NUMBER = "+18093350000";
+// A well-formed number whose country code no country uses.
+const NO_COUNTRY_NUMBER = "+99912345678";
 const APP_REF = "4a2f8c1e-0b7d-4a51-9e3c-2f6d7a1b9c00";
 const SIP_PASSWORD = "m3ta-1ssued-s3cret-passw0rd";
 const PHONE_NUMBER_ID = "106612345678901";
@@ -301,6 +307,97 @@ describe("@sipnet[sipnet/linkWhatsApp]", function () {
       verifiedName: VERIFIED_NAME,
       metaConfigured: true
     });
+  });
+
+  it("with an access token, links Meta's test number +1 555 with country US", async function () {
+    // Arrange
+    const { numbers, whatsapp, invoke } = await setup();
+    whatsapp.inspectWhatsAppNumber.resolves({
+      phoneNumber: TEST_NUMBER,
+      verifiedName: "",
+      calling: { sip: { servers: [] } }
+    });
+
+    // Act
+    const callback = await invoke(withToken);
+
+    // Assert
+    expect(callback).to.have.been.calledOnceWith(null);
+    expect(numbers.createNumber.firstCall.args[0]).to.include({
+      telUrl: `tel:${TEST_NUMBER}`,
+      country: "USA",
+      countryIsoCode: "US"
+    });
+  });
+
+  it("with an access token, keeps a Dominican Republic +1 809 number's country DO", async function () {
+    // Arrange
+    const { numbers, whatsapp, invoke } = await setup();
+    whatsapp.inspectWhatsAppNumber.resolves({
+      phoneNumber: DR_NUMBER,
+      verifiedName: "",
+      calling: { sip: { servers: [] } }
+    });
+
+    // Act
+    const callback = await invoke(withToken);
+
+    // Assert
+    expect(callback).to.have.been.calledOnceWith(null);
+    expect(numbers.createNumber.firstCall.args[0]).to.include({
+      telUrl: `tel:${DR_NUMBER}`,
+      country: "DOM",
+      countryIsoCode: "DO"
+    });
+  });
+
+  it("re-links an owned number with no known country in place", async function () {
+    // Arrange
+    const { numbers, whatsapp, invoke } = await setup({
+      numbers: [
+        {
+          ref: "number-owned",
+          telUrl: `tel:${NO_COUNTRY_NUMBER}`,
+          extended: owned
+        }
+      ]
+    });
+    whatsapp.inspectWhatsAppNumber.resolves({
+      phoneNumber: NO_COUNTRY_NUMBER,
+      verifiedName: "",
+      calling: { sip: { servers: [] } }
+    });
+
+    // Act
+    const callback = await invoke(withToken);
+
+    // Assert
+    expect(callback).to.have.been.calledOnceWith(null);
+    expect(numbers.createNumber).to.not.have.been.called;
+    expect(numbers.updateNumber).to.have.been.calledOnce;
+  });
+
+  it("with an access token, refuses a number with no known country before touching Meta's settings", async function () {
+    // Arrange
+    const { numbers, trunks, credentials, whatsapp, invoke } = await setup();
+    whatsapp.inspectWhatsAppNumber.resolves({
+      phoneNumber: NO_COUNTRY_NUMBER,
+      verifiedName: "",
+      calling: { sip: { servers: [] } }
+    });
+
+    // Act
+    const callback = await invoke(withToken);
+
+    // Assert
+    expect(callback).to.have.been.calledOnceWithExactly({
+      code: grpc.status.INVALID_ARGUMENT,
+      message: `${NO_COUNTRY_NUMBER} has no country code we know`
+    });
+    expect(whatsapp.enableWhatsAppSipCalling).to.not.have.been.called;
+    expectNoWrites(credentials, "Credentials");
+    expectNoWrites(trunks, "Trunk");
+    expectNoWrites(numbers, "Number");
   });
 
   it("with an access token, refuses a number another workspace linked before touching Meta's settings", async function () {

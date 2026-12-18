@@ -20,6 +20,7 @@ import { EventEmitter } from "events";
 import * as chai from "chai";
 import { expect } from "chai";
 import chaiAsPromised from "chai-as-promised";
+import { Empty } from "google-protobuf/google/protobuf/empty_pb";
 import sinonChai from "sinon-chai";
 import * as pb from "../src/generated/node/calls_pb";
 
@@ -256,5 +257,59 @@ describe("@sdk[Calls]", function () {
     // Assert
     expect(sent?.getAppRef()).to.equal(appRef);
     expect(result.items[0].appRef).to.equal(appRef);
+  });
+
+  it("endCall sends EndCallRequest with the ref and resolves with nothing", async function () {
+    // Arrange
+    const { Calls } = await import("../src/Calls");
+    const ref = "9d7a9b63-9a8d-4150-a2b9-0df3301a4944";
+    let sent: pb.EndCallRequest | undefined;
+    const client = {
+      endCall: (
+        req: pb.EndCallRequest,
+        _metadata: unknown,
+        callback: (err: Error | null, res: unknown) => void
+      ) => {
+        sent = req;
+        callback(null, new Empty());
+      }
+    };
+    const calls = new Calls({
+      getCallsClient: () => client,
+      getMetadata: () => ({})
+    } as never);
+
+    // Act
+    const result = await calls.endCall(ref);
+
+    // Assert
+    expect(sent).to.be.instanceOf(pb.EndCallRequest);
+    expect(sent?.getRef()).to.equal(ref);
+    expect(result).to.equal(undefined);
+  });
+
+  it("endCall rejects with the API's error", async function () {
+    // Arrange
+    const { Calls } = await import("../src/Calls");
+    const client = {
+      endCall: (
+        _req: unknown,
+        _metadata: unknown,
+        callback: (err: Error | null, res: unknown) => void
+      ) =>
+        callback(
+          Object.assign(new Error("Call not found: x"), { code: 5 }),
+          null
+        )
+    };
+    const calls = new Calls({
+      getCallsClient: () => client,
+      getMetadata: () => ({})
+    } as never);
+
+    // Act and assert
+    await expect(
+      calls.endCall("9d7a9b63-9a8d-4150-a2b9-0df3301a4944")
+    ).to.be.rejectedWith("Call not found");
   });
 });

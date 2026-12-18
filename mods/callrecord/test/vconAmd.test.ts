@@ -72,6 +72,26 @@ describe("@callrecord/vcon answering machine detection", function () {
     expect(entry.amdStatus).to.equal("voicemail");
   });
 
+  it("says when AppBridge hung up on the verdict", function () {
+    const { vcon } = buildVcon(
+      "c3",
+      [
+        started,
+        event(1_200, { type: "amd.result", status: "machine" }),
+        event(1_210, { type: "amd.hangup", status: "machine" }),
+        event(1_300, { type: "call.ended", reason: "app_hangup" })
+      ],
+      { region: "us-east" }
+    );
+    expect(vcon.fonoster).to.have.nested.property("amd.hungUp", true);
+    const { vcon: kept } = buildVcon(
+      "c4",
+      [started, event(1_200, { type: "amd.result", status: "human" })],
+      { region: "us-east" }
+    );
+    expect(kept.fonoster).to.not.have.nested.property("amd.hungUp");
+  });
+
   it("has no verdict when AMD didn't run", function () {
     const { vcon } = buildVcon("c2", [started], { region: "us-east" });
     expect(vcon.fonoster).to.not.have.property("amd");

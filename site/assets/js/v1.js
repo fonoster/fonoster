@@ -154,6 +154,7 @@
       home: "meta.homeTitle",
       autopilot: "meta.autopilotTitle",
       pricing: "meta.pricingTitle",
+      brand: "meta.brandTitle",
       streams: "meta.streamsTitle",
       regions: "meta.regionsTitle",
       notfound: "meta.notFoundTitle"
@@ -763,6 +764,30 @@
     });
   };
 
+  /* ---------- Brand kit: click a color to copy its hex ---------- */
+  const initSwatches = () => {
+    const status = $("[data-copy-status]");
+    $$("[data-copy-hex]").forEach((button) => {
+      const label = $(".bk-swatch__hex", button);
+      const hex = button.dataset.copyHex;
+      let reset = null;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(hex);
+        } catch (e) {
+          return; // clipboard blocked: the hex stays on screen to select by hand
+        }
+        label.textContent = t("brand.copied");
+        status.textContent = `${hex} ${t("brand.copied")}`;
+        window.clearTimeout(reset);
+        reset = window.setTimeout(() => {
+          label.textContent = hex;
+          status.textContent = "";
+        }, 1500);
+      });
+    });
+  };
+
   /* ---------- Boot ---------- */
   initPrefs();
   initNav();
@@ -780,5 +805,6 @@
   initPrint();
   initCallMe();
   initContact();
+  initSwatches();
   setLang(lang, true);
 })();

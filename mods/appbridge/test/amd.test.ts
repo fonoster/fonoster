@@ -235,6 +235,89 @@ describe("@appbridge AMD listener", function () {
     expect(heard).to.have.length(0);
   });
 
+  it("[APB-054] hangs up on a machine verdict when the app asks to", async function () {
+    await start({ amd: { windowMs: 500, hangupOnMachine: true } });
+    const { callRef } = await harness.roomrNode.offerCall();
+    const { peer } = await harness.app.nextConnection();
+    // The app gets the verdict first, then the session ends and the node hangs up.
+    await waitFor(() => json(peer).find((m) => m.type === "amd.result"), 8000);
+    const end = await waitFor(() =>
+      json(peer).find((m) => m.type === "session.end")
+    );
+    expect(end.reason).to.equal("app_hangup");
+    const types = json(peer).map((m) => m.type);
+    expect(types.indexOf("amd.result")).to.be.lessThan(
+      types.indexOf("session.end")
+    );
+    await waitFor(() =>
+      harness.roomrNode.commands.find(
+        (c) => c.callRef === callRef && c.command.type === "hangup"
+      )
+    );
+    const recorded = (record.records.get(callRef) ?? []).map(
+      (e) => e.message as { type?: string; status?: string }
+    );
+    expect(recorded).to.deep.include({ type: "amd.hangup", status: "machine" });
+  });
+
+  it("[APB-054] keeps the call on a human verdict, and on any verdict without the setting", async function () {
+    await start({ amd: { windowMs: 500 } });
+    const { callRef } = await harness.roomrNode.offerCall();
+    const { peer } = await harness.app.nextConnection();
+    await waitFor(() => json(peer).find((m) => m.type === "amd.result"), 8000);
+    await sleep(300);
+    expect(json(peer).some((m) => m.type === "session.end")).to.equal(false);
+    harness.roomrNode.callerHangup(callRef);
+    await appbridge!.stop();
+    appbridge = undefined;
+
+    harness.roomrNode.configure({ callerAudio: { kind: "tone", ms: 600 } });
+    appbridge = await new AppBridge({
+      config: {
+        nats: { url: NATS_URL! },
+        session: { listen: "127.0.0.1:0" },
+        retry: { windowMs: 300, intervalMs: 100 },
+        apps: [
+          {
+            ref: "a",
+            url: harness.app.url,
+            protocol: "fonoster",
+            signingSecret: "s",
+            workspaceRef: "ws-1",
+            speech: { voice: "fake/default", language: "en-US" },
+            amd: { windowMs: 500, hangupOnMachine: true }
+          }
+        ],
+        providers: {
+          fake: {
+            adapter: "fake",
+            capabilities: ["tts", "stt"],
+            tts: { url: harness.providerUrls.tts },
+            stt: { url: harness.providerUrls.stt }
+          }
+        }
+      },
+      nats: nc,
+      record,
+      amdClassifier: async (): Promise<AmdVerdict> => ({
+        status: "human",
+        confidence: 0.9,
+        detector: "fake"
+      })
+    }).start();
+    harness.roomrNode.configure({ endpoint: appbridge.sessionEndpoint });
+    await harness.roomrNode.offerCall();
+    const second = await harness.app.nextConnection();
+    await waitFor(
+      () => json(second.peer).find((m) => m.type === "amd.result"),
+      8000
+    );
+    await sleep(300);
+    expect(json(second.peer).some((m) => m.type === "session.end")).to.equal(
+      false
+    );
+  });
+
   it("[APB-019] reports unknown without a classifier, and nothing for apps without amd", async function () {
     await start({ amd: true }, false);
     await harness.roomrNode.offerCall();
