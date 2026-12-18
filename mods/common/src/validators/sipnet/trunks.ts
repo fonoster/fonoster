@@ -59,9 +59,13 @@ const createTrunkRequestSchema = z.object({
       })
     )
     .max(10, { message: "At most 10 URIs" }),
-  ...numberFormatsSchema
+  ...numberFormatsSchema,
+  rewriteFromWithNumber: z.boolean().optional()
 });
 
-const updateTrunkRequestSchema = z.object(numberFormatsSchema);
+const updateTrunkRequestSchema = z.object({
+  ...numberFormatsSchema,
+  rewriteFromWithNumber: z.boolean().optional()
+});
 
 export { createTrunkRequestSchema, updateTrunkRequestSchema };

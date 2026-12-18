@@ -2335,6 +2335,7 @@ Creates a new Trunk in the Workspace.
 | request.calledNumberPrefix | <code>string</code> | Optional: 1 to 20 digits, * or #, with E164_WITHOUT_PLUS, NATIONAL or INTERNATIONAL |
 | request.callerNumberFormat | <code>NumberFormat</code> | Optional: as calledNumberFormat, for the caller number |
 | request.callerNumberPrefix | <code>string</code> | Optional: as calledNumberPrefix, for the caller number |
+| request.rewriteFromWithNumber | <code>boolean</code> | Optional: put the caller's number in the From header of outbound calls. On when left out; send false for a carrier that needs another From |
 
 **Example**  
 ```js
@@ -2412,6 +2413,7 @@ Updates an existing Trunk in the Workspace.
 | request.calledNumberPrefix | <code>string</code> | Optional: 1 to 20 digits, * or #, with E164_WITHOUT_PLUS, NATIONAL or INTERNATIONAL |
 | request.callerNumberFormat | <code>NumberFormat</code> | Optional: as calledNumberFormat, for the caller number |
 | request.callerNumberPrefix | <code>string</code> | Optional: as calledNumberPrefix, for the caller number |
+| request.rewriteFromWithNumber | <code>boolean</code> | Optional: put the caller's number in the From header of outbound calls (true or false). Leave it out to keep the Trunk's value |
 
 **Example**  
 ```js

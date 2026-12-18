@@ -114,6 +114,8 @@ message Trunk {
   NumberFormat caller_number_format = 13;
   // Digits, * or # added in front of the caller number (only with E164_WITHOUT_PLUS, NATIONAL or INTERNATIONAL)
   string caller_number_prefix = 14;
+  // The caller's number goes in the From header of outbound calls
+  bool rewrite_from_with_number = 15;
 }
 
 // The message for the Trunk.Create
@@ -140,6 +142,10 @@ message CreateTrunkRequest {
   NumberFormat caller_number_format = 10;
   // Digits, * or # added in front of the caller number (only with E164_WITHOUT_PLUS, NATIONAL or INTERNATIONAL)
   string caller_number_prefix = 11;
+  // The caller's number goes in the From header of outbound calls. Left out: on. The field is
+  // here for backwards compatibility, so a Trunk that needs the old From can turn the rewrite
+  // off; it may be removed if no one turns it off
+  optional bool rewrite_from_with_number = 12;
 }
 
 // The message for the Trunk.CreateTrunk response
@@ -174,6 +180,8 @@ message UpdateTrunkRequest {
   optional NumberFormat caller_number_format = 11;
   // Digits, * or # added in front of the caller number (only with E164_WITHOUT_PLUS, NATIONAL or INTERNATIONAL)
   optional string caller_number_prefix = 12;
+  // The caller's number goes in the From header of outbound calls. Left out: the Trunk keeps its value
+  optional bool rewrite_from_with_number = 13;
 }
 
 // The message for the Trunk.UpdateTrunk response

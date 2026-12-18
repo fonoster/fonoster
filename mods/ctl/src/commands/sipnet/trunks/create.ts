@@ -22,10 +22,15 @@ import { confirm, input, number, select } from "@inquirer/prompts";
 import { AuthenticatedCommand } from "../../../AuthenticatedCommand";
 import errorHandler from "../../../errorHandler";
 import { askNumberFormats } from "../../../utils/numberFormatQuestions";
+import { rewriteFromWithNumberOf, trunkFlags } from "../../../utils/trunkFlags";
 
 export default class Create extends AuthenticatedCommand<typeof Create> {
   static override readonly description = "add a new Trunk to the SIP network";
-  static override readonly examples = ["<%= config.bin %> <%= command.id %>"];
+  static override readonly examples = [
+    "<%= config.bin %> <%= command.id %>",
+    "<%= config.bin %> <%= command.id %> --no-rewrite-from-with-number"
+  ];
+  static override readonly flags = trunkFlags;
 
   public async run(): Promise<void> {
     this.log("This utility will help you add a new Trunk to the SIP network.");
@@ -126,7 +131,8 @@ export default class Create extends AuthenticatedCommand<typeof Create> {
         sendRegister: true,
         ...inboundAnswers,
         ...outboundAnswers,
-        ...numberFormats
+        ...numberFormats,
+        ...rewriteFromWithNumberOf(this.flags)
       } as unknown as CreateTrunkRequest);
 
       this.log("Done!");
