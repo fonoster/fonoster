@@ -84,6 +84,7 @@
                   "telephony/numbers",
                   "telephony/link-twilio",
                   "telephony/link-whatsapp",
+                  "telephony/whatsapp-call-permission",
                   "telephony/trunks",
                   "telephony/sip-agents",
                   "telephony/outbound-calls",
