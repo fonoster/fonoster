@@ -413,3 +413,38 @@ test("[DSH-068] a number not routed to an Agent or app can't be tested", async (
   }
   expect(api.callsTo("Calls/CreateCall")).toHaveLength(0);
 });
+
+test("[DSH-070] call parameters reach the app as the CreateCall request's metadata", async ({
+  page,
+  api
+}) => {
+  placeCalls(api, [[update("BUSY")]]);
+  await signIn(page, api);
+
+  const drawer = await openTestCall(page, ROUTED);
+  await drawer.getByLabel("Number to call").fill("+15551234567");
+  await drawer.getByRole("button", { name: "Parameters" }).click();
+  const add = drawer.getByRole("button", { name: "+ Add parameter" });
+  await add.click();
+  await add.click();
+  await drawer.getByLabel("Parameter 1 name").fill("name");
+  await drawer.getByLabel("Parameter 1 value").fill("Juan Pérez");
+  await drawer.getByLabel("Parameter 2 value").fill("15000");
+
+  // A value with no name: no call, and the message.
+  await drawer.getByRole("button", { name: "Call" }).click();
+  await expect(drawer.getByText("Give this parameter a name.")).toBeVisible();
+  expect(api.callsTo("Calls/CreateCall")).toHaveLength(0);
+
+  await drawer.getByLabel("Parameter 2 name").fill("amount");
+  await drawer.getByRole("button", { name: "Call" }).click();
+  await expect(drawer.getByText("Busy", { exact: true })).toBeVisible();
+  const sent = api.callsTo("Calls/CreateCall");
+  expect(sent).toHaveLength(1);
+  expect(
+    calls.CreateCallRequest.deserializeBinary(sent[0].request)
+      .getMetadata()
+      ?.toJavaScript()
+  ).toEqual({ name: "Juan Pérez", amount: "15000" });
+  await expect(drawer.getByText("Give this parameter a name.")).toHaveCount(0);
+});

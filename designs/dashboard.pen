@@ -119411,6 +119411,35 @@
                     }
                   ],
                   "id": "5pwF5e"
+                },
+                {
+                  "type": "frame",
+                  "id": "1b9Mq",
+                  "name": "Parameters toggle",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "zxjkI",
+                      "name": "Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$ui:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "9pytq",
+                      "name": "Parameters",
+                      "content": "Parameters",
+                      "fill": "$ui:--muted-foreground",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
                 }
               ],
               "id": "0UWZnp"
@@ -121097,6 +121126,34 @@
                     }
                   ],
                   "id": "eAi3QJ"
+                },
+                {
+                  "type": "frame",
+                  "id": "wZLqj",
+                  "name": "Parameters toggle",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "s5Vq3",
+                      "name": "Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$ui:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "W6aGY",
+                      "content": "Parameters",
+                      "fill": "$ui:--muted-foreground",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
                 }
               ],
               "id": "db25gV"
@@ -122783,6 +122840,34 @@
                     }
                   ],
                   "id": "kIw8aW"
+                },
+                {
+                  "type": "frame",
+                  "id": "3lxTy",
+                  "name": "Parameters toggle",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ewzU2",
+                      "name": "Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$ui:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "oHaUx",
+                      "content": "Parameters",
+                      "fill": "$ui:--muted-foreground",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
                 },
                 {
                   "type": "frame",
@@ -124596,6 +124681,34 @@
                     }
                   ],
                   "id": "XT3pMu"
+                },
+                {
+                  "type": "frame",
+                  "id": "0Q5gr",
+                  "name": "Parameters toggle",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "pBxwf",
+                      "name": "Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$ui:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "UIi7g",
+                      "content": "Parameters",
+                      "fill": "$ui:--muted-foreground",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
                 },
                 {
                   "type": "frame",
@@ -126413,6 +126526,34 @@
                 },
                 {
                   "type": "frame",
+                  "id": "8U6cJ",
+                  "name": "Parameters toggle",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "s5ICJ",
+                      "name": "Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$ui:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "YknMK",
+                      "content": "Parameters",
+                      "fill": "$ui:--muted-foreground",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
                   "name": "Status (aria-live polite)",
                   "width": "fill_container",
                   "fill": "$ui:surface-sunken",
@@ -128173,6 +128314,34 @@
                     }
                   ],
                   "id": "atWq69"
+                },
+                {
+                  "type": "frame",
+                  "id": "eGSlc",
+                  "name": "Parameters toggle",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "sBjVr",
+                      "name": "Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$ui:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "hst5e",
+                      "content": "Parameters",
+                      "fill": "$ui:--muted-foreground",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
                 },
                 {
                   "type": "frame",
@@ -129939,6 +130108,34 @@
                 },
                 {
                   "type": "frame",
+                  "id": "uEOFP",
+                  "name": "Parameters toggle",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "q52iN",
+                      "name": "Chevron",
+                      "width": 14,
+                      "height": 14,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$ui:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "rSHOB",
+                      "content": "Parameters",
+                      "fill": "$ui:--muted-foreground",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
                   "name": "Error alert",
                   "width": "fill_container",
                   "fill": "$ui:--card",
@@ -130026,7 +130223,7 @@
       "x": 12320,
       "y": 9060,
       "width": 1440,
-      "content": "Test call (#1391). Row menu: Edit, Test call, Delete. Test call is enabled when the Number has an appRef (Agent or app); otherwise disabled with the reason as visible text. Nothing is sent.\n\nDrawer: title is the Number (mono), subtitle \"Test call. <Agent or app> answers the call.\" One field, one button (Call; Hang up while the call is live). Focus starts in the field; Enter submits. Not E.164: field error, nothing sent.\n\nLive call (Calling…, Ringing…, Answered + timer): field read-only, one button \"Hang up\" (destructive, phone-off icon; disabled until CreateCall returns the ref and while EndCall is in flight), note \"Closing this panel ends the call.\" The status block is aria-live=\"polite\". Calling… uses the Ringing frame's layout.\n\nFinal states use the Ended/No answer layout, field editable, button \"Call again\":\n· stream ends after ANSWER → Call ended, duration\n· BUSY → Busy · The line was busy. Try again later.\n· ERROR → No answer · Nobody answered. Try again, or check the number.\n· FAILED → Call failed · The call couldn't be completed. Try again.\n· stream error → Can't show progress · The call may still be ringing. Check Calls for its result.\n\nCreateCall refused: error alert above the button (focus moves to it); typed number kept. trial_ended, insufficient_balance, concurrency_limit, RESOURCE_EXHAUSTED map to the copy in #1391.\n\nHang up (#1476) sends EndCall once and shows Call ended (the duration only when the call was answered) with Call again; a status that streams afterwards changes nothing. EndCall NOT_FOUND also shows Call ended; any other error shows the error alert \"Couldn't end the call. Try again, or hang up the phone.\", keeps the call's view and enables Hang up again.\n\nClosing the drawer while the call is live ends the call too: it sends EndCall once without waiting (as soon as the ref arrives, when CreateCall hasn't answered yet). Closing with no live call sends nothing. Focus returns to the row's Actions button.",
+      "content": "Test call (#1391). Row menu: Edit, Test call, Delete. Test call is enabled when the Number has an appRef (Agent or app); otherwise disabled with the reason as visible text. Nothing is sent.\n\nDrawer: title is the Number (mono), subtitle \"Test call. <Agent or app> answers the call.\" One field, one button (Call; Hang up while the call is live). Focus starts in the field; Enter submits. Not E.164: field error, nothing sent.\n\nLive call (Calling…, Ringing…, Answered + timer): field read-only, one button \"Hang up\" (destructive, phone-off icon; disabled until CreateCall returns the ref and while EndCall is in flight), note \"Closing this panel ends the call.\" The status block is aria-live=\"polite\". Calling… uses the Ringing frame's layout.\n\nFinal states use the Ended/No answer layout, field editable, button \"Call again\":\n· stream ends after ANSWER → Call ended, duration\n· BUSY → Busy · The line was busy. Try again later.\n· ERROR → No answer · Nobody answered. Try again, or check the number.\n· FAILED → Call failed · The call couldn't be completed. Try again.\n· stream error → Can't show progress · The call may still be ringing. Check Calls for its result.\n\nCreateCall refused: error alert above the button (focus moves to it); typed number kept. trial_ended, insufficient_balance, concurrency_limit, RESOURCE_EXHAUSTED map to the copy in #1391.\n\nHang up (#1476) sends EndCall once and shows Call ended (the duration only when the call was answered) with Call again; a status that streams afterwards changes nothing. EndCall NOT_FOUND also shows Call ended; any other error shows the error alert \"Couldn't end the call. Try again, or hang up the phone.\", keeps the call's view and enables Hang up again.\n\nClosing the drawer while the call is live ends the call too: it sends EndCall once without waiting (as soon as the ref arrives, when CreateCall hasn't answered yet). Closing with no live call sends nothing. Focus returns to the row's Actions button.\n\nParameters (#1477): a button under Number to call in every state, closed each time the drawer opens. Open: \"+ Add parameter\", then a row per parameter with a Name, a Value and a delete, as the Agent Tools editor. Sent as the call's metadata, every value as text; kept only while the drawer is open. A row with a value and no name, or a repeated name, places no call and shows its message under the row. While the call is live the fields are read-only, with no add or delete.",
       "id": "1a11Uh"
     },
     {
@@ -150203,6 +150400,3416 @@
       "y": 4780,
       "width": 480,
       "content": "App Speech matches the agent's Model & voice pickers.\n\n• Voice and Transcriber are rows that open in place, like an agent's. Closed, a row reads \"Deepgram · Aura 2 · Fernanda\" with the speed, or \"None\".\n• Voice: Vendor (None first, then every vendor with a text-to-speech model), Model, the voice list with language, gender and accent chips, a filter, the count, \"Or enter a voice ID\", and Speed 0.7×–1.2×.\n• Transcriber: Provider (None first), Model, then Language from the model's languages, and Patience (apps only).\n• None on Vendor or Provider leaves that part unset: the server picks.\n• Speech stays hidden for Twilio apps."
+    },
+    {
+      "type": "frame",
+      "id": "oxUV0",
+      "name": "Numbers / Test call / Drawer · Parameters",
+      "theme": {
+        "ui:mode": "dark"
+      },
+      "clip": true,
+      "width": 1440,
+      "height": 960,
+      "layout": "none",
+      "x": 26180,
+      "y": 8080,
+      "children": [
+        {
+          "type": "ref",
+          "id": "FC13n",
+          "ref": "ui:aqOKa",
+          "x": 0,
+          "y": 0,
+          "name": "Shell",
+          "theme": {
+            "ui:mode": "dark"
+          },
+          "descendants": {
+            "ui:t1cKU": {
+              "fill": "$ui:--sidebar-accent"
+            },
+            "ui:t1cKU/ui:xGT5g": {
+              "fill": "$ui:--sidebar-accent-foreground"
+            },
+            "ui:t1cKU/ui:TXca3": {
+              "fill": "$ui:--sidebar-accent-foreground"
+            },
+            "ui:gOtUO": {
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Content",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": [
+                    28,
+                    32,
+                    24,
+                    32
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Page header",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "name": "Title",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "name": "Numbers",
+                              "fill": "$ui:--foreground",
+                              "content": "Numbers",
+                              "fontFamily": "$ui:--font-secondary",
+                              "fontSize": 22,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "name": "Subtitle",
+                              "fill": "$ui:--muted-foreground",
+                              "content": "Phone numbers from your trunks, and where each one sends calls.",
+                              "fontFamily": "$ui:--font-secondary",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Header actions",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "ref": "ui:ZETEA",
+                              "name": "Create number",
+                              "descendants": {
+                                "ui:q5Hn5": {
+                                  "content": "Create number"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Table",
+                      "clip": true,
+                      "width": "fill_container",
+                      "fill": "$ui:--card",
+                      "cornerRadius": 12,
+                      "stroke": "$ui:--border",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "name": "Header row",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "$ui:--muted",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Number",
+                              "width": "fill_container",
+                              "height": 14,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "NUMBER",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "letterSpacing": 0.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Routes to",
+                              "width": 260,
+                              "height": 14,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "ROUTES TO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "letterSpacing": 0.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Trunk",
+                              "width": 170,
+                              "height": 14,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "TRUNK",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "letterSpacing": 0.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Location",
+                              "width": 170,
+                              "height": 14,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "LOCATION",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "letterSpacing": 0.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "x",
+                              "width": 30,
+                              "height": 14
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 829 555 0199",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Billing outbound",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "smart_toy",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Billing reminders",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Claro",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0177",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Billing inbound",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "smart_toy",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Billing reminders",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Altice",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+34 910 555 210",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Madrid front desk",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "smart_toy",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Front desk (ES)",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Telnyx EU",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Madrid, ES",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+34 910 555 211",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Madrid IVR",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "code_blocks",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Main menu IVR",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Telnyx EU",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Madrid, ES",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 415 555 0175",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Orders",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "smart_toy",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Order status",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Twilio",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "San Francisco, US",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0123",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Recording line",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "code_blocks",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Call recorder",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Claro",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0100",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Support desk",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "headset_mic",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "maria · SIP agent",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Claro",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0140",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Legacy support",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "code_blocks",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Support line (legacy)",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Claro",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0188",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Spare",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "block",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Not routed",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Altice",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "rib7y",
+          "x": 0,
+          "y": 0,
+          "name": "Overlay",
+          "width": 1440,
+          "height": 960,
+          "fill": "#000000A6",
+          "layout": "none"
+        },
+        {
+          "type": "frame",
+          "id": "lakQl",
+          "name": "Drawer",
+          "x": 960,
+          "y": 0,
+          "width": 480,
+          "height": 960,
+          "fill": "$ui:--card",
+          "stroke": "$ui:--border",
+          "strokeWidth": {
+            "left": 1
+          },
+          "strokeAlignment": "inner",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lAMAS",
+              "name": "Drawer header",
+              "width": "fill_container",
+              "stroke": "$ui:--border",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "padding": [
+                20,
+                24
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "s1PA4",
+                  "name": "Title",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "4K3MW",
+                      "fill": "$ui:--foreground",
+                      "content": "+1 809 555 0177",
+                      "fontFamily": "$ui:--font-primary",
+                      "fontSize": 18,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "a1RuZ",
+                      "name": "Sub",
+                      "fill": "$ui:--muted-foreground",
+                      "content": "Test call. Billing reminders answers the call.",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "icon",
+                  "id": "iDNAv",
+                  "name": "Close",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "x",
+                  "library": "lucide",
+                  "fill": "$ui:--muted-foreground"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wHnft",
+              "name": "Drawer body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 22,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "P4gS9",
+                  "name": "Field Number to call",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "3W77J",
+                      "name": "Label row",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RnhLL",
+                          "fill": "$ui:--muted-foreground",
+                          "content": "Number to call",
+                          "fontFamily": "$ui:--font-secondary",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F7tb3",
+                      "name": "Input",
+                      "width": "fill_container",
+                      "fill": "$ui:--background",
+                      "cornerRadius": "$ui:--radius-control",
+                      "stroke": "$ui:--input",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "gap": 10,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BUACU",
+                          "fill": "$ui:--foreground",
+                          "content": "+18095550100",
+                          "fontFamily": "$ui:--font-primary",
+                          "fontSize": 13,
+                          "fontWeight": "normal",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "2ci6f",
+                  "name": "Parameters",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aJWQP",
+                      "name": "Label row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Jdq4y",
+                          "name": "Parameters toggle",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "HrlBr",
+                              "name": "Chevron",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "chevron-down",
+                              "library": "lucide",
+                              "fill": "$ui:--muted-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "zkcax",
+                              "content": "Parameters",
+                              "fill": "$ui:--muted-foreground",
+                              "fontFamily": "$ui:--font-secondary",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "r1Ebq",
+                          "name": "Add param",
+                          "content": "+ Add parameter",
+                          "fill": "$ui:--muted-foreground",
+                          "fontFamily": "$ui:--font-secondary",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "2rSzX",
+                      "name": "Hint",
+                      "content": "Sent to the app when the call starts, as text.",
+                      "fill": "$ui:--muted-foreground",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HtePl",
+                      "name": "Param table",
+                      "clip": true,
+                      "width": "fill_container",
+                      "cornerRadius": "$ui:--radius-control",
+                      "stroke": "$ui:--input",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "2cV0F",
+                          "name": "Header",
+                          "width": "fill_container",
+                          "height": 32,
+                          "fill": "$ui:--muted",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "9UXNo",
+                              "name": "Name",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "xbuge",
+                                  "content": "NAME",
+                                  "fill": "$ui:--muted-foreground",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "B1nti",
+                              "name": "Value",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "XFhu7",
+                                  "content": "VALUE",
+                                  "fill": "$ui:--muted-foreground",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rhc50",
+                              "name": "Remove",
+                              "width": 20,
+                              "height": 14
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "2iqiu",
+                          "name": "Param name",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "$ui:--background",
+                          "stroke": "$ui:--input",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Z6vMc",
+                              "name": "Name",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "Mclgj",
+                                  "ref": "ui:cqqfg",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ui:ehaeO": {
+                                      "content": "name"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TjK9O",
+                              "name": "Value",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "yBJdf",
+                                  "ref": "ui:cqqfg",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ui:ehaeO": {
+                                      "content": "Juan Pérez"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "icon",
+                              "id": "IjDiB",
+                              "name": "Remove",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "trash-2",
+                              "library": "lucide",
+                              "fill": "$ui:--muted-foreground"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "EgLJl",
+                          "name": "Param amount",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "$ui:--background",
+                          "stroke": "$ui:--input",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "FfnLo",
+                              "name": "Name",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "JDLPn",
+                                  "ref": "ui:cqqfg",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ui:ehaeO": {
+                                      "content": "amount"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Jm5JN",
+                              "name": "Value",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "Do9hT",
+                                  "ref": "ui:cqqfg",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ui:ehaeO": {
+                                      "content": "15000"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "icon",
+                              "id": "7zNeu",
+                              "name": "Remove",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "trash-2",
+                              "library": "lucide",
+                              "fill": "$ui:--muted-foreground"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "kziOA",
+              "name": "Drawer footer",
+              "width": "fill_container",
+              "stroke": "$ui:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "padding": [
+                16,
+                24
+              ],
+              "justifyContent": "end",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "GkNEX",
+                  "ref": "ui:ZETEA",
+                  "name": "Call",
+                  "descendants": {
+                    "ui:mRGd3": {
+                      "enabled": false
+                    },
+                    "ui:q5Hn5": {
+                      "content": "Call"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "Y3gVx",
+      "name": "Numbers / Test call / Drawer · Parameters error",
+      "theme": {
+        "ui:mode": "dark"
+      },
+      "clip": true,
+      "width": 1440,
+      "height": 960,
+      "layout": "none",
+      "x": 27720,
+      "y": 8080,
+      "children": [
+        {
+          "type": "ref",
+          "id": "6Exnw",
+          "ref": "ui:aqOKa",
+          "x": 0,
+          "y": 0,
+          "name": "Shell",
+          "theme": {
+            "ui:mode": "dark"
+          },
+          "descendants": {
+            "ui:t1cKU": {
+              "fill": "$ui:--sidebar-accent"
+            },
+            "ui:t1cKU/ui:xGT5g": {
+              "fill": "$ui:--sidebar-accent-foreground"
+            },
+            "ui:t1cKU/ui:TXca3": {
+              "fill": "$ui:--sidebar-accent-foreground"
+            },
+            "ui:gOtUO": {
+              "children": [
+                {
+                  "type": "frame",
+                  "name": "Content",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": [
+                    28,
+                    32,
+                    24,
+                    32
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "name": "Page header",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "name": "Title",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "name": "Numbers",
+                              "fill": "$ui:--foreground",
+                              "content": "Numbers",
+                              "fontFamily": "$ui:--font-secondary",
+                              "fontSize": 22,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "name": "Subtitle",
+                              "fill": "$ui:--muted-foreground",
+                              "content": "Phone numbers from your trunks, and where each one sends calls.",
+                              "fontFamily": "$ui:--font-secondary",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Header actions",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ref",
+                              "ref": "ui:ZETEA",
+                              "name": "Create number",
+                              "descendants": {
+                                "ui:q5Hn5": {
+                                  "content": "Create number"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "name": "Table",
+                      "clip": true,
+                      "width": "fill_container",
+                      "fill": "$ui:--card",
+                      "cornerRadius": 12,
+                      "stroke": "$ui:--border",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "name": "Header row",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "$ui:--muted",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Number",
+                              "width": "fill_container",
+                              "height": 14,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "NUMBER",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "letterSpacing": 0.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Routes to",
+                              "width": 260,
+                              "height": 14,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "ROUTES TO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "letterSpacing": 0.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Trunk",
+                              "width": 170,
+                              "height": 14,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "TRUNK",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "letterSpacing": 0.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Location",
+                              "width": 170,
+                              "height": 14,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "LOCATION",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal",
+                                  "letterSpacing": 0.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "x",
+                              "width": 30,
+                              "height": 14
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 829 555 0199",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Billing outbound",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "smart_toy",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Billing reminders",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Claro",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0177",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Billing inbound",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "smart_toy",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Billing reminders",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Altice",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+34 910 555 210",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Madrid front desk",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "smart_toy",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Front desk (ES)",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Telnyx EU",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Madrid, ES",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+34 910 555 211",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Madrid IVR",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "code_blocks",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Main menu IVR",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Telnyx EU",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Madrid, ES",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 415 555 0175",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Orders",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "smart_toy",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Order status",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Twilio",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "San Francisco, US",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0123",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Recording line",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "code_blocks",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Call recorder",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Claro",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0100",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Support desk",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "headset_mic",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "maria · SIP agent",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Claro",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0140",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Legacy support",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "code_blocks",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "Support line (legacy)",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Claro",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "name": "Row",
+                          "width": "fill_container",
+                          "height": 58,
+                          "stroke": "$ui:--border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--foreground",
+                                  "content": "+1 809 555 0188",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Spare",
+                                  "fontFamily": "$ui:--font-primary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 260,
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "width": 15,
+                                  "height": 15,
+                                  "icon": "block",
+                                  "library": "Material Symbols Sharp",
+                                  "fill": "$ui:--muted-foreground"
+                                },
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Not routed",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Altice",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 170,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "Santo Domingo, DO",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "name": "Cell",
+                              "width": 30,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "fill": "$ui:--muted-foreground",
+                                  "content": "⋯",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "fPsY8",
+          "x": 0,
+          "y": 0,
+          "name": "Overlay",
+          "width": 1440,
+          "height": 960,
+          "fill": "#000000A6",
+          "layout": "none"
+        },
+        {
+          "type": "frame",
+          "id": "uXDCl",
+          "name": "Drawer",
+          "x": 960,
+          "y": 0,
+          "width": 480,
+          "height": 960,
+          "fill": "$ui:--card",
+          "stroke": "$ui:--border",
+          "strokeWidth": {
+            "left": 1
+          },
+          "strokeAlignment": "inner",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "oacyN",
+              "name": "Drawer header",
+              "width": "fill_container",
+              "stroke": "$ui:--border",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "padding": [
+                20,
+                24
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "uY9B6",
+                  "name": "Title",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "b6YBZ",
+                      "fill": "$ui:--foreground",
+                      "content": "+1 809 555 0177",
+                      "fontFamily": "$ui:--font-primary",
+                      "fontSize": 18,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "e1NBw",
+                      "name": "Sub",
+                      "fill": "$ui:--muted-foreground",
+                      "content": "Test call. Billing reminders answers the call.",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "icon",
+                  "id": "Su1QS",
+                  "name": "Close",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "x",
+                  "library": "lucide",
+                  "fill": "$ui:--muted-foreground"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "upq2S",
+              "name": "Drawer body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 22,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "FQZHY",
+                  "name": "Field Number to call",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "VPrXg",
+                      "name": "Label row",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "6hWne",
+                          "fill": "$ui:--muted-foreground",
+                          "content": "Number to call",
+                          "fontFamily": "$ui:--font-secondary",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "3GN8C",
+                      "name": "Input",
+                      "width": "fill_container",
+                      "fill": "$ui:--background",
+                      "cornerRadius": "$ui:--radius-control",
+                      "stroke": "$ui:--input",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "gap": 10,
+                      "padding": [
+                        10,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "axSF7",
+                          "fill": "$ui:--foreground",
+                          "content": "+18095550100",
+                          "fontFamily": "$ui:--font-primary",
+                          "fontSize": 13,
+                          "fontWeight": "normal",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "N03cu",
+                  "name": "Parameters",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "D2jLK",
+                      "name": "Label row",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fTzcx",
+                          "name": "Parameters toggle",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "LjmBL",
+                              "name": "Chevron",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "chevron-down",
+                              "library": "lucide",
+                              "fill": "$ui:--muted-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "F5S0I",
+                              "content": "Parameters",
+                              "fill": "$ui:--muted-foreground",
+                              "fontFamily": "$ui:--font-secondary",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "TzzL6",
+                          "name": "Add param",
+                          "content": "+ Add parameter",
+                          "fill": "$ui:--muted-foreground",
+                          "fontFamily": "$ui:--font-secondary",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "HesT9",
+                      "name": "Hint",
+                      "content": "Sent to the app when the call starts, as text.",
+                      "fill": "$ui:--muted-foreground",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BuZg0",
+                      "name": "Param table",
+                      "clip": true,
+                      "width": "fill_container",
+                      "cornerRadius": "$ui:--radius-control",
+                      "stroke": "$ui:--input",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "AWU3T",
+                          "name": "Header",
+                          "width": "fill_container",
+                          "height": 32,
+                          "fill": "$ui:--muted",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "YCL0Z",
+                              "name": "Name",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "z333H",
+                                  "content": "NAME",
+                                  "fill": "$ui:--muted-foreground",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "RkaY3",
+                              "name": "Value",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gUOTX",
+                                  "content": "VALUE",
+                                  "fill": "$ui:--muted-foreground",
+                                  "fontFamily": "$ui:--font-secondary",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "bGIu8",
+                              "name": "Remove",
+                              "width": 20,
+                              "height": 14
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "WVnWB",
+                          "name": "Param name",
+                          "width": "fill_container",
+                          "height": 40,
+                          "fill": "$ui:--background",
+                          "stroke": "$ui:--input",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "74sHj",
+                              "name": "Name",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "yx9mQ",
+                                  "ref": "ui:cqqfg",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ui:ehaeO": {
+                                      "content": "name"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "cIfAF",
+                              "name": "Value",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ref",
+                                  "id": "ljcjH",
+                                  "ref": "ui:cqqfg",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "ui:ehaeO": {
+                                      "content": "Juan Pérez"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "icon",
+                              "id": "RF9NO",
+                              "name": "Remove",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "trash-2",
+                              "library": "lucide",
+                              "fill": "$ui:--muted-foreground"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "1HkV2",
+                          "name": "Param no name",
+                          "width": "fill_container",
+                          "fill": "$ui:--background",
+                          "stroke": "$ui:--input",
+                          "strokeWidth": {
+                            "top": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": [
+                            6,
+                            12,
+                            8,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "GWGyd",
+                              "name": "Fields",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "PxHoI",
+                                  "name": "Name",
+                                  "width": 140,
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "rCuAK",
+                                      "ref": "ui:cqqfg",
+                                      "width": "fill_container",
+                                      "stroke": "$ui:--destructive",
+                                      "descendants": {
+                                        "ui:ehaeO": {
+                                          "content": ""
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "mjYyK",
+                                  "name": "Value",
+                                  "width": "fill_container",
+                                  "children": [
+                                    {
+                                      "type": "ref",
+                                      "id": "It7Y6",
+                                      "ref": "ui:cqqfg",
+                                      "width": "fill_container",
+                                      "descendants": {
+                                        "ui:ehaeO": {
+                                          "content": "15000"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "7clhC",
+                                  "name": "Remove",
+                                  "width": 14,
+                                  "height": 14,
+                                  "icon": "trash-2",
+                                  "library": "lucide",
+                                  "fill": "$ui:--muted-foreground"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "UOANW",
+                              "name": "Error",
+                              "content": "Give this parameter a name.",
+                              "fill": "$ui:--destructive",
+                              "fontFamily": "$ui:--font-secondary",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ghF9u",
+              "name": "Drawer footer",
+              "width": "fill_container",
+              "stroke": "$ui:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "padding": [
+                16,
+                24
+              ],
+              "justifyContent": "end",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "GLRZR",
+                  "ref": "ui:ZETEA",
+                  "name": "Call",
+                  "descendants": {
+                    "ui:mRGd3": {
+                      "enabled": false
+                    },
+                    "ui:q5Hn5": {
+                      "content": "Call"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "imports": {
