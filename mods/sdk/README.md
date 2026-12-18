@@ -1059,6 +1059,7 @@ Note that an active Fonoster deployment is required.
     * [.createCall(request)](#Calls+createCall) ⇒ <code>Object</code>
     * [.getCall(ref)](#Calls+getCall) ⇒ <code>Promise.&lt;CallDetailRecord&gt;</code>
     * [.listCalls(request)](#Calls+listCalls) ⇒ <code>Promise.&lt;ListCallsResponse&gt;</code>
+    * [.endCall(ref)](#Calls+endCall) ⇒ <code>Promise.&lt;void&gt;</code>
 
 <a name="new_Calls_new"></a>
 
@@ -1074,7 +1075,6 @@ Constructs a new Calls object.
 ```js
 const SDK = require("@fonoster/sdk");
 
-    * [.endCall(ref)](#Calls+endCall) ⇒ <code>Promise.&lt;void&gt;</code>
 async function main(request) {
   const apiKey = "your-api-key";
   const apiSecret = "your-api-secret"
