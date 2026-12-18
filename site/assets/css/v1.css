@@ -1542,7 +1542,8 @@ section[id] {
 }
 .footer__links {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 12px 28px;
   font-size: 14px;
   color: var(--text-2);
 }
@@ -3856,7 +3857,7 @@ section[id] {
     gap: 20px;
   }
   .footer__links {
-    gap: 24px;
+    gap: 12px 24px;
   }
   .footer__copy {
     order: 4;
@@ -4003,6 +4004,323 @@ section[id] {
 @media (max-width: 640px) {
   .contact__card {
     padding: 24px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .footer__in {
+    grid-template-columns: 1fr auto;
+  }
+  .footer__links {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+/* ---------- Brand kit ---------- */
+.bk-hero {
+  position: relative;
+}
+.bk-hero__in {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 64px;
+  padding-block: 104px 96px;
+}
+.bk-hero__copy {
+  max-width: 640px;
+}
+.bk-hero__copy .t-lead {
+  margin-top: 20px;
+}
+.bk-hero__get {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.bk-hero__note,
+.bk-font__weights {
+  font: 400 12px var(--mono);
+  color: var(--text-3);
+}
+.bk-section {
+  padding-block: 112px;
+  border-top: 1px solid var(--border);
+}
+.bk-section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bk-section h3 {
+  font-weight: 600;
+  font-size: 20px;
+}
+.bk-head {
+  margin-bottom: 56px;
+}
+.bk-head p {
+  max-width: 680px;
+  margin-top: 16px;
+  font-size: 18px;
+  color: var(--text-2);
+}
+.bk-logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+/* Fixed backgrounds: each tile shows where its file belongs, whatever the theme. */
+.bk-logo__art {
+  display: grid;
+  place-items: center;
+  height: 260px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.bk-logo__art--light {
+  background: #ffffff;
+}
+.bk-logo__art--dark {
+  background: #121212;
+}
+.bk-logo__art--icon {
+  background: #202020;
+}
+.bk-logo__info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-top: 18px;
+}
+.bk-logo__info h3 {
+  font-size: 17px;
+}
+.bk-logo__info p {
+  font-size: 14px;
+  color: var(--text-2);
+}
+.bk-logo__formats {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.bk-fmt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: 400 12px/1.2 var(--mono);
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.bk-fmt:hover {
+  background: var(--surface-raised);
+  border-color: var(--hl-border);
+}
+.bk-fmt .icon {
+  width: 12px;
+  height: 12px;
+}
+.bk-strip {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.bk-strip--brand {
+  --h: 220px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.bk-section .bk-strip--neutral {
+  --h: 140px;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 24px;
+}
+.bk-swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  height: var(--h);
+  padding: 20px;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.bk-swatch--dark {
+  color: #011900;
+}
+.bk-swatch--light {
+  color: #ffffff;
+}
+.bk-swatch:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -6px;
+}
+.bk-swatch b {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.bk-swatch__hex {
+  font: 400 12px/1.5 var(--mono);
+}
+.bk-font {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+  padding-block: 44px;
+  border-top: 1px solid var(--border);
+}
+.bk-font:last-child {
+  padding-bottom: 0;
+}
+.bk-font h3 {
+  font-weight: 500;
+}
+.bk-font div p {
+  font-size: 15px;
+  color: var(--text-2);
+}
+.bk-font__sample {
+  font-weight: 600;
+  font-size: clamp(30px, 4.2vw, 60px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.bk-font--mono h3 {
+  font-family: var(--mono);
+}
+.bk-font--mono .bk-font__sample {
+  font: 400 clamp(20px, 2.8vw, 40px) / 1.2 var(--mono);
+  letter-spacing: 0;
+}
+.bk-call {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 600px;
+  align-items: center;
+  gap: 96px;
+}
+.bk-call .bk-head {
+  margin: 0;
+}
+.bk-call__panel {
+  padding: 48px 40px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.bk-call .transcript {
+  max-width: 420px;
+  margin-inline: auto;
+}
+.bk-rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.bk-rules h3 {
+  padding-bottom: 18px;
+}
+.bk-rules li {
+  display: flex;
+  gap: 14px;
+  padding-block: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+}
+.bk-rules .icon {
+  margin-top: 4px;
+}
+@media (max-width: 1240px) {
+  .bk-call {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+  .bk-call__panel {
+    padding: 32px 24px;
+  }
+}
+@media (max-width: 960px) {
+  .bk-hero__in {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding-block: 64px;
+  }
+  .bk-hero__get {
+    align-items: flex-start;
+  }
+  .bk-section {
+    padding-block: 80px;
+  }
+  .bk-head {
+    margin-bottom: 40px;
+  }
+  .bk-logos,
+  .bk-call,
+  .bk-rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bk-rules {
+    gap: 40px;
+  }
+  .bk-section .bk-strip--neutral {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bk-font {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 28px;
+  }
+}
+@media (max-width: 640px) {
+  .bk-hero__in {
+    padding-block: 48px 56px;
+  }
+  .bk-section {
+    padding-block: 64px;
+  }
+  .bk-head {
+    margin-bottom: 32px;
+  }
+  .bk-head p {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .bk-logo__art {
+    height: 180px;
+  }
+  .bk-logo__art img[width="240"] {
+    width: 200px;
+    height: auto;
+  }
+  .bk-section .bk-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bk-strip--brand {
+    --h: 120px;
+  }
+  .bk-section .bk-strip--neutral {
+    --h: 96px;
+  }
+  .bk-swatch {
+    padding: 16px;
+  }
+  .bk-call__panel {
+    padding: 28px 18px;
+  }
+  .bk-rules li {
+    padding-block: 14px;
+    font-size: 15px;
   }
 }
 

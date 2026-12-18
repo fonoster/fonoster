@@ -2,8 +2,8 @@
 
 The marketing site. Plain HTML + CSS + JS, deployed as-is to GitHub Pages by `.github/workflows/gh-pages.yml` (everything in `site/` except this README).
 
-- Designs: `designs/website.pen` (frames: Home, Autopilot, Streams, Private Regions, Pricing — each Desktop + Mobile — plus Nav / Products menu, 404 / Desktop, Share Image, Components)
-- Pages: `index.html` (home), `streams/` (Bidirectional Streams), `autopilot/`, `private-regions/`, `pricing/`, `terms/` and `privacy/` (legal text, English only; linked from every footer and from Stripe's public details), `404.html` (absolute paths, since GitHub Pages serves it at any missing URL)
+- Designs: `designs/website.pen` (frames: Home, Autopilot, Streams, Private Regions, Pricing, Brand — each Desktop + Mobile — plus Nav / Products menu, 404 / Desktop, Share Image, Components)
+- Pages: `index.html` (home), `streams/` (Bidirectional Streams), `autopilot/`, `private-regions/`, `pricing/`, `brand/` (brand kit, linked only from the footer), `terms/` and `privacy/` (legal text, English only; linked from every footer and from Stripe's public details), `404.html` (absolute paths, since GitHub Pages serves it at any missing URL)
 - Redirects: `v1/` → `/` (old preview links), `docs/` → docs.fonoster.com
 - SEO: `sitemap.xml`, `robots.txt`, canonical + Open Graph tags (`assets/img/og.png`, from the "Share Image" frame in Pencil)
 - Analytics: Google Analytics `G-49RD5H9MR3` in every page head (same property as the previous site)
@@ -37,6 +37,15 @@ The strip above the nav comes from `assets/js/notice.js`. To change it, edit `NO
 - Keep it to about one line on desktop.
 
 Every page loads the file as the first thing in `<body>`, so the bar is drawn before the nav and nothing below it moves. Keep it that way when adding a page.
+
+## Brand kit
+
+`brand/` serves the files in `assets/brand/`. The SVGs are the source: `fonoster-logo.svg` and `fonoster-logo-dark.svg` are copies of `assets/img/logo.svg` and `logo-dark.svg`, and `fonoster-icon.svg` is the dashboard favicon. After changing one:
+
+1. Export its PNG again with a transparent background (logos 1600 px wide, icon 1024 px).
+2. Rebuild `fonoster-brand-kit.zip` from the three SVGs, the three PNGs and `README.txt`, inside a `fonoster-brand-kit/` folder.
+
+Colors, type and usage rules are written in the page, in `i18n.js` and in `README.txt`. Change all three together.
 
 ## Motion
 
