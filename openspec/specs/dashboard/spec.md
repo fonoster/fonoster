@@ -454,6 +454,12 @@ an answered call closes, or Busy, No answer or Call failed. While the call is li
 be read-only, there SHALL be no button, and the drawer SHALL say that closing it doesn't end the call.
 A refused `CreateCall` SHALL show its reason in plain words, never a raw code. Closing the drawer
 SHALL only stop reading the status stream: it sends nothing, and focus returns to the row's actions.
+The drawer SHALL also take optional Parameters, closed and with no rows each time it opens: one
+name and value per row, added with "+ Add parameter" and removed with each row's delete, both trimmed,
+empty rows skipped, sent as `CreateCall`'s `metadata` with every value as text, and no `metadata` when
+there are none. A row with a value and no name ("Give this parameter a name.") or a name an earlier
+row used ("This name is already used.") SHALL place no call, open the section and show the message
+under that row. While the call is live the rows SHALL be read-only, with no add or delete.
 
 #### Scenario: Call from a routed number
 
@@ -475,3 +481,8 @@ SHALL only stop reading the status stream: it sends nothing, and focus returns t
 
 - **WHEN** the user opens the row menu of a Number routed to a SIP agent, or not routed
 - **THEN** Test call is disabled with "Route this number to an Agent or app to test it", and no `CreateCall` is sent
+
+#### Scenario: Call parameters reach the app
+
+- **WHEN** Parameters has the rows `name` = `Juan Pérez` and `amount` = `15000` and the user presses Call
+- **THEN** `CreateCall` carries metadata `{ name: "Juan Pérez", amount: "15000" }`

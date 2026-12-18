@@ -296,6 +296,19 @@ The SDK's `calls.createCall` against mocked gRPC-Web: CreateCall answers a ref, 
 
 **Pass.** Test call to +15551234567 sends CreateCall with the Number's E.164, that destination and its appRef; the drawer shows Calling, Ringing, Answered, then Call ended when the stream closes; a refused CreateCall shows its mapped message (`insufficient_balance`: "Credits have run out. Calls are paused in this workspace."); a BUSY stream shows Busy; a SIP agent Number's Test call is disabled with its note. **Fail.** A wrong from/to/appRef, a drawer stuck on a status, Answered on an unanswered call, a raw error code, or an enabled Test call on a SIP agent Number.
 
+### DSH-070 Test call parameters reach the app as the call's metadata
+
+- **Spec:** dashboard / Numbers have a test call / Call parameters reach the app
+- **Priority:** P1
+- **Tier:** pr
+- **Proof:** Stop passing `metadata` from the drawer's `call.start`; the test must go red on the CreateCall request.
+- **Fault:** faults/DSH-070.patch
+- **Test:** mods/dashboard/e2e/numbers.community.spec.ts
+
+The SDK's `calls.createCall` against mocked gRPC-Web, as in DSH-068; the test decodes the serialized `CreateCall` request's metadata Struct.
+
+**Pass.** With the Parameters rows `name` = `Juan Pérez` and `amount` = `15000`, the serialized `CreateCall` request's metadata decodes to `{ name: "Juan Pérez", amount: "15000" }`; with a row that has a value and no name, no `CreateCall` is sent and "Give this parameter a name." shows. **Fail.** No metadata, a value sent as anything but text, or a call placed with a bad row.
+
 ### DSH-069 A test call naming another workspace's app is refused
 
 - **Spec:** talk-in-browser / Test tokens stay in their workspace / Another workspace's agent
