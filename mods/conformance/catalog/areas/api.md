@@ -1126,3 +1126,17 @@ sipnet's CreateAgent handler built with a key Routr 3 doesn't hold.
 A Number on a Trunk routed to an app, and an Agent on a Domain, through each client against Routr 3.
 
 **Pass.** After an update with only a new name, get returns the Trunk and the app; after `trunkRef: ""` and `appRef: ""`, get returns no Trunk, no `appRef` and no `agentAor`; after `domainRef: ""`, the Agent has no Domain. **Fail.** A rename drops a ref, or an empty ref leaves the old one.
+
+### API-085 A workspace ends its own live call, and only its own
+
+- **Spec:** control-plane / Calls can be ended through the API / A ringing call of the workspace
+- **Spec:** control-plane / Calls can be ended through the API / Another workspace's call
+- **Priority:** P0
+- **Proof:** Skip the workspace check on the call's app in `apiserver/src/calls/endCall.ts` (`liveNodeOf`); workspace B's EndCall ends the call and the test goes red.
+- **Fault:** faults/API-085.patch
+- **Test:** mods/conformance/test/api/endCall.api.ts
+
+A node in roomr-fake places an outbound call for an app of workspace A to a callee that keeps ringing; the apiserver learns the call from the node's events. Through each client, EndCall from workspace B, then from workspace A.
+
+**Pass.** B's EndCall answers `NOT_FOUND` `Call not found: <ref>`, the node gets no EndCall and the call keeps ringing; A's EndCall answers OK and the node publishes `call.ended` with cause `removed`. **Fail.** B's EndCall answers OK or reaches the node, or A's call keeps ringing.
+

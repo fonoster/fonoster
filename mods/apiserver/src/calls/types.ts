@@ -45,6 +45,10 @@ type GetCallRequest = {
   ref: string;
 };
 
+type EndCallRequest = {
+  ref: string;
+};
+
 type CallPublisher = {
   /** Resolves once a Roomr node has accepted the call; rejects with a CallPlacementError. */
   publishCall: (
@@ -88,6 +92,7 @@ export {
   CallPublisher,
   CallStream,
   CreateCallRequest,
+  EndCallRequest,
   GetCallRequest,
   ListCallsRequest,
   ListCallsResponse,

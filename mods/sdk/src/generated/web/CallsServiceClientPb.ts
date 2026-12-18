@@ -18,6 +18,7 @@
 import * as grpcWeb from 'grpc-web';
 
 import * as calls_pb from './calls_pb'; // proto import: "calls.proto"
+import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty_pb'; // proto import: "google/protobuf/empty.proto"
 
 
 export class CallsClient {
@@ -188,6 +189,49 @@ export class CallsClient {
       request,
       metadata || {},
       this.methodDescriptorTrackCall);
+  }
+
+  methodDescriptorEndCall = new grpcWeb.MethodDescriptor(
+    '/fonoster.calls.v1beta2.Calls/EndCall',
+    grpcWeb.MethodType.UNARY,
+    calls_pb.EndCallRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: calls_pb.EndCallRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  endCall(
+    request: calls_pb.EndCallRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  endCall(
+    request: calls_pb.EndCallRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  endCall(
+    request: calls_pb.EndCallRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/fonoster.calls.v1beta2.Calls/EndCall',
+        request,
+        metadata || {},
+        this.methodDescriptorEndCall,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/fonoster.calls.v1beta2.Calls/EndCall',
+    request,
+    metadata || {},
+    this.methodDescriptorEndCall);
   }
 
 }

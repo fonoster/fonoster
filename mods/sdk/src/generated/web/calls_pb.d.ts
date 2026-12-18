@@ -1,5 +1,6 @@
 import * as jspb from 'google-protobuf'
 
+import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty_pb'; // proto import: "google/protobuf/empty.proto"
 import * as google_protobuf_struct_pb from 'google-protobuf/google/protobuf/struct_pb'; // proto import: "google/protobuf/struct.proto"
 
 
@@ -231,6 +232,24 @@ export class GetCallRequest extends jspb.Message {
 }
 
 export namespace GetCallRequest {
+  export type AsObject = {
+    ref: string,
+  }
+}
+
+export class EndCallRequest extends jspb.Message {
+  getRef(): string;
+  setRef(value: string): EndCallRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): EndCallRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: EndCallRequest): EndCallRequest.AsObject;
+  static serializeBinaryToWriter(message: EndCallRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): EndCallRequest;
+  static deserializeBinaryFromReader(message: EndCallRequest, reader: jspb.BinaryReader): EndCallRequest;
+}
+
+export namespace EndCallRequest {
   export type AsObject = {
     ref: string,
   }
