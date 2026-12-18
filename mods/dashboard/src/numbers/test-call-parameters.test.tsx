@@ -161,6 +161,18 @@ describe("readParameters", () => {
     expect(
       readParameters([row("note", ""), row("url", "https://example.com/?a=b")])
     ).toEqual({ parameters: { note: "", url: "https://example.com/?a=b" } });
+    // Names Object.prototype has are ordinary names.
+    const read = readParameters([
+      row("constructor", "x"),
+      row("__proto__", "y")
+    ]);
+    expect(read).not.toHaveProperty("errors");
+    expect(Object.entries((read as { parameters: object }).parameters)).toEqual(
+      [
+        ["constructor", "x"],
+        ["__proto__", "y"]
+      ]
+    );
   });
 
   it("refuses a row with a value and no name, and a repeated name", () => {

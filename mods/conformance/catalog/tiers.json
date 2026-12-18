@@ -1222,6 +1222,11 @@
     "pri": "P1",
     "trials": null
   },
+  "DSH-070": {
+    "tier": "pr",
+    "pri": "P1",
+    "trials": null
+  },
   "DSH-069": {
     "tier": "nightly",
     "pri": "P0",

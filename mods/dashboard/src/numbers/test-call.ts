@@ -132,15 +132,18 @@ export type ParameterRow = { name: string; value: string };
 export function readParameters(
   rows: ParameterRow[]
 ): { parameters: Record<string, string> } | { errors: Record<number, string> } {
-  const parameters: Record<string, string> = {};
+  // A Map, so names like "constructor" or "__proto__" are ordinary names.
+  const parameters = new Map<string, string>();
   const errors: Record<number, string> = {};
   rows.forEach((row, i) => {
     const name = row.name.trim();
     const value = row.value.trim();
     if (!name && !value) return;
     if (!name) errors[i] = "Give this parameter a name.";
-    else if (name in parameters) errors[i] = "This name is already used.";
-    else parameters[name] = value;
+    else if (parameters.has(name)) errors[i] = "This name is already used.";
+    else parameters.set(name, value);
   });
-  return Object.keys(errors).length ? { errors } : { parameters };
+  return Object.keys(errors).length
+    ? { errors }
+    : { parameters: Object.fromEntries(parameters) };
 }
