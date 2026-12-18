@@ -17,7 +17,7 @@
  * limitations under the License.
  */
 import type { INumber } from "@fonoster/types";
-import { Lock, Phone, PhoneMissed, PhoneOff } from "lucide-react";
+import { ChevronRight, Lock, Phone, PhoneMissed, PhoneOff } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { CALLS_PAUSED } from "~/billing/calls-paused";
 import { useCallsPaused } from "~/billing/calls-paused.service";
@@ -26,11 +26,13 @@ import { Button } from "~/components/ui/button";
 import { Field } from "~/components/ui/field";
 import { Input } from "~/components/ui/input";
 import { Sheet, SheetContent } from "~/components/ui/sheet";
+import { Textarea } from "~/components/ui/textarea";
 import { cn } from "~/lib/utils";
 import { formatNumber } from "./routing";
 import {
   fromNumber,
   pausedByBilling,
+  readParameters,
   testCallError,
   toE164,
   VIEWS,
@@ -85,6 +87,9 @@ function TestCall({
   const { paused, refresh } = useCallsPaused();
   const [to, setTo] = useState("");
   const [invalid, setInvalid] = useState(false);
+  const [parameters, setParameters] = useState("");
+  const [parametersOpen, setParametersOpen] = useState(false);
+  const [badParameters, setBadParameters] = useState(false);
   const alertRef = useRef<HTMLDivElement>(null);
   const noteId = useId();
   const alertId = useId();
@@ -100,11 +105,19 @@ function TestCall({
     if (call.live || paused) return;
     const e164 = toE164(to);
     setInvalid(!e164);
-    if (!e164 || !number.appRef) return;
+    const read = readParameters(parameters);
+    const bad = "error" in read;
+    setBadParameters(bad);
+    if (bad) setParametersOpen(true);
+    if (!e164 || bad || !number.appRef) return;
+    const metadata = Object.keys(read.parameters).length
+      ? { metadata: read.parameters }
+      : {};
     void call.start({
       from: fromNumber(number.telUrl),
       to: e164,
-      appRef: number.appRef
+      appRef: number.appRef,
+      ...metadata
     });
   };
 
@@ -181,6 +194,14 @@ function TestCall({
             </div>
           )}
         </Field>
+        <Parameters
+          value={parameters}
+          onChange={setParameters}
+          open={parametersOpen}
+          onOpenChange={setParametersOpen}
+          invalid={badParameters}
+          readOnly={call.live}
+        />
         {call.status !== "idle" && <CallStatus {...call} />}
         {call.live && (
           <Alert variant="note">
@@ -195,6 +216,76 @@ function TestCall({
         )}
       </form>
     </SheetContent>
+  );
+}
+
+/** Call parameters, sent as CreateCall's metadata. Closed each time the drawer opens. */
+function Parameters({
+  value,
+  onChange,
+  open,
+  onOpenChange,
+  invalid,
+  readOnly
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  invalid: boolean;
+  readOnly: boolean;
+}) {
+  const id = useId();
+  const hintId = `${id}-hint`;
+  const errorId = `${id}-error`;
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => onOpenChange(!open)}
+        className="flex w-fit cursor-pointer items-center gap-1.5 rounded-control font-display text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <ChevronRight
+          className={cn("size-3.5 transition-transform", open && "rotate-90")}
+          aria-hidden
+        />
+        Parameters
+      </button>
+      {open && (
+        <div id={id} className="flex flex-col gap-2">
+          <p
+            id={hintId}
+            className="font-display text-[11px] text-text-secondary"
+          >
+            Sent to the app when the call starts. One per line, as name=value.
+          </p>
+          <Textarea
+            aria-label="Parameters"
+            aria-describedby={invalid ? `${hintId} ${errorId}` : hintId}
+            aria-invalid={invalid}
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            readOnly={readOnly}
+            spellCheck={false}
+            className={cn(
+              "font-mono",
+              readOnly && "bg-muted text-muted-foreground"
+            )}
+          />
+          {invalid && (
+            <p
+              id={errorId}
+              role="alert"
+              className="font-display text-[11px] text-destructive"
+            >
+              Write each parameter as name=value.
+            </p>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 

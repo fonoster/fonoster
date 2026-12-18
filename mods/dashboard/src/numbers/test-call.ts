@@ -120,3 +120,21 @@ export function testCallError(error: unknown): string {
   if (reason && REFUSALS[reason]) return REFUSALS[reason];
   return errorMessage(error);
 }
+
+/**
+ * The Parameters box as CreateCall's metadata: one name=value per line, split on the first "=",
+ * both sides trimmed, blank lines skipped, the last value of a repeated name kept. Values stay text.
+ */
+export function readParameters(
+  text: string
+): { parameters: Record<string, string> } | { error: true } {
+  const parameters: Record<string, string> = {};
+  for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
+    const at = line.indexOf("=");
+    const name = at === -1 ? "" : line.slice(0, at).trim();
+    if (!name) return { error: true };
+    parameters[name] = line.slice(at + 1).trim();
+  }
+  return { parameters };
+}
