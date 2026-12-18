@@ -90,7 +90,7 @@ function Harness() {
 function setup(createCall = idleCall()) {
   const sdk = {
     billing: { getCallsStatus: vi.fn().mockResolvedValue({ paused: false }) },
-    calls: { createCall }
+    calls: { createCall, endCall: vi.fn().mockResolvedValue(undefined) }
   };
   const view = renderScreen(
     <WorkspaceProvider value={testWorkspace}>

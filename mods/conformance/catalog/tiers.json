@@ -424,6 +424,11 @@
     "pri": "P0",
     "trials": null
   },
+  "API-086": {
+    "tier": "pr",
+    "pri": "P0",
+    "trials": null
+  },
   "APB-001": {
     "tier": "pr",
     "pri": "P0",
@@ -1235,6 +1240,11 @@
   "DSH-069": {
     "tier": "nightly",
     "pri": "P0",
+    "trials": null
+  },
+  "DSH-071": {
+    "tier": "pr",
+    "pri": "P1",
     "trials": null
   },
   "DSH-018": {

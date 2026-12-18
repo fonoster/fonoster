@@ -240,3 +240,24 @@ the region's record writer seal the call's minimal record in the app's workspace
 #### Scenario: An answered call is AppBridge's
 - **WHEN** an outbound call is answered and later ends
 - **THEN** the control plane writes no failed record and sends no `call.failed` for it
+
+### Requirement: Calls can be ended through the API
+
+`EndCall(ref)` SHALL end a live call of the caller's workspace with Roomr's `EndCall` on the call's
+node: CANCEL while it rings, BYE once answered, cause `removed`. A call is the workspace's when its
+session registry entry `calls.<ref>` names the workspace, or when a node event of the call names an
+app of the workspace in `metadata.app_ref`. A call that already has a record for the workspace
+SHALL answer OK and send nothing. Another workspace's call and an unknown call SHALL get the same
+`NOT_FOUND` `Call not found: <ref>`, and no `EndCall` SHALL reach a node for either. A node that
+answers `NOT_FOUND` SHALL count as ended; a node that fails otherwise, or has no known address,
+SHALL answer `UNAVAILABLE`.
+
+#### Scenario: A ringing call of the workspace
+- **WHEN** an outbound call for an app of workspace `A` rings and `A` calls `EndCall` with its ref
+- **THEN** the answer is empty
+- **AND** the call's node ends the call and publishes `call.ended` with cause `removed`
+
+#### Scenario: Another workspace's call
+- **WHEN** an outbound call for an app of workspace `A` rings and workspace `B` calls `EndCall` with its ref
+- **THEN** the answer is `NOT_FOUND` `Call not found: <ref>`
+- **AND** no `EndCall` reaches the node and the call keeps ringing

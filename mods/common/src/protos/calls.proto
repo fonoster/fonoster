@@ -20,6 +20,7 @@ syntax = "proto3";
 
 package fonoster.calls.v1beta2;
 
+import "google/protobuf/empty.proto";
 import "google/protobuf/struct.proto";
 
 // Calls service definition
@@ -32,6 +33,8 @@ service Calls {
   rpc GetCall (GetCallRequest) returns (CallDetailRecord) {}
   // Stream call status
   rpc TrackCall (TrackCallRequest) returns (stream TrackCallResponse) {}
+  // End a live call of the workspace
+  rpc EndCall (EndCallRequest) returns (google.protobuf.Empty) {}
 }
 
 enum CallType {
@@ -160,6 +163,12 @@ message ListCallsResponse {
 
 // The request message for Calls.GetCall
 message GetCallRequest {
+  // The unique identifier of the Call
+  string ref = 1;
+}
+
+// The request message for Calls.EndCall
+message EndCallRequest {
   // The unique identifier of the Call
   string ref = 1;
 }

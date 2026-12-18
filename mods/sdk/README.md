@@ -1059,6 +1059,7 @@ Note that an active Fonoster deployment is required.
     * [.createCall(request)](#Calls+createCall) ⇒ <code>Object</code>
     * [.getCall(ref)](#Calls+getCall) ⇒ <code>Promise.&lt;CallDetailRecord&gt;</code>
     * [.listCalls(request)](#Calls+listCalls) ⇒ <code>Promise.&lt;ListCallsResponse&gt;</code>
+    * [.endCall(ref)](#Calls+endCall) ⇒ <code>Promise.&lt;void&gt;</code>
 
 <a name="new_Calls_new"></a>
 
@@ -1181,6 +1182,38 @@ Retrieves a list of Calls from a Workspace.
 | request.appRef | <code>string</code> | Optional. Lists only the Calls the App with this reference handled |
 | request.from | <code>string</code> | Optional. Lists only the Calls whose caller is exactly this value, as the Call carried it (e.g. "+15551234567", "sip:+15551234567@carrier.example;user=phone"). There is no normalization: "+15551234567" does not match "tel:+15551234567". At most 256 characters, no control characters (CR, LF, NUL...); otherwise the request fails with INVALID_ARGUMENT |
 | request.to | <code>string</code> | Optional. Lists only the Calls whose callee is exactly this value; same rules as `from` |
+<a name="Calls+endCall"></a>
+
+### calls.endCall(ref) ⇒ <code>Promise.&lt;void&gt;</code>
+Ends a live Call of the Workspace, while it rings or after it is answered.
+A Call ended while ringing is recorded as a failed Call and its `statusStream`
+ends with `FAILED`; an answered Call ended this way is recorded with end reason
+`app_hangup`. A Call that already ended resolves too. An unknown Call, or one
+of another Workspace, rejects with NOT_FOUND.
+
+**Kind**: instance method of [<code>Calls</code>](#Calls)  
+**Returns**: <code>Promise.&lt;void&gt;</code> - - Resolves once the Call's media node was told to end it  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| ref | <code>string</code> | The reference of the Call to end |
+
+**Example**  
+```js
+const calls = new SDK.Calls(client); // Existing client object
+
+const { ref } = await calls.createCall({
+  from: "+18095550100",
+  to: "+18295550123",
+  appRef: "00000000-0000-0000-0000-000000000000"
+});
+
+// While it rings, or after it is answered:
+calls
+  .endCall(ref)
+  .then(() => console.log("Call ended")) // successful response
+  .catch(console.error); // an error occurred
+```
 
 **Example**  
 ```js

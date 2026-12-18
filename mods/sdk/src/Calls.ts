@@ -35,6 +35,7 @@ import {
   CallType,
   CreateCallRequest as CreateCallRequestPB,
   CreateCallResponse as CreateCallResponsePB,
+  EndCallRequest as EndCallRequestPB,
   GetCallRequest as GetCallRequestPB,
   ListCallsRequest as ListCallsRequestPB,
   ListCallsResponse as ListCallsResponsePB,
@@ -247,6 +248,40 @@ class Calls {
         ["direction", CallDirection],
         ["amdStatus", CallDetailRecordPB.AmdStatus]
       ]
+    });
+  }
+
+  /**
+   * Ends a live Call of the Workspace, while it rings or after it is answered.
+   * A Call ended while ringing is recorded as a failed Call and its `statusStream`
+   * ends with `FAILED`; an answered Call ended this way is recorded with end reason
+   * `app_hangup`. A Call that already ended resolves too. An unknown Call, or one
+   * of another Workspace, rejects with NOT_FOUND.
+   *
+   * @param {string} ref - The reference of the Call to end
+   * @return {Promise<void>} - Resolves once the Call's media node was told to end it
+   * @example
+   * const calls = new SDK.Calls(client); // Existing client object
+   *
+   * const { ref } = await calls.createCall({
+   *   from: "+18095550100",
+   *   to: "+18295550123",
+   *   appRef: "00000000-0000-0000-0000-000000000000"
+   * });
+   *
+   * // While it rings, or after it is answered:
+   * calls
+   *   .endCall(ref)
+   *   .then(() => console.log("Call ended")) // successful response
+   *   .catch(console.error); // an error occurred
+   */
+  async endCall(ref: string): Promise<void> {
+    const client = this.client.getCallsClient();
+    await makeRpcRequest<EndCallRequestPB, null, { ref: string }, never>({
+      method: client.endCall.bind(client),
+      requestPBObjectConstructor: EndCallRequestPB,
+      metadata: this.client.getMetadata(),
+      request: { ref }
     });
   }
 

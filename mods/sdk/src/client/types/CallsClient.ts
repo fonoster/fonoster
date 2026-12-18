@@ -20,6 +20,7 @@ import {
   CallDetailRecord,
   CreateCallRequest,
   CreateCallResponse,
+  EndCallRequest,
   GetCallRequest,
   ListCallsRequest,
   ListCallsResponse,
@@ -30,6 +31,7 @@ import { ClientFunction, ServerStreamFunction } from "./common";
 
 type CallsClient = {
   createCall: ClientFunction<CreateCallRequest, CreateCallResponse>;
+  endCall: ClientFunction<EndCallRequest, never>;
   getCall: ClientFunction<GetCallRequest, CallDetailRecord>;
   listCalls: ClientFunction<ListCallsRequest, ListCallsResponse>;
   trackCall: ServerStreamFunction<TrackCallRequest, TrackCallResponse>;

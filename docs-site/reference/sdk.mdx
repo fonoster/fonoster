@@ -270,6 +270,7 @@ Start outbound calls and read call history. `new SDK.Calls(client)`.
 | Method                | Purpose                                        | Key params                                                                                | Returns                    |
 | --------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------- |
 | `createCall(request)` | Dial a number and connect it to an application | `from`, `to`, `appRef` (required), `timeout` (seconds, default 30, up to 120), `metadata` | `{ ref, statusStream }`    |
+| `endCall(ref)`        | End a live call                                |                                                                                           | Nothing                    |
 | `getCall(ref)`        | Get one call                                   |                                                                                           | `CallDetailRecord`         |
 | `listCalls(request)`  | List calls                                     | `after`, `before`, `type`, `status`, `from`, `to`, `appRef`, `pageSize`, `pageToken`      | `{ items, nextPageToken }` |
 
