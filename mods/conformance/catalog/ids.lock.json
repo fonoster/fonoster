@@ -385,5 +385,6 @@
   "OPS-010": "Routr's SIP TLS certificate is issued by DNS-01 through a CNAME and renewed",
   "API-084": "An empty ref clears, an absent one keeps",
   "APB-054": "Answering-machine detection hangs up on a machine when the app asks",
-  "DSH-070": "Test call parameters reach the app as the call's metadata"
+  "DSH-070": "Test call parameters reach the app as the call's metadata",
+  "API-085": "A new Trunk has rewriteFromWithNumber on unless the request says no"
 }

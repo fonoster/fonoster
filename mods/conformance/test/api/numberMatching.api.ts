@@ -25,6 +25,8 @@ import { getWorld, World } from "./world";
 // management-api "A Number carries the aliases its carrier sends" and "A Trunk carries its outbound
 // number formats" (API-076 to API-079, #1387), through both clients against Routr 3: the
 // fields are stored by Routr, so only a real Routr shows they are kept, cleared and refused.
+// "A new Trunk presents the caller's number in From" (API-085, #1475) is here too: sipnet turns
+// rewriteFromWithNumber on for a new Trunk and Routr stores it.
 
 type Item = Record<string, unknown> & { ref: string };
 
@@ -170,6 +172,27 @@ describe("@api management-api: aliases and number formats (#1387)", function () 
         const reset = await get();
         expect(reset.calledNumberFormat).to.equal("NUMBER_FORMAT_UNSPECIFIED");
         noPrefix(reset.calledNumberPrefix);
+      });
+
+      it(`[API-085] (${driverName}) a new Trunk has rewriteFromWithNumber on unless the request says no`, async function () {
+        const stored = async (ref: string) =>
+          (await call("Trunks", "getTrunk", { ref })).rewriteFromWithNumber;
+        expect(await stored(await trunk())).to.equal(true);
+
+        const ref = await trunk({ rewriteFromWithNumber: false });
+        expect(await stored(ref)).to.equal(false);
+        await call("Trunks", "updateTrunk", { ref, name: "Backup carrier" });
+        expect(await stored(ref)).to.equal(false);
+        await call("Trunks", "updateTrunk", {
+          ref,
+          rewriteFromWithNumber: true
+        });
+        expect(await stored(ref)).to.equal(true);
+        await call("Trunks", "updateTrunk", {
+          ref,
+          rewriteFromWithNumber: false
+        });
+        expect(await stored(ref)).to.equal(false);
       });
     });
   }

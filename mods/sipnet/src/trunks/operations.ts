@@ -57,9 +57,21 @@ function withNumberFormats(trunks: TrunkApi): TrunkApi {
   };
 }
 
-function createTrunk(trunks: TrunkApi, checkRefs?: CheckRefs) {
+/**
+ * A new Trunk puts the caller's number in the From header unless the request says no: a carrier
+ * that reads the caller ID from From shows nothing otherwise (#1475). Routr's own default is off.
+ */
+function createTrunk(routrTrunks: TrunkApi, checkRefs?: CheckRefs) {
+  const trunks = withNumberFormats(routrTrunks);
   return createResource<TrunkExtended, CreateTrunkRequestExtended, TrunkApi>(
-    withNumberFormats(trunks),
+    {
+      ...trunks,
+      createTrunk: (request: CreateTrunkRequestExtended) =>
+        trunks.createTrunk({
+          ...request,
+          rewriteFromWithNumber: request.rewriteFromWithNumber ?? true
+        })
+    },
     RESOURCE,
     V.createTrunkRequestSchema,
     refsChecker(checkRefs, trunkRefs)

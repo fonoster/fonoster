@@ -176,6 +176,10 @@ addresses are under **Settings** → **Region**, in **Connection details**.
         fonoster sipnet:trunks:create
         ```
 
+        A new trunk sends your number in the From header of outbound calls. If your carrier needs
+        another From, add `--no-rewrite-from-with-number` (see
+        [Your number in the From header](#your-number-in-the-from-header)).
+
         <Warning>
           Trunks created with the CLI have **Send REGISTER** on. If your carrier doesn't expect
           registration, turn it off on the trunk in the dashboard.
@@ -259,6 +263,43 @@ digits, `*` or `#`, added in front (for example `9`). Change these only if your 
     **National** or **International**. On update, the trunk's current values are the defaults.
   </Tab>
 </Tabs>
+
+## Your number in the From header
+
+A new trunk sends your number in the From header of outbound calls, at your carrier's host:
+
+```text
+From: <sip:+18095550100@sip.acme.com;user=phone>
+```
+
+Many carriers read the caller ID from that header. The number follows the trunk's caller number
+format and prefix. If your carrier needs another From, turn it off on the trunk:
+
+<Tabs>
+  <Tab title="SDK">
+    ```javascript
+    await trunks.updateTrunk({
+      ref: "3f9a1c7e-2b4d-4e8f-a1c3-5d7e9b2f4a60",
+      rewriteFromWithNumber: false
+    });
+    ```
+
+    To create a trunk with it off, pass `rewriteFromWithNumber: false` to `createTrunk`. An update
+    that leaves the field out keeps it.
+  </Tab>
+  <Tab title="CLI">
+    ```bash
+    fonoster sipnet:trunks:update 3f9a1c7e-2b4d-4e8f-a1c3-5d7e9b2f4a60 --no-rewrite-from-with-number
+    ```
+
+    `--rewrite-from-with-number` turns it back on. Without either flag, the update keeps the
+    trunk's value.
+  </Tab>
+</Tabs>
+
+A trunk created before Fonoster had this option has it off. If its calls arrive with no caller
+ID, turn it on: `updateTrunk({ ref, rewriteFromWithNumber: true })` or
+`fonoster sipnet:trunks:update <ref> --rewrite-from-with-number`.
 
 ## Check it
 

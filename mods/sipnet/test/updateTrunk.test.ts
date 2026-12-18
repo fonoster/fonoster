@@ -78,33 +78,33 @@ describe("@sipnet[trunks/updateTrunk]", function () {
     });
   });
 
+  afterEach(() => sandbox.restore());
+
+  // Routr's Trunk API, as @routr/sdk returns it: Routr's format names
+  function routr(stored: Record<string, unknown> = {}) {
+    return {
+      getTrunk: sandbox.stub().resolves({
+        ...current,
+        extended: { accessKeyId: ACCESS_KEY_ID },
+        ...stored
+      }),
+      updateTrunk: sandbox.stub().resolves({ ref: "t-1" })
+    } as unknown as TrunkApi;
+  }
+
+  async function update(trunks: TrunkApi, request: Record<string, unknown>) {
+    const metadata = new grpc.Metadata();
+    metadata.set("token", TEST_TOKEN);
+    metadata.set("accessKeyId", ACCESS_KEY_ID);
+    const callback = sandbox.stub();
+    await updateTrunk(trunks)(
+      { metadata, request: { ref: "t-1", ...request } } as never,
+      callback
+    );
+    return (trunks.updateTrunk as SinonStub).firstCall?.args[0];
+  }
+
   describe("number formats", function () {
-    afterEach(() => sandbox.restore());
-
-    // Routr's Trunk API, as @routr/sdk returns it: Routr's format names
-    function routr(stored: Record<string, unknown> = {}) {
-      return {
-        getTrunk: sandbox.stub().resolves({
-          ...current,
-          extended: { accessKeyId: ACCESS_KEY_ID },
-          ...stored
-        }),
-        updateTrunk: sandbox.stub().resolves({ ref: "t-1" })
-      } as unknown as TrunkApi;
-    }
-
-    async function update(trunks: TrunkApi, request: Record<string, unknown>) {
-      const metadata = new grpc.Metadata();
-      metadata.set("token", TEST_TOKEN);
-      metadata.set("accessKeyId", ACCESS_KEY_ID);
-      const callback = sandbox.stub();
-      await updateTrunk(trunks)(
-        { metadata, request: { ref: "t-1", ...request } } as never,
-        callback
-      );
-      return (trunks.updateTrunk as SinonStub).firstCall?.args[0];
-    }
-
     it("sends every format by name, Routr's UNSPECIFIED for leave as is", async function () {
       for (const name of [
         "E164",
@@ -167,6 +167,33 @@ describe("@sipnet[trunks/updateTrunk]", function () {
         calledNumberPrefix: "9#",
         callerNumberFormat: "NUMBER_FORMAT_UNSPECIFIED"
       });
+    });
+  });
+
+  describe("rewriteFromWithNumber", function () {
+    it("sends no rewriteFromWithNumber when the request leaves it out, so Routr keeps it", async function () {
+      // Arrange
+      const trunks = routr({ rewriteFromWithNumber: true });
+
+      // Act
+      const sent = await update(trunks, { name: "Renamed" });
+
+      // Assert
+      expect(sent).to.not.have.property("rewriteFromWithNumber");
+    });
+
+    it("sends the value the request sets", async function () {
+      for (const value of [false, true]) {
+        // Arrange
+        const trunks = routr({ rewriteFromWithNumber: !value });
+
+        // Act
+        const sent = await update(trunks, { rewriteFromWithNumber: value });
+
+        // Assert
+        expect(sent.rewriteFromWithNumber).to.equal(value);
+        sandbox.restore();
+      }
     });
   });
 });
