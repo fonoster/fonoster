@@ -25,7 +25,7 @@ import { connect, NatsConnection, StringCodec } from "nats";
 import { codeOf, Who } from "./drivers";
 import { getWorld, World } from "./world";
 
-// control-plane "Calls can be ended through the API" (API-085 in
+// control-plane "Calls can be ended through the API" (API-086 in
 // mods/conformance/catalog/areas/api.md). A node in roomr-fake places an outbound call for an app
 // of workspace A to a callee that keeps ringing; the apiserver learns the call from the node's
 // events. EndCall from workspace B must not reach the node; EndCall from A ends the call.
@@ -94,7 +94,7 @@ describe("@api control-plane: ending a call", function () {
     return callRef;
   }
 
-  it("[API-085] ends a ringing call of the workspace, and only for that workspace", async function () {
+  it("[API-086] ends a ringing call of the workspace, and only for that workspace", async function () {
     for (const driver of world.drivers) {
       const callRef = await ringing();
       const ended: Record<string, unknown>[] = [];

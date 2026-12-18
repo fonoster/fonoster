@@ -127,6 +127,20 @@ INVALID_ARGUMENT and Routr's text unless the prefix is cleared in the same updat
 - **THEN** the call fails with INVALID_ARGUMENT whose message contains `calledNumberPrefix needs calledNumberFormat e164-without-plus, national or international`, and the Trunk is unchanged
 - **AND** the same update with `calledNumberPrefix: ""` succeeds and get returns NUMBER_FORMAT_UNSPECIFIED and no prefix
 
+### Requirement: A new Trunk presents the caller's number in From
+
+A Trunk SHALL carry `rewriteFromWithNumber`, stored by Routr: when it is on, Routr writes the
+caller's number in the From header of the Trunk's outbound calls, at the carrier's host. A Trunk
+created without the field SHALL be stored with it on (sipnet sets it; Routr's own default is
+off), because a carrier that reads the caller ID from From shows nothing otherwise. A Trunk
+created with `false` SHALL be stored with it off. An update that leaves the field out SHALL keep
+the stored value; `true` or `false` SHALL set it.
+
+#### Scenario: On unless the request says no
+- **WHEN** a Trunk is created without `rewriteFromWithNumber`, and another with `rewriteFromWithNumber: false` that is then updated with only a new name, then with `true`, then with `false`
+- **THEN** get returns `rewriteFromWithNumber: true` for the first Trunk
+- **AND** for the second, `false` after the create and after the rename, `true` after the update with `true`, and `false` after the update with `false`
+
 ### Requirement: A new SIP agent is enabled and not private
 
 An Agent created without `enabled` SHALL be stored enabled, and one created without `privacy`

@@ -232,6 +232,8 @@ function linkTwilio(deps: LinkTwilioDeps) {
         sendRegister: false,
         outboundCredentialsRef: credentialsRef,
         uris,
+        // From carries the caller's number as +E.164, the form Twilio asks for
+        rewriteFromWithNumber: true,
         extended: { accessKeyId }
       } as CreateTrunkRequestExtended));
     }

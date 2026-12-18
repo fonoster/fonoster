@@ -1,11 +1,13 @@
---- a/mods/apiserver/src/calls/endCall.ts
-+++ b/mods/apiserver/src/calls/endCall.ts
-@@ -67,7 +67,7 @@
-   )
-     return entry.nodeId;
-   const seen = deps.nodeCall(ref);
--  if (seen?.appRef && (await deps.isWorkspaceApp(accessKeyId, seen.appRef)))
-+  if (seen?.appRef)
-     return seen.nodeRef;
-   return undefined;
- }
+diff --git a/mods/sipnet/src/trunks/operations.ts b/mods/sipnet/src/trunks/operations.ts
+index f8b894c03..debcad0a5 100644
+--- a/mods/sipnet/src/trunks/operations.ts
++++ b/mods/sipnet/src/trunks/operations.ts
+@@ -69,7 +69,7 @@ function createTrunk(routrTrunks: TrunkApi, checkRefs?: CheckRefs) {
+       createTrunk: (request: CreateTrunkRequestExtended) =>
+         trunks.createTrunk({
+           ...request,
+-          rewriteFromWithNumber: request.rewriteFromWithNumber ?? true
++          rewriteFromWithNumber: request.rewriteFromWithNumber
+         })
+     },
+     RESOURCE,
