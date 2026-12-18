@@ -204,6 +204,10 @@ Fonoster calls you from this number through its trunk, and the drawer shows each
 ringing, answered, ended. When you answer, the number's agent or app takes the call. Hang up your
 phone to end it; closing the drawer doesn't.
 
+To send call parameters to the agent or app, open **Parameters** before you choose **Call** and
+write one per line as `name=value`, such as `amount=15000`. They arrive as the call's metadata, every
+value as text; see [Use the metadata](/telephony/outbound-calls#use-the-metadata).
+
 Only numbers routed to an agent or an app can be tested this way. For a number routed to a SIP agent,
 call the number from a phone. A test call is an outbound call, so the trunk must send calls out, and
 your carrier charges it.
