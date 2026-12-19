@@ -20,7 +20,7 @@ import type { Workspace } from "@fonoster/types";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Fragment } from "react";
 import { Link, useMatch, useResolvedPath } from "react-router-dom";
-import { Logo, LogoMark } from "~/components/brand/logo";
+import { LogoMark } from "~/components/brand/logo";
 import {
   Tooltip,
   TooltipContent,
@@ -59,7 +59,7 @@ function NavEntry({
       className={cn(
         "flex shrink-0 items-center rounded-control font-display text-sm text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring",
         collapsed ? "size-10 justify-center" : "h-[35px] gap-3 px-3",
-        active && "bg-sidebar-accent text-sidebar-accent-foreground"
+        active && "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
       )}
     >
       <Icon className="size-5 shrink-0" />
@@ -124,13 +124,13 @@ export function Sidebar({
               aria-label="All workspaces"
               className="rounded-[6px]"
             >
-              <LogoMark className="size-6" />
+              <LogoMark plain className="size-6 text-foreground" />
             </Link>
           </>
         ) : (
           <div className="flex h-8 items-center justify-between">
             <Link to="/workspaces" aria-label="All workspaces">
-              <Logo className="h-8" />
+              <LogoMark plain className="size-8 text-foreground" />
             </Link>
             {toggle}
           </div>
@@ -155,7 +155,7 @@ export function Sidebar({
                   <span className="h-px w-6 bg-sidebar-border" />
                 </span>
               ) : (
-                <span className="px-3 pb-1.5 pt-[18px] font-mono text-[11px] uppercase tracking-[0.12em] text-sidebar-foreground">
+                <span className="px-3 pb-1.5 pt-[18px] font-display text-xs text-muted-foreground">
                   {section.title}
                 </span>
               ))}

@@ -95,6 +95,32 @@
   --radius-m: 16px;
   --radius-pill: 999px;
   --fn-logo-ink: #ffffff;
+  --fn-goodtok-01: #ffffff;
+  --fn-goodtok-02: #fff4f0;
+  --fn-goodtok-03: #f1ded7;
+  --fn-goodtok-04: #ff9965;
+  --fn-goodtok-05: #c46c3f;
+  --fn-goodtok-06: #612e13;
+  --fn-goodtok-07: #27150c;
+  --fn-routr-01: #f0fdff;
+  --fn-routr-02: #ddf7f7;
+  --fn-routr-03: #a8e6e5;
+  --fn-routr-04: #5fcfce;
+  --fn-routr-05: #1f8f8e;
+  --fn-routr-06: #0b3d3d;
+  --fn-routr-07: #001a1a;
+  --fn-link-green: #053204;
+  --fn-link-green-icon: #39e19e;
+  --fn-link-green-text: #ffffff;
+  --fn-link-orange: #612e13;
+  --fn-link-orange-icon: #ff9965;
+  --fn-link-orange-text: #ffffff;
+  --fn-link-cyan: #0b3d3d;
+  --fn-link-cyan-icon: #5fcfce;
+  --fn-link-cyan-text: #ffffff;
+  --fn-link-gray: #333333;
+  --fn-link-gray-icon: #c2c2c2;
+  --fn-link-gray-text: #ffffff;
 }
 
 [data-theme="light"] {
@@ -164,7 +190,7 @@
   --border: #e8e8e8;
   --input: #c4c4c4;
   --ring: #008751;
-  --sidebar: #efefef;
+  --sidebar: #ffffff;
   --sidebar-foreground: #555555;
   --sidebar-primary: #252525;
   --sidebar-primary-foreground: #ffffff;
@@ -191,4 +217,30 @@
   --radius-m: 16px;
   --radius-pill: 999px;
   --fn-logo-ink: #053204;
+  --fn-goodtok-01: #ffffff;
+  --fn-goodtok-02: #fff4f0;
+  --fn-goodtok-03: #f1ded7;
+  --fn-goodtok-04: #ff9965;
+  --fn-goodtok-05: #c46c3f;
+  --fn-goodtok-06: #612e13;
+  --fn-goodtok-07: #27150c;
+  --fn-routr-01: #f0fdff;
+  --fn-routr-02: #ddf7f7;
+  --fn-routr-03: #a8e6e5;
+  --fn-routr-04: #5fcfce;
+  --fn-routr-05: #1f8f8e;
+  --fn-routr-06: #0b3d3d;
+  --fn-routr-07: #001a1a;
+  --fn-link-green: #ccefe1;
+  --fn-link-green-icon: #008751;
+  --fn-link-green-text: #053204;
+  --fn-link-orange: #f1ded7;
+  --fn-link-orange-icon: #c46c3f;
+  --fn-link-orange-text: #612e13;
+  --fn-link-cyan: #ddf7f7;
+  --fn-link-cyan-icon: #1f8f8e;
+  --fn-link-cyan-text: #0b3d3d;
+  --fn-link-gray: #e8e8e8;
+  --fn-link-gray-icon: #555555;
+  --fn-link-gray-text: #252525;
 }

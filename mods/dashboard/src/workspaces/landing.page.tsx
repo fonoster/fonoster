@@ -67,7 +67,7 @@ export default function WorkspacesPage() {
       <main className={landingMain}>
         <div className="flex w-full max-w-[640px] flex-col gap-7">
           <div className="flex flex-col gap-2">
-            <h1 className="text-[26px] font-semibold">Choose a workspace</h1>
+            <h1 className="text-[26px] font-medium">Choose a workspace</h1>
             <p className="font-display text-sm text-muted-foreground">
               Pick up where you left off, or start a new one for another team or
               client.
@@ -135,7 +135,7 @@ function FirstWorkspace() {
       <main className={landingMain}>
         <div className="flex w-full max-w-[640px] flex-col gap-7">
           <div className="flex flex-col gap-2">
-            <h1 className="text-[26px] font-semibold">
+            <h1 className="text-[26px] font-medium">
               {firstName ? `Welcome, ${firstName}` : "Welcome"}
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -146,9 +146,7 @@ function FirstWorkspace() {
             <span className="mb-2 flex size-12 items-center justify-center rounded-xl border border-border bg-background">
               <LayoutGrid className="size-5" aria-hidden />
             </span>
-            <h2 className="text-lg font-semibold">
-              Create your first workspace
-            </h2>
+            <h2 className="text-lg font-medium">Create your first workspace</h2>
             <p className="max-w-md text-[13px] text-muted-foreground">
               A workspace holds your agents, apps, numbers and calls. You name
               it now and invite your team later from Settings › Members.
@@ -192,7 +190,7 @@ function WorkspaceList({ workspaces }: { workspaces: Workspace[] }) {
               className="flex items-center gap-3.5 px-5 py-4 transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
             >
               <span
-                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-muted font-display text-sm font-semibold"
+                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-muted font-display text-sm font-medium"
                 aria-hidden
               >
                 {workspaceInitials(workspace.name)}

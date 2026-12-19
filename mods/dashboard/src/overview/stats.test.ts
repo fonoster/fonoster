@@ -52,10 +52,21 @@ describe("overview stats", () => {
     );
     expect(stats).toMatchObject({ calls: 3, minutes: 4, averageDuration: 120 });
     expect(stats.answerRate).toBeCloseTo(2 / 3);
-    expect(stats.reasons.map((r) => [r.label, r.count])).toEqual([
-      ["Completed", 2],
-      ["No answer", 1]
-    ]);
+  });
+
+  it("counts failed calls, not busy lines, rejections or no answer", () => {
+    const stats = callStats(
+      [
+        "NORMAL_CLEARING",
+        "NO_ANSWER",
+        "USER_BUSY",
+        "CALL_REJECTED",
+        "NETWORK_FAILURE"
+      ].map((status) => call(now, { status })),
+      "today",
+      now
+    );
+    expect(stats.failed).toBe(1);
   });
 
   it("buckets today by hour and other ranges by day", () => {

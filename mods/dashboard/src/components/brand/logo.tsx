@@ -70,11 +70,18 @@ export function Logo({ className }: { className?: string }) {
 }
 
 /**
- * The compact mark (Figma "Icon/Logo — Micro" without the F): a mint speech
- * bubble, square at the bottom-left corner. For the collapsed sidebar, the
- * favicon and small spaces.
+ * The compact mark (Figma "Icon/Logo — Micro" without the F): a speech bubble,
+ * square at the bottom-left corner. Mint, or the text color with `plain`, as in
+ * the sidebar.
  */
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({
+  className,
+  plain
+}: {
+  className?: string;
+  /** Draw it in the current text color instead of mint. */
+  plain?: boolean;
+}) {
   return (
     <svg
       viewBox="0 0 16 16"
@@ -84,7 +91,7 @@ export function LogoMark({ className }: { className?: string }) {
     >
       <path
         d="M0 8A8 8 0 0 1 8 0A8 8 0 0 1 16 8A8 8 0 0 1 8 16H0Z"
-        fill="#39E19E"
+        fill={plain ? "currentColor" : "#39E19E"}
       />
     </svg>
   );

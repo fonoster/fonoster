@@ -39,7 +39,7 @@ export function EmptyState({
       <span className="mb-3 flex size-14 items-center justify-center rounded-xl border border-border bg-card">
         <Icon className="size-6 text-foreground" aria-hidden />
       </span>
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <h2 className="text-lg font-medium">{title}</h2>
       <p className="max-w-md text-[13px] text-muted-foreground">
         {description}
       </p>

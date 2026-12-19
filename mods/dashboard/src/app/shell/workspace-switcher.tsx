@@ -64,7 +64,7 @@ export function WorkspaceSwitcher({
       >
         <span
           className={cn(
-            "flex shrink-0 items-center justify-center rounded-[6px] bg-sidebar-accent font-mono font-semibold",
+            "flex shrink-0 items-center justify-center rounded-[6px] bg-sidebar-accent font-mono font-medium",
             collapsed ? "text-xs" : "size-6 text-[10px]"
           )}
           aria-hidden
@@ -88,9 +88,7 @@ export function WorkspaceSwitcher({
         side={collapsed ? "right" : "bottom"}
         className="w-[280px] rounded-xl p-1.5"
       >
-        <DropdownMenuLabel className="text-[11px] uppercase tracking-wide">
-          Workspaces
-        </DropdownMenuLabel>
+        <DropdownMenuLabel className="text-xs">Workspaces</DropdownMenuLabel>
         {workspaces.map((workspace) => (
           <DropdownMenuItem
             key={workspace.ref}
@@ -100,7 +98,7 @@ export function WorkspaceSwitcher({
               workspace.ref === current.ref && "bg-accent"
             )}
           >
-            <span className="flex size-6 items-center justify-center rounded-[6px] bg-muted font-mono text-[10px] font-semibold">
+            <span className="flex size-6 items-center justify-center rounded-[6px] bg-muted font-mono text-[10px] font-medium">
               {workspaceInitials(workspace.name)}
             </span>
             <span className="flex-1 truncate font-display text-[13px]">

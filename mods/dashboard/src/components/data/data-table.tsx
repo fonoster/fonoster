@@ -94,13 +94,13 @@ export function DataTable<T>({
           aria-label={label}
         >
           <thead>
-            <tr className="h-10 bg-muted">
+            <tr className="h-10">
               {columns.map((column, index) => (
                 <th
                   key={index}
                   scope="col"
                   className={cn(
-                    "px-5 text-[11px] font-normal uppercase text-muted-foreground first:rounded-tl-xl last:rounded-tr-xl",
+                    "px-5 text-xs font-normal text-muted-foreground first:rounded-tl-xl last:rounded-tr-xl",
                     column.className
                   )}
                 >
@@ -220,9 +220,11 @@ export function NumbersCell({ telUrls }: { telUrls: string[] }) {
   if (!telUrls.length) return <MutedCell>No numbers</MutedCell>;
   return (
     <span className="flex items-center gap-1.5 whitespace-nowrap">
-      <span className="font-mono text-[12px]">{formatNumber(telUrls[0])}</span>
+      <span className="tabular-nums text-muted-foreground">
+        {formatNumber(telUrls[0])}
+      </span>
       {telUrls.length > 1 && (
-        <span className="rounded-full bg-muted px-1.5 py-px font-mono text-[11px] text-muted-foreground">
+        <span className="rounded-full bg-muted px-1.5 py-px text-[11px] text-muted-foreground">
           +{telUrls.length - 1}
         </span>
       )}

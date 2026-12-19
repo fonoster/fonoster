@@ -48,8 +48,8 @@ export type CallStats = {
   /** Mean length of connected calls, in seconds. */
   averageDuration?: number;
   volume: Bucket[];
-  /** Ended reasons, most common first, as shares of all calls. */
-  reasons: { label: string; tone: string; count: number; share: number }[];
+  /** Calls that ended with an error, not a busy line, a rejection or no answer. */
+  failed: number;
 };
 
 const HOUR = new Intl.DateTimeFormat("en-US", { hour: "numeric" });
@@ -78,7 +78,7 @@ function buckets(range: Range, now: Date) {
   return keys;
 }
 
-/** Totals, volume over time and ended reasons, computed from call records. */
+/** Totals, volume over time and failed calls, computed from call records. */
 export function callStats(
   calls: CallDetailRecord[],
   range: Range,
@@ -91,10 +91,7 @@ export function callStats(
       { label: slot.label, inbound: 0, outbound: 0 }
     ])
   );
-  const reasons = new Map<
-    string,
-    { label: string; tone: string; count: number }
-  >();
+  let failed = 0;
   let seconds = 0;
   let connected = 0;
   let completed = 0;
@@ -105,10 +102,7 @@ export function callStats(
     if (duration > 0) connected++;
     if (call.status === "NORMAL_CLEARING") completed++;
 
-    const status = callStatus(call.status);
-    const reason = reasons.get(status.label) ?? { ...status, count: 0 };
-    reason.count++;
-    reasons.set(status.label, reason);
+    if (callStatus(call.status).label === "Failed") failed++;
 
     const started = toDate(call.startedAt);
     if (!started) continue;
@@ -126,8 +120,6 @@ export function callStats(
     answerRate: calls.length ? completed / calls.length : undefined,
     averageDuration: connected ? seconds / connected : undefined,
     volume: [...volume.values()],
-    reasons: [...reasons.values()]
-      .sort((a, b) => b.count - a.count)
-      .map((reason) => ({ ...reason, share: reason.count / calls.length }))
+    failed
   };
 }

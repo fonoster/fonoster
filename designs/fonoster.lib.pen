@@ -1041,7 +1041,7 @@
               "lineHeight": 1.4285714285714286,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -1097,7 +1097,7 @@
               "lineHeight": 1.4285714285714286,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -1167,7 +1167,7 @@
               "lineHeight": 1.4285714285714286,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -1237,7 +1237,7 @@
               "lineHeight": 1.4285714285714286,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -1294,7 +1294,7 @@
               "lineHeight": 1.4286,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -1351,7 +1351,7 @@
               "lineHeight": 1.4286,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -1408,7 +1408,7 @@
               "lineHeight": 1.4286,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -1465,7 +1465,7 @@
               "lineHeight": 1.5555555555555556,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -1522,7 +1522,7 @@
               "lineHeight": 1.5555555555555556,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -1579,7 +1579,7 @@
               "lineHeight": 1.5555555555555556,
               "textAlign": "center",
               "textAlignVertical": "middle",
-              "fontFamily": "$--font-primary",
+              "fontFamily": "$--font-secondary",
               "fontSize": 14,
               "fontWeight": "500"
             }
@@ -5388,8 +5388,17 @@
                     {
                       "id": "p9Bbm",
                       "type": "ref",
-                      "ref": "S4FXr",
-                      "name": "Sidebar Logo"
+                      "ref": "Gai4K",
+                      "name": "Sidebar mark",
+                      "width": 32,
+                      "height": 32,
+                      "descendants": {
+                        "k0kTM": {
+                          "width": 32,
+                          "height": 32,
+                          "fill": "$--foreground"
+                        }
+                      }
                     },
                     {
                       "type": "frame",
@@ -5599,9 +5608,10 @@
                   ],
                   "descendants": {
                     "b8JIN": {
-                      "content": "SIP NETWORK",
-                      "fontSize": 11,
-                      "letterSpacing": 1
+                      "content": "SIP network",
+                      "fontSize": 12,
+                      "fontFamily": "$--font-secondary",
+                      "fill": "$--muted-foreground"
                     }
                   }
                 },
@@ -5763,9 +5773,10 @@
                   ],
                   "descendants": {
                     "b8JIN": {
-                      "content": "WORKSPACE",
-                      "fontSize": 11,
-                      "letterSpacing": 1
+                      "content": "Workspace",
+                      "fontSize": 12,
+                      "fontFamily": "$--font-secondary",
+                      "fill": "$--muted-foreground"
                     }
                   }
                 },
@@ -6153,7 +6164,12 @@
               "ref": "Gai4K",
               "name": "Logo mark",
               "width": 24,
-              "height": 24
+              "height": 24,
+              "descendants": {
+                "k0kTM": {
+                  "fill": "$--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -7400,7 +7416,20 @@
     },
     "--sidebar": {
       "type": "color",
-      "value": "$surface-sunken"
+      "value": [
+        {
+          "value": "$base-01",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$surface-sunken",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
     },
     "--sidebar-foreground": {
       "type": "color",
@@ -7565,6 +7594,266 @@
         },
         {
           "value": "#FFFFFF",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "goodtok-01": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "goodtok-02": {
+      "type": "color",
+      "value": "#FFF4F0"
+    },
+    "goodtok-03": {
+      "type": "color",
+      "value": "#F1DED7"
+    },
+    "goodtok-04": {
+      "type": "color",
+      "value": "#FF9965"
+    },
+    "goodtok-05": {
+      "type": "color",
+      "value": "#C46C3F"
+    },
+    "goodtok-06": {
+      "type": "color",
+      "value": "#612E13"
+    },
+    "goodtok-07": {
+      "type": "color",
+      "value": "#27150C"
+    },
+    "routr-01": {
+      "type": "color",
+      "value": "#F0FDFF"
+    },
+    "routr-02": {
+      "type": "color",
+      "value": "#DDF7F7"
+    },
+    "routr-03": {
+      "type": "color",
+      "value": "#A8E6E5"
+    },
+    "routr-04": {
+      "type": "color",
+      "value": "#5FCFCE"
+    },
+    "routr-05": {
+      "type": "color",
+      "value": "#1F8F8E"
+    },
+    "routr-06": {
+      "type": "color",
+      "value": "#0B3D3D"
+    },
+    "routr-07": {
+      "type": "color",
+      "value": "#001A1A"
+    },
+    "link-green": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$fonoster-03",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$fonoster-06",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-green-icon": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$fonoster-05",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$fonoster-04",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-green-text": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$fonoster-06",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$base-01",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-orange": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$goodtok-03",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$goodtok-06",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-orange-icon": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$goodtok-05",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$goodtok-04",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-orange-text": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$goodtok-06",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$base-01",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-cyan": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$routr-02",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$routr-06",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-cyan-icon": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$routr-05",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$routr-04",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-cyan-text": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$routr-06",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$base-01",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-gray": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$base-03",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$base-07",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-gray-icon": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$base-06",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$base-04",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "link-gray-text": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$base-08",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "$base-01",
           "theme": {
             "mode": "dark"
           }

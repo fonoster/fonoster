@@ -123,7 +123,7 @@ export default function UsageScreen() {
                 unit="detections"
               />
             </div>
-            <h2 className="font-display text-[15px] font-semibold">AI usage</h2>
+            <h2 className="font-display text-[15px] font-medium">AI usage</h2>
             <DataTable
               label="AI usage"
               columns={columns}
@@ -169,7 +169,7 @@ function Total({
     <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-card px-[18px] py-4">
       <span className="text-[13px] text-muted-foreground">{label}</span>
       <span className="flex items-baseline gap-1.5">
-        <span className="text-2xl font-semibold">
+        <span className="text-2xl font-medium">
           {value.toLocaleString("en-US")}
         </span>
         <span className="text-[13px] text-muted-foreground">{unit}</span>
