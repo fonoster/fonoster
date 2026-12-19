@@ -18,7 +18,7 @@
  */
 import { ArrowLeft, LogOut } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Logo } from "~/components/brand/logo";
+import { LogoMark } from "~/components/brand/logo";
 import { Avatar, AvatarFallback, initials } from "~/components/ui/avatar";
 import { useAuth } from "~/lib/auth";
 import { useCurrentUser } from "./workspaces.service";
@@ -37,7 +37,7 @@ export function UserBar({
   return (
     <header className="flex items-center justify-between px-6 py-5 sm:px-10">
       <div className="flex items-center gap-6">
-        <Logo />
+        <LogoMark plain className="size-8 text-foreground" />
         {back && (
           <Link
             to={back.to}

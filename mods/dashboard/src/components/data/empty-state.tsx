@@ -17,16 +17,20 @@
  * limitations under the License.
  */
 import type { ComponentType, ReactNode } from "react";
+import { cn } from "~/lib/utils";
 
 /** What a list shows before it has anything in it. */
 export function EmptyState({
   icon: Icon,
+  iconClassName,
   title,
   description,
   action,
   footer
 }: {
   icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  /** An accent color for the icon. */
+  iconClassName?: string;
   title: string;
   description: ReactNode;
   action?: ReactNode;
@@ -37,7 +41,10 @@ export function EmptyState({
   return (
     <div className="flex min-h-[min(780px,70vh)] flex-col items-center justify-center gap-3 rounded-xl border border-border px-6 py-14 text-center">
       <span className="mb-3 flex size-14 items-center justify-center rounded-xl border border-border bg-card">
-        <Icon className="size-6 text-foreground" aria-hidden />
+        <Icon
+          className={cn("size-6 text-foreground", iconClassName)}
+          aria-hidden
+        />
       </span>
       <h2 className="text-lg font-medium">{title}</h2>
       <p className="max-w-md text-[13px] text-muted-foreground">

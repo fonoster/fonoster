@@ -124,13 +124,19 @@ export function Sidebar({
               aria-label="All workspaces"
               className="rounded-[6px]"
             >
-              <LogoMark plain className="size-6 text-foreground" />
+              <LogoMark
+                plain
+                className="size-6 text-foreground transition-colors hover:text-brand"
+              />
             </Link>
           </>
         ) : (
           <div className="flex h-8 items-center justify-between">
             <Link to="/workspaces" aria-label="All workspaces">
-              <LogoMark plain className="size-8 text-foreground" />
+              <LogoMark
+                plain
+                className="size-8 text-foreground transition-colors hover:text-brand"
+              />
             </Link>
             {toggle}
           </div>

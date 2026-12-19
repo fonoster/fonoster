@@ -55,7 +55,8 @@
   --color-surface-sunken: var(--fn-surface-sunken);
   --color-logo-ink: var(--fn-logo-ink);
 
-  /* The Overview's quick links, and nothing else: the fill, its icon and its label. */
+  /* Accents: the fill, its icon and its label. The Overview's quick links use them all;
+     elsewhere, at most one small spot per screen. */
   --color-link-green: var(--fn-link-green);
   --color-link-green-icon: var(--fn-link-green-icon);
   --color-link-green-text: var(--fn-link-green-text);

@@ -81,7 +81,7 @@ function TileContent({ label, icon: Icon, tint }: Tile) {
   );
 }
 
-/** The Overview's colored shortcuts: the only place the accent colors are used. */
+/** The Overview's colored shortcuts. */
 export function QuickLinks({ onCreateAgent }: { onCreateAgent: () => void }) {
   const base = `/w/${useWorkspace().ref}`;
   return (

@@ -175,6 +175,7 @@ export function AgentsList() {
         {empty ? (
           <EmptyState
             icon={SmartToy}
+            iconClassName="text-link-cyan-icon"
             title="Build your first agent"
             description="Write a prompt, pick a voice, point a number at it. Most teams get a first call working in minutes."
             action={add}
