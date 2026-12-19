@@ -17,7 +17,7 @@
  * limitations under the License.
  */
 import type { ComponentType, ReactNode } from "react";
-import { Logo } from "~/components/brand/logo";
+import { LogoMark } from "~/components/brand/logo";
 
 /**
  * Every sign-in screen: the logo over the dotted pattern, the heading and form
@@ -40,7 +40,7 @@ export function AuthLayout({
   return (
     <main className="flex min-h-full items-center justify-center bg-background bg-[url(/pattern-center.png)] bg-cover bg-center px-4 py-12">
       <div className="flex w-full max-w-[440px] flex-col items-center gap-7">
-        <Logo />
+        <LogoMark plain className="size-8 text-foreground" />
         <section className="flex w-full flex-col gap-7 rounded-m border border-border bg-card p-6 sm:p-8 dark:border-[#262626] dark:bg-[#0f0f0f] [&_[data-slot=label]]:text-[13px]">
           <div className="flex flex-col items-center gap-2 text-center">
             {Icon && (

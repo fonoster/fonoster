@@ -101,6 +101,9 @@ function Stat({ label, value }: { label: string; value: ReactNode }) {
 
 const INBOUND = "bg-foreground/80";
 const OUTBOUND = "bg-muted-foreground/45";
+/** The last bar, today or the current hour, is green. */
+const CURRENT_INBOUND = "bg-link-green-icon";
+const CURRENT_OUTBOUND = "bg-link-green-icon/45";
 
 function VolumeLegend() {
   return (
@@ -123,8 +126,9 @@ function VolumeChart({ volume }: { volume: Bucket[] }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex h-44 items-end gap-[2px]" aria-hidden>
-        {volume.map((bucket) => {
+        {volume.map((bucket, index) => {
           const total = bucket.inbound + bucket.outbound;
+          const current = index === volume.length - 1;
           return (
             <div
               key={bucket.label}
@@ -133,7 +137,10 @@ function VolumeChart({ volume }: { volume: Bucket[] }) {
             >
               {bucket.outbound > 0 && (
                 <div
-                  className={cn("rounded-t-[4px]", OUTBOUND)}
+                  className={cn(
+                    "rounded-t-[4px]",
+                    current ? CURRENT_OUTBOUND : OUTBOUND
+                  )}
                   style={{ height: `${(bucket.outbound / peak) * 100}%` }}
                 />
               )}
@@ -141,7 +148,7 @@ function VolumeChart({ volume }: { volume: Bucket[] }) {
                 <div
                   className={cn(
                     bucket.outbound === 0 && "rounded-t-[4px]",
-                    INBOUND
+                    current ? CURRENT_INBOUND : INBOUND
                   )}
                   style={{ height: `${(bucket.inbound / peak) * 100}%` }}
                 />

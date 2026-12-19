@@ -187,10 +187,10 @@ function WorkspaceList({ workspaces }: { workspaces: Workspace[] }) {
           >
             <Link
               to={workspacePath(workspace.ref)}
-              className="flex items-center gap-3.5 px-5 py-4 transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+              className="group flex items-center gap-3.5 px-5 py-4 transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
             >
               <span
-                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-muted font-display text-sm font-medium"
+                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-muted font-display text-sm font-medium transition-colors group-hover:bg-link-orange group-hover:text-link-orange-text group-focus-visible:bg-link-orange group-focus-visible:text-link-orange-text"
                 aria-hidden
               >
                 {workspaceInitials(workspace.name)}

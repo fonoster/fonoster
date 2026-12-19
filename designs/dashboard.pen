@@ -22428,8 +22428,17 @@
             {
               "id": "WkeJV",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -22685,8 +22694,17 @@
             {
               "id": "qCpK8",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -22916,7 +22934,7 @@
                           "type": "rectangle",
                           "id": "c7QGL",
                           "name": "Caret",
-                          "fill": "$ui:--foreground",
+                          "fill": "$ui:link-orange-icon",
                           "width": 2,
                           "height": 24
                         }
@@ -23063,8 +23081,17 @@
             {
               "id": "JJqBW",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -41363,7 +41390,7 @@
                           "height": 26,
                           "icon": "smart_toy",
                           "library": "Material Symbols Sharp",
-                          "fill": "$ui:--foreground"
+                          "fill": "$ui:link-cyan-icon"
                         }
                       ]
                     },
@@ -44872,8 +44899,17 @@
             {
               "id": "l523rt",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -45175,8 +45211,17 @@
             {
               "id": "CTofL",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -45539,8 +45584,17 @@
             {
               "id": "hyUWD",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -45900,8 +45954,17 @@
             {
               "id": "oXHtd",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -46159,8 +46222,17 @@
             {
               "id": "G8KIxU",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -46499,8 +46571,17 @@
             {
               "id": "isNce",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -46823,8 +46904,17 @@
             {
               "id": "HaZhW",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -47135,8 +47225,17 @@
             {
               "id": "c7ygK",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -47415,11 +47514,8 @@
                           "name": "Mark",
                           "width": 40,
                           "height": 40,
-                          "fill": "$ui:--card",
+                          "fill": "$ui:link-orange",
                           "cornerRadius": 10,
-                          "stroke": "$ui:--input",
-                          "strokeWidth": 1,
-                          "strokeAlignment": "inner",
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -47427,7 +47523,7 @@
                               "type": "text",
                               "id": "DsFtO",
                               "name": "Initials",
-                              "fill": "$ui:--foreground",
+                              "fill": "$ui:link-orange-text",
                               "content": "AS",
                               "fontFamily": "$ui:--font-primary",
                               "fontSize": 13,
@@ -47800,8 +47896,17 @@
             {
               "id": "wu0sO",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -54271,8 +54376,17 @@
             {
               "id": "J314O",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -54574,8 +54688,17 @@
             {
               "id": "E8nnb",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -57274,8 +57397,17 @@
             {
               "id": "MahFy",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -69729,8 +69861,17 @@
             {
               "id": "sSAeI",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -70880,8 +71021,17 @@
             {
               "id": "uXucB",
               "type": "ref",
-              "ref": "ui:S4FXr",
-              "name": "Logo"
+              "ref": "ui:Gai4K",
+              "name": "Logo mark",
+              "width": 32,
+              "height": 32,
+              "descendants": {
+                "k0kTM": {
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$ui:--foreground"
+                }
+              }
             },
             {
               "type": "frame",
@@ -71905,8 +72055,17 @@
                 {
                   "id": "yR7YL",
                   "type": "ref",
-                  "ref": "ui:S4FXr",
-                  "name": "Logo"
+                  "ref": "ui:Gai4K",
+                  "name": "Logo mark",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
                 },
                 {
                   "type": "frame",
@@ -73629,8 +73788,17 @@
                 {
                   "id": "q4ydq",
                   "type": "ref",
-                  "ref": "ui:S4FXr",
-                  "name": "Logo"
+                  "ref": "ui:Gai4K",
+                  "name": "Logo mark",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
                 },
                 {
                   "type": "frame",
@@ -85649,8 +85817,17 @@
                 {
                   "id": "Y6v21",
                   "type": "ref",
-                  "ref": "ui:S4FXr",
-                  "name": "Logo"
+                  "ref": "ui:Gai4K",
+                  "name": "Logo mark",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
                 },
                 {
                   "type": "frame",
@@ -97360,8 +97537,17 @@
                 {
                   "id": "q7JFD",
                   "type": "ref",
-                  "ref": "ui:S4FXr",
-                  "name": "Logo"
+                  "ref": "ui:Gai4K",
+                  "name": "Logo mark",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
                 },
                 {
                   "type": "frame",
@@ -98069,8 +98255,17 @@
                 {
                   "id": "H3uDBt",
                   "type": "ref",
-                  "ref": "ui:S4FXr",
-                  "name": "Logo"
+                  "ref": "ui:Gai4K",
+                  "name": "Logo mark",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
                 },
                 {
                   "type": "frame",
@@ -98640,8 +98835,17 @@
                 {
                   "id": "W0ghph",
                   "type": "ref",
-                  "ref": "ui:S4FXr",
-                  "name": "Logo"
+                  "ref": "ui:Gai4K",
+                  "name": "Logo mark",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
                 },
                 {
                   "type": "frame",
@@ -99051,8 +99255,17 @@
                 {
                   "id": "a5kjI",
                   "type": "ref",
-                  "ref": "ui:S4FXr",
-                  "name": "Logo"
+                  "ref": "ui:Gai4K",
+                  "name": "Logo mark",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
                 },
                 {
                   "type": "frame",
@@ -99775,8 +99988,17 @@
                 {
                   "id": "fj6Ke",
                   "type": "ref",
-                  "ref": "ui:S4FXr",
-                  "name": "Logo"
+                  "ref": "ui:Gai4K",
+                  "name": "Logo mark",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
                 },
                 {
                   "type": "frame",
@@ -100524,8 +100746,17 @@
                     {
                       "id": "Yh6cp",
                       "type": "ref",
-                      "ref": "ui:S4FXr",
-                      "name": "Logo"
+                      "ref": "ui:Gai4K",
+                      "name": "Logo mark",
+                      "width": 32,
+                      "height": 32,
+                      "descendants": {
+                        "k0kTM": {
+                          "width": 32,
+                          "height": 32,
+                          "fill": "$ui:--foreground"
+                        }
+                      }
                     },
                     {
                       "type": "frame",
@@ -101483,8 +101714,17 @@
                     {
                       "id": "g8tdg",
                       "type": "ref",
-                      "ref": "ui:S4FXr",
-                      "name": "Logo"
+                      "ref": "ui:Gai4K",
+                      "name": "Logo mark",
+                      "width": 32,
+                      "height": 32,
+                      "descendants": {
+                        "k0kTM": {
+                          "width": 32,
+                          "height": 32,
+                          "fill": "$ui:--foreground"
+                        }
+                      }
                     },
                     {
                       "type": "frame",
@@ -147182,6 +147422,685 @@
                       "content": "Call"
                     }
                   }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "accStudy",
+      "name": "Accent study · Today bar and logo hover",
+      "x": 4620,
+      "y": -1380,
+      "width": 1440,
+      "height": 480,
+      "children": [
+        {
+          "type": "frame",
+          "id": "accDark",
+          "name": "Dark",
+          "theme": {
+            "ui:mode": "dark"
+          },
+          "width": 720,
+          "height": 480,
+          "layout": "vertical",
+          "gap": 32,
+          "padding": 40,
+          "fill": "$ui:--background",
+          "children": [
+            {
+              "type": "frame",
+              "id": "accDLogos",
+              "name": "Logo rest and hover",
+              "gap": 32,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "accDRest",
+                  "ref": "ui:Gai4K",
+                  "name": "Rest",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "accDHover",
+                  "ref": "ui:Gai4K",
+                  "name": "Hover",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:fonoster-04"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "accDCap",
+                  "name": "Caption",
+                  "content": "Logo: at rest, on hover",
+                  "fontFamily": "$ui:--font-secondary",
+                  "fontSize": 13,
+                  "fill": "$ui:--muted-foreground"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "accDCard",
+              "name": "Call volume",
+              "layout": "vertical",
+              "width": "fill_container",
+              "fill": "$ui:--card",
+              "cornerRadius": 14,
+              "stroke": "$ui:--border",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "padding": 20,
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "accDTitle",
+                  "name": "Title",
+                  "content": "Call volume",
+                  "fontFamily": "$ui:--font-secondary",
+                  "fontSize": 14,
+                  "fontWeight": "500",
+                  "fill": "$ui:--foreground"
+                },
+                {
+                  "type": "frame",
+                  "id": "accDBars",
+                  "name": "Bars",
+                  "width": "fill_container",
+                  "height": 150,
+                  "justifyContent": "space_between",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "accD1",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accD1o",
+                          "width": 76,
+                          "height": 22,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-06"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accD1i",
+                          "width": 76,
+                          "height": 63,
+                          "fill": "$ui:base-04"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accD2",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accD2o",
+                          "width": 76,
+                          "height": 30,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-06"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accD2i",
+                          "width": 76,
+                          "height": 72,
+                          "fill": "$ui:base-04"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accD3",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accD3o",
+                          "width": 76,
+                          "height": 39,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-06"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accD3i",
+                          "width": 76,
+                          "height": 86,
+                          "fill": "$ui:base-04"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accD4",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accD4o",
+                          "width": 76,
+                          "height": 15,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-06"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accD4i",
+                          "width": 76,
+                          "height": 48,
+                          "fill": "$ui:base-04"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accD5",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accD5o",
+                          "width": 76,
+                          "height": 34,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-06"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accD5i",
+                          "width": 76,
+                          "height": 72,
+                          "fill": "$ui:base-04"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accD6",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accD6o",
+                          "width": 76,
+                          "height": 40,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-06"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accD6i",
+                          "width": 76,
+                          "height": 88,
+                          "fill": "$ui:base-04"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accD7",
+                      "name": "Today",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accD7o",
+                          "width": 76,
+                          "height": 26,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:fonoster-05"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accD7i",
+                          "width": 76,
+                          "height": 58,
+                          "fill": "$ui:fonoster-04"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "accDAxis",
+                  "name": "Axis",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "accDA1",
+                      "content": "Dec 13",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fill": "$ui:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "accDA2",
+                      "content": "Dec 19",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fill": "$ui:--muted-foreground"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "accLight",
+          "name": "Light",
+          "theme": {
+            "ui:mode": "light"
+          },
+          "width": 720,
+          "height": 480,
+          "layout": "vertical",
+          "gap": 32,
+          "padding": 40,
+          "fill": "$ui:--background",
+          "children": [
+            {
+              "type": "frame",
+              "id": "accLLogos",
+              "name": "Logo rest and hover",
+              "gap": 32,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ref",
+                  "id": "accLRest",
+                  "ref": "ui:Gai4K",
+                  "name": "Rest",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:--foreground"
+                    }
+                  }
+                },
+                {
+                  "type": "ref",
+                  "id": "accLHover",
+                  "ref": "ui:Gai4K",
+                  "name": "Hover",
+                  "width": 32,
+                  "height": 32,
+                  "descendants": {
+                    "k0kTM": {
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$ui:fonoster-04"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "accLTile",
+                  "name": "Workspace tile, hover",
+                  "width": 40,
+                  "height": 40,
+                  "cornerRadius": 10,
+                  "fill": "$ui:link-orange",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "accLTileT",
+                      "content": "AS",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "fill": "$ui:link-orange-text"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "accLCap",
+                  "name": "Caption",
+                  "content": "Logo: at rest, on hover. Workspace tile on hover",
+                  "fontFamily": "$ui:--font-secondary",
+                  "fontSize": 13,
+                  "fill": "$ui:--muted-foreground"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "accLCard",
+              "name": "Call volume",
+              "layout": "vertical",
+              "width": "fill_container",
+              "fill": "$ui:--card",
+              "cornerRadius": 14,
+              "stroke": "$ui:--border",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "padding": 20,
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "accLTitle",
+                  "name": "Title",
+                  "content": "Call volume",
+                  "fontFamily": "$ui:--font-secondary",
+                  "fontSize": 14,
+                  "fontWeight": "500",
+                  "fill": "$ui:--foreground"
+                },
+                {
+                  "type": "frame",
+                  "id": "accLBars",
+                  "name": "Bars",
+                  "width": "fill_container",
+                  "height": 150,
+                  "justifyContent": "space_between",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "accL1",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accL1o",
+                          "width": 76,
+                          "height": 22,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-04"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accL1i",
+                          "width": 76,
+                          "height": 63,
+                          "fill": "$ui:base-06"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accL2",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accL2o",
+                          "width": 76,
+                          "height": 30,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-04"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accL2i",
+                          "width": 76,
+                          "height": 72,
+                          "fill": "$ui:base-06"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accL3",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accL3o",
+                          "width": 76,
+                          "height": 39,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-04"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accL3i",
+                          "width": 76,
+                          "height": 86,
+                          "fill": "$ui:base-06"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accL4",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accL4o",
+                          "width": 76,
+                          "height": 15,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-04"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accL4i",
+                          "width": 76,
+                          "height": 48,
+                          "fill": "$ui:base-06"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accL5",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accL5o",
+                          "width": 76,
+                          "height": 34,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-04"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accL5i",
+                          "width": 76,
+                          "height": 72,
+                          "fill": "$ui:base-06"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accL6",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accL6o",
+                          "width": 76,
+                          "height": 40,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:base-04"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accL6i",
+                          "width": 76,
+                          "height": 88,
+                          "fill": "$ui:base-06"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "accL7",
+                      "name": "Today",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "accL7o",
+                          "width": 76,
+                          "height": 26,
+                          "cornerRadius": [
+                            4,
+                            4,
+                            0,
+                            0
+                          ],
+                          "fill": "$ui:fonoster-04"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "accL7i",
+                          "width": 76,
+                          "height": 58,
+                          "fill": "$ui:fonoster-05"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "accLAxis",
+                  "name": "Axis",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "accLA1",
+                      "content": "Dec 13",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fill": "$ui:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "accLA2",
+                      "content": "Dec 19",
+                      "fontFamily": "$ui:--font-secondary",
+                      "fontSize": 12,
+                      "fill": "$ui:--muted-foreground"
+                    }
+                  ]
                 }
               ]
             }

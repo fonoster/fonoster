@@ -71,7 +71,7 @@ export function InputOTPSlot({
       {char}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-5 w-px animate-pulse bg-foreground" />
+          <div className="h-5 w-px animate-pulse bg-link-orange-icon" />
         </div>
       )}
     </div>

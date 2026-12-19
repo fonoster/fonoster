@@ -72,7 +72,7 @@ export function Logo({ className }: { className?: string }) {
 /**
  * The compact mark (Figma "Icon/Logo — Micro" without the F): a speech bubble,
  * square at the bottom-left corner. Mint, or the text color with `plain`, as in
- * the sidebar.
+ * the sidebar, the sign-in screens and the workspaces bar.
  */
 export function LogoMark({
   className,
