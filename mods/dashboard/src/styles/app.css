@@ -55,7 +55,21 @@
   --color-surface-sunken: var(--fn-surface-sunken);
   --color-logo-ink: var(--fn-logo-ink);
 
-  /* UI text is Poppins; ids, numbers, code and buttons opt into mono. */
+  /* The Overview's quick links, and nothing else: the fill, its icon and its label. */
+  --color-link-green: var(--fn-link-green);
+  --color-link-green-icon: var(--fn-link-green-icon);
+  --color-link-green-text: var(--fn-link-green-text);
+  --color-link-orange: var(--fn-link-orange);
+  --color-link-orange-icon: var(--fn-link-orange-icon);
+  --color-link-orange-text: var(--fn-link-orange-text);
+  --color-link-cyan: var(--fn-link-cyan);
+  --color-link-cyan-icon: var(--fn-link-cyan-icon);
+  --color-link-cyan-text: var(--fn-link-cyan-text);
+  --color-link-gray: var(--fn-link-gray);
+  --color-link-gray-icon: var(--fn-link-gray-icon);
+  --color-link-gray-text: var(--fn-link-gray-text);
+
+  /* UI text is Poppins, at 400 and 500; refs, code and machine values opt into mono. */
   --font-sans: var(--font-secondary), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-primary), ui-monospace, monospace;
   --font-display: var(--font-secondary), ui-sans-serif, system-ui, sans-serif;

@@ -26,7 +26,7 @@ function Frame({ title, children }: { title: string; children: ReactNode }) {
     <main className="flex min-h-full items-center justify-center bg-background px-4">
       <div className="flex w-full max-w-[440px] flex-col items-center gap-6 text-center">
         <Logo />
-        <h1 className="text-2xl font-semibold">{title}</h1>
+        <h1 className="text-2xl font-medium">{title}</h1>
         {children}
       </div>
     </main>

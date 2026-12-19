@@ -23,8 +23,6 @@ import { useNavigate } from "react-router-dom";
 import { ConfirmDialog } from "~/components/data/confirm-dialog";
 import {
   DataTable,
-  MutedCell,
-  NameCell,
   NumbersCell,
   type Column
 } from "~/components/data/data-table";
@@ -34,7 +32,6 @@ import { RowActions } from "~/components/data/row-actions";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { PageHeader } from "~/app/shell/page";
-import { formatDate } from "~/lib/format";
 import { useWorkspace } from "~/lib/workspace";
 import {
   formatNumber,
@@ -51,7 +48,7 @@ import {
   type AgentCatalog
 } from "./catalog";
 import { CreateAgentDialog } from "./create-agent-dialog";
-import { CLI_COMMAND, CliHint } from "./parts";
+import { CLI_COMMAND } from "./parts";
 
 type Config = Record<string, unknown> | undefined;
 const field = (config: Config, key: string) => {
@@ -67,8 +64,7 @@ export function agentRow(
 ) {
   const routed = numbersFor(numbers, app.ref);
   const languageModel = (app.intelligence?.config as Config)?.languageModel as
-    | Config
-    | undefined;
+    Config | undefined;
   // The session model: catalog ids on the agent and on the app's speech defaults.
   const model = field(languageModel, "model");
   const speech = (app as { speech?: Config }).speech;
@@ -119,7 +115,12 @@ export function AgentsList() {
   const columns: Column<Application>[] = [
     {
       header: "Agent",
-      cell: (app) => <NameCell name={app.name} sub={app.ref} />
+      cell: (app) => (
+        <span className="flex min-w-0 items-center gap-3">
+          <SmartToy className="size-5 shrink-0 text-muted-foreground" />
+          <span className="truncate font-medium">{app.name}</span>
+        </span>
+      )
     },
     {
       header: "Numbers",
@@ -140,19 +141,12 @@ export function AgentsList() {
       )
     },
     {
-      header: "Voice · Language",
+      header: "Voice",
       className: "w-52",
       cell: (app) => (
         <span className="block truncate text-muted-foreground">
           {agentRow(app, numbers.data, catalog).voice}
         </span>
-      )
-    },
-    {
-      header: "Updated",
-      className: "w-28",
-      cell: (app) => (
-        <MutedCell>{formatDate(app.updatedAt || app.createdAt)}</MutedCell>
       )
     },
     {
@@ -174,7 +168,7 @@ export function AgentsList() {
     <>
       <PageHeader
         title="Agents"
-        description="AI agents that answer and place calls, powered by Autopilot."
+        description="AI agents that answer and place calls."
         actions={!list.isPending && !empty && <>{add}</>}
       />
       <div className="flex flex-col gap-4 px-4 pb-8 sm:px-8">
@@ -233,7 +227,6 @@ export function AgentsList() {
                 </p>
               }
             />
-            <CliHint />
           </>
         )}
       </div>

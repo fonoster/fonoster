@@ -364,7 +364,7 @@ function AgentName({
   if (!editing) {
     return (
       <div className="flex min-w-0 items-center gap-1.5">
-        <h1 className="truncate text-[22px] font-semibold leading-tight">
+        <h1 className="truncate text-[22px] font-medium leading-tight">
           {name?.trim() || saved}
         </h1>
         <button
@@ -406,7 +406,7 @@ function AgentName({
           }
         }}
         className={cn(
-          "-ml-2 h-[34px] min-w-0 max-w-full rounded-control border-[1.5px] border-ring bg-background px-2 font-display text-[22px] font-semibold outline-none",
+          "-ml-2 h-[34px] min-w-0 max-w-full rounded-control border-[1.5px] border-ring bg-background px-2 font-display text-[22px] font-medium outline-none",
           nameError && "border-destructive"
         )}
         size={Math.max(12, (name ?? "").length + 1)}

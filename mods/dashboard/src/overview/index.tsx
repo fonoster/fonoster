@@ -16,28 +16,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import type { CallDetailRecord } from "@fonoster/types";
-import { ArrowRight, Plus } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { CreateAgentDialog } from "~/agents/create-agent-dialog";
 import { Panel } from "~/agents/parts";
-import { DataTable, type Column } from "~/components/data/data-table";
 import { PageHeader } from "~/app/shell/page";
 import { Alert } from "~/components/ui/alert";
-import { Button } from "~/components/ui/button";
 import { Skeleton } from "~/components/ui/skeleton";
-import {
-  callParties,
-  formatDuration,
-  formatStarted,
-  type Tone
-} from "~/calls/format";
-import { DirectionIcon, StatusDot } from "~/calls/parts";
+import { formatDuration } from "~/calls/format";
 import { errorMessage } from "~/lib/errors";
 import { cn } from "~/lib/utils";
 import { useWorkspace } from "~/lib/workspace";
+import { NeedsAttention } from "./needs-attention";
 import { MAX_CALLS, useRangeCalls, useSetup } from "./overview.service";
+import { QuickLinks } from "./quick-links";
 import { SetupChecklist } from "./setup-checklist";
 import { RANGES, callStats, type Bucket, type Range } from "./stats";
 
@@ -73,7 +65,7 @@ function RangePicker({
     <div
       role="radiogroup"
       aria-label="Range"
-      className="inline-flex items-center gap-1 rounded-control bg-muted p-1"
+      className="inline-flex items-center gap-1"
     >
       {RANGES.map((range) => (
         <button
@@ -83,8 +75,8 @@ function RangePicker({
           aria-checked={value === range.value}
           onClick={() => onChange(range.value)}
           className={cn(
-            "cursor-pointer rounded-[6px] px-3 py-1.5 font-mono text-xs text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            value === range.value && "bg-background text-foreground"
+            "cursor-pointer rounded-[6px] px-3 py-1.5 font-display text-[13px] text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            value === range.value && "bg-sidebar-accent text-foreground"
           )}
         >
           {range.label}
@@ -96,15 +88,35 @@ function RangePicker({
 
 function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-border bg-card px-5 py-4">
-      <dt className="font-display text-xs text-muted-foreground">{label}</dt>
-      <dd className="font-mono text-2xl">{value}</dd>
+    <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-card px-5 py-4">
+      <dt className="font-display text-[13px] text-muted-foreground">
+        {label}
+      </dt>
+      <dd className="text-[28px] font-medium leading-tight tracking-tight">
+        {value}
+      </dd>
     </div>
   );
 }
 
 const INBOUND = "bg-foreground/80";
 const OUTBOUND = "bg-muted-foreground/45";
+
+function VolumeLegend() {
+  return (
+    <div
+      className="flex gap-4 font-display text-xs text-muted-foreground"
+      aria-hidden
+    >
+      <span className="flex items-center gap-1.5">
+        <span className={cn("size-2 rounded-[2px]", INBOUND)} /> Inbound
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className={cn("size-2 rounded-[2px]", OUTBOUND)} /> Outbound
+      </span>
+    </div>
+  );
+}
 
 function VolumeChart({ volume }: { volume: Bucket[] }) {
   const peak = Math.max(1, ...volume.map((b) => b.inbound + b.outbound));
@@ -140,22 +152,11 @@ function VolumeChart({ volume }: { volume: Bucket[] }) {
         })}
       </div>
       <div
-        className="flex justify-between font-mono text-[11px] text-muted-foreground"
+        className="flex justify-between font-display text-xs text-muted-foreground"
         aria-hidden
       >
         <span>{volume[0]?.label}</span>
         <span>{volume[volume.length - 1]?.label}</span>
-      </div>
-      <div
-        className="flex gap-4 font-display text-xs text-muted-foreground"
-        aria-hidden
-      >
-        <span className="flex items-center gap-1.5">
-          <span className={cn("size-2 rounded-[2px]", INBOUND)} /> Inbound
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className={cn("size-2 rounded-[2px]", OUTBOUND)} /> Outbound
-        </span>
       </div>
       {/* sr-only on a wrapper: a table ignores height: 1px and would stretch the page. */}
       <div className="sr-only">
@@ -183,48 +184,12 @@ function VolumeChart({ volume }: { volume: Bucket[] }) {
   );
 }
 
-const BAR: Record<Tone, string> = {
-  success: "bg-foreground/80",
-  muted: "bg-muted-foreground/60",
-  warning: "bg-warning-foreground",
-  error: "bg-destructive"
-};
-
-function Reasons({
-  reasons
-}: {
-  reasons: ReturnType<typeof callStats>["reasons"];
-}) {
-  return (
-    <ul className="flex flex-col gap-4">
-      {reasons.map((reason) => (
-        <li key={reason.label} className="flex flex-col gap-2">
-          <div className="flex justify-between font-display text-[13px]">
-            <span>{reason.label}</span>
-            <span className="font-mono text-xs text-muted-foreground">
-              {Math.round(reason.share * 100)}%
-            </span>
-          </div>
-          <div className="h-1 rounded-full bg-muted">
-            <div
-              className={cn("h-1 rounded-full", BAR[reason.tone as Tone])}
-              style={{ width: `${Math.max(2, reason.share * 100)}%` }}
-            />
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export default function OverviewScreen() {
   const workspace = useWorkspace();
-  const navigate = useNavigate();
   const [range, setRange] = useRange();
   const [creating, setCreating] = useState(false);
   const query = useRangeCalls(range);
   const setup = useSetup();
-  const callsBase = `/w/${workspace.ref}/calls`;
 
   const calls = query.data?.items ?? [];
   const stats = callStats(calls, range);
@@ -238,43 +203,6 @@ export default function OverviewScreen() {
       !(setup.data.hasApp && setup.data.hasTrunk && setup.data.hasRoutedNumber)
     );
 
-  const columns: Column<CallDetailRecord>[] = [
-    {
-      header: "Customer",
-      cell: (c) => (
-        <span className="flex items-center gap-2 whitespace-nowrap">
-          <DirectionIcon direction={c.direction} />
-          <span className="font-mono">{callParties(c).customer}</span>
-        </span>
-      )
-    },
-    {
-      header: "Ended reason",
-      className: "w-36",
-      cell: (c) => (
-        <span className="font-display">
-          <StatusDot status={c.status} />
-        </span>
-      )
-    },
-    {
-      header: "Duration",
-      className: "w-24",
-      cell: (c) => (
-        <span className="font-mono">{formatDuration(c.duration)}</span>
-      )
-    },
-    {
-      header: "Started",
-      className: "w-36 whitespace-nowrap",
-      cell: (c) => (
-        <span className="font-display text-muted-foreground">
-          {formatStarted(c.startedAt)}
-        </span>
-      )
-    }
-  ];
-
   return (
     <>
       {settingUp ? (
@@ -286,17 +214,10 @@ export default function OverviewScreen() {
         <PageHeader
           title="Overview"
           description={`Calls in ${workspace.name}, ${RANGE_TITLE[range]}.`}
-          actions={
-            <>
-              <RangePicker value={range} onChange={setRange} />
-              <Button onClick={() => setCreating(true)}>
-                <Plus aria-hidden /> Create agent
-              </Button>
-            </>
-          }
+          actions={<RangePicker value={range} onChange={setRange} />}
         />
       )}
-      <div className="flex flex-col gap-5 px-4 pb-8 sm:px-8">
+      <div className="flex flex-col gap-7 px-4 pb-8 sm:px-8">
         {query.error ? (
           <Alert variant="error">
             {errorMessage(query.error)}{" "}
@@ -353,47 +274,11 @@ export default function OverviewScreen() {
                 calls in this range.
               </p>
             )}
-            {
-              <>
-                <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-                  <Panel
-                    title="Call volume"
-                    action={
-                      <span className="font-mono text-[11px] text-muted-foreground">
-                        Inbound / Outbound ·{" "}
-                        {RANGES.find((r) => r.value === range)?.label}
-                      </span>
-                    }
-                  >
-                    <VolumeChart volume={stats.volume} />
-                  </Panel>
-                  <Panel title="Ended reasons">
-                    <Reasons reasons={stats.reasons} />
-                  </Panel>
-                </div>
-                <section
-                  aria-label="Recent calls"
-                  className="flex flex-col gap-3"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-sm font-medium">Recent calls</h2>
-                    <Link
-                      to={callsBase}
-                      className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-                    >
-                      View all <ArrowRight className="size-3" aria-hidden />
-                    </Link>
-                  </div>
-                  <DataTable
-                    label="Recent calls"
-                    columns={columns}
-                    rows={calls.slice(0, 5)}
-                    rowKey={(c) => c.ref}
-                    onRowClick={(c) => navigate(`${callsBase}/${c.ref}`)}
-                  />
-                </section>
-              </>
-            }
+            <QuickLinks onCreateAgent={() => setCreating(true)} />
+            <NeedsAttention failedCalls={stats.failed} range={range} />
+            <Panel title="Call volume" action={<VolumeLegend />}>
+              <VolumeChart volume={stats.volume} />
+            </Panel>
           </>
         )}
       </div>

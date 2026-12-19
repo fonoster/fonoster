@@ -26,11 +26,15 @@ import OverviewScreen from ".";
 function setup(
   listCalls = vi
     .fn()
-    .mockResolvedValue({ items: sampleCalls, nextPageToken: "" })
+    .mockResolvedValue({ items: sampleCalls, nextPageToken: "" }),
+  numbers: object[] = []
 ) {
   const auth = fakeAuth({
     status: "signedIn",
-    sdk: { calls: { listCalls } } as never
+    sdk: {
+      calls: { listCalls },
+      numbers: { listNumbers: vi.fn().mockResolvedValue({ items: numbers }) }
+    } as never
   });
   const view = renderScreen(
     <WorkspaceProvider value={testWorkspace}>
@@ -51,12 +55,65 @@ describe("Overview", () => {
     expect(within(totals).getByText("Completed").nextSibling).toHaveTextContent(
       "50%"
     );
+  });
+
+  it("offers the quick links, each opening its create flow", async () => {
+    const { user } = setup();
+    const links = await screen.findByRole("region", { name: "Start here" });
+    for (const [name, href] of [
+      ["Connect your own bot", "/w/ws-1/apps/new"],
+      ["Add a number", "/w/ws-1/numbers?new=1"],
+      ["Link a trunk", "/w/ws-1/trunks/new"]
+    ])
+      expect(within(links).getByRole("link", { name })).toHaveAttribute(
+        "href",
+        href
+      );
+    await user.click(
+      within(links).getByRole("button", { name: "Create an agent" })
+    );
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("lists failed calls and the numbers nobody answers", async () => {
+    const failed = { ...sampleCalls[0], ref: "f-1", status: "NETWORK_FAILURE" };
+    const number = (ref: string, telUrl: string, route = {}) => ({
+      ref,
+      telUrl,
+      ...route
+    });
+    setup(
+      vi.fn().mockResolvedValue({
+        items: [...sampleCalls, failed],
+        nextPageToken: ""
+      }),
+      [
+        number("n-0", "tel:+18295550199", { appRef: "ap-1" }),
+        number("n-1", "tel:+18295550141"),
+        number("n-2", "tel:+18295550142"),
+        number("n-3", "tel:+18295550143"),
+        number("n-4", "tel:+18295550144")
+      ]
+    );
+    const attention = await screen.findByRole("region", {
+      name: "Needs attention"
+    });
     expect(
-      screen.getByRole("region", { name: "Ended reasons" })
-    ).toHaveTextContent("Busy");
+      await within(attention).findByRole("link", { name: /1 more number/ })
+    ).toHaveAttribute("href", "/w/ws-1/numbers");
     expect(
-      screen.getByRole("table", { name: "Recent calls" })
-    ).toBeInTheDocument();
+      within(attention).getByRole("link", { name: /1 failed call/ })
+    ).toHaveAttribute("href", "/w/ws-1/calls?status=failed&period=30");
+    expect(attention).toHaveTextContent("+1 829 555 0141");
+    expect(attention).not.toHaveTextContent("+1 829 555 0199");
+  });
+
+  it("hides Needs attention when nothing does", async () => {
+    setup();
+    await screen.findByLabelText("Totals");
+    expect(
+      screen.queryByRole("region", { name: "Needs attention" })
+    ).not.toBeInTheDocument();
   });
 
   it("asks for another range and pages until a short page", async () => {

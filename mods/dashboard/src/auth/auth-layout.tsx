@@ -48,7 +48,7 @@ export function AuthLayout({
                 <Icon className="size-5 text-foreground" aria-hidden />
               </span>
             )}
-            <h1 className="text-[26px] font-semibold leading-tight">{title}</h1>
+            <h1 className="text-[26px] font-medium leading-tight">{title}</h1>
             {description && (
               <p className="font-display text-sm leading-normal text-muted-foreground">
                 {description}

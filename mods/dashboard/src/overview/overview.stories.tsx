@@ -28,6 +28,8 @@ const week = Array.from({ length: 7 }, (_, day) =>
   sampleCalls.slice(0, 6 - (day % 3)).map((call, i) => ({
     ...call,
     ref: `${call.ref}-${day}-${i}`,
+    // One call a day fails, so Needs attention has something to show.
+    ...(i === 3 ? { status: "NETWORK_FAILURE" } : {}),
     startedAt: new Date((call.startedAt as Date).getTime() - day * 86_400_000)
   }))
 ).flat();
@@ -36,7 +38,12 @@ const withCalls = (items: object[]) => (auth: AuthContextValue) => ({
   status: "signedIn" as const,
   sdk: {
     ...auth.sdk,
-    calls: { listCalls: async () => ({ items, nextPageToken: "" }) }
+    calls: { listCalls: async () => ({ items, nextPageToken: "" }) },
+    numbers: {
+      listNumbers: async () => ({
+        items: [{ ref: "n-1", telUrl: "tel:+18295550142" }]
+      })
+    }
   } as never
 });
 

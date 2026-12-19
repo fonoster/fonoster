@@ -47,7 +47,7 @@ export function CardTitle({ className, ...props }: ComponentProps<"h2">) {
     <h2
       data-slot="card-title"
       className={cn(
-        "font-display text-xl font-semibold leading-tight",
+        "font-display text-xl font-medium leading-tight",
         className
       )}
       {...props}

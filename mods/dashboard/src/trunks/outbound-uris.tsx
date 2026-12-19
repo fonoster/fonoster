@@ -71,7 +71,7 @@ export function OutboundUris({ form }: { form: UseFormReturn<TrunkValues> }) {
             aria-label="Outbound URIs"
           >
             <thead>
-              <tr className="h-8 bg-muted text-[10.5px] uppercase text-muted-foreground">
+              <tr className="h-8 bg-muted text-xs text-muted-foreground">
                 <th scope="col" className="px-3 font-normal">
                   Host
                 </th>

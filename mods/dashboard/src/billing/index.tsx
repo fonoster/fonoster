@@ -215,7 +215,7 @@ function Billing({ workspace }: { workspace: Workspace }) {
     <>
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="flex min-w-0 flex-col gap-2">
-          <h1 className="text-[26px] font-semibold">Billing</h1>
+          <h1 className="text-[26px] font-medium">Billing</h1>
           <p className="font-display text-sm text-muted-foreground">
             Your credits pay for calls in every workspace you own.
           </p>
@@ -432,8 +432,8 @@ function Card({
         <span
           className={
             mono
-              ? "font-mono text-xl font-semibold"
-              : "font-display text-xl font-semibold"
+              ? "font-mono text-xl font-medium"
+              : "font-display text-xl font-medium"
           }
         >
           {value}

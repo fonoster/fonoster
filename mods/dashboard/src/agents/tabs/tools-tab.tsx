@@ -330,7 +330,7 @@ function Parameters({ toolIndex }: { toolIndex: number }) {
             aria-label="Parameters"
           >
             <thead>
-              <tr className="h-8 font-display text-[11px] uppercase text-muted-foreground">
+              <tr className="h-8 font-display text-xs text-muted-foreground">
                 <th scope="col" className="px-3 font-normal">
                   Name
                 </th>

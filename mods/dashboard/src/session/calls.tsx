@@ -34,7 +34,12 @@ import {
   Wrench
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams
+} from "react-router-dom";
 import { PageHeader } from "~/app/shell/page";
 import { DirectionIcon, TONE_DOT } from "~/calls/parts";
 import { RANGES, download, formatStarted, rangeStart } from "~/calls/format";
@@ -149,10 +154,14 @@ type CallsPageParam = { pageToken: string; after?: string };
 export function CallRecordsList() {
   const navigate = useNavigate();
   const api = useSessionApi();
-  const [period, setPeriod] = useState("7");
+  // ?status= and ?period= (the Overview's failed calls) preset the filters.
+  const [search] = useSearchParams();
+  const preset = (key: string, options: { value: string }[]) =>
+    options.find((o) => o.value === search.get(key))?.value;
+  const [period, setPeriod] = useState(preset("period", PERIODS) ?? "7");
   const [direction, setDirection] = useState(ANY);
   const [appRef, setAppRef] = useState(ANY);
-  const [status, setStatus] = useState(ANY);
+  const [status, setStatus] = useState(preset("status", STATUSES) ?? ANY);
   const { data: apps = [] } = useSessionQuery(["apps"], (a) => a.listApps());
   const calls = useInfiniteQuery({
     queryKey: [
@@ -911,7 +920,7 @@ export function CallRecordView() {
         <div className="flex min-w-0 flex-col gap-2.5">
           <div className="flex items-center gap-3">
             <DirectionIcon direction={direction} className="size-5" />
-            <h1 className="text-[22px] font-semibold leading-tight">
+            <h1 className="text-[22px] font-medium leading-tight">
               <span className="font-mono">{customer}</span>
               {app && (
                 <>

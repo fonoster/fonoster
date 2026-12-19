@@ -20,7 +20,6 @@
  * Small building blocks the agent screens share. Candidates for
  * src/components once another screen needs them.
  */
-import { Terminal } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "~/lib/utils";
 
@@ -167,18 +166,5 @@ export function ValueInput({ className, ...props }: ComponentProps<"input">) {
       )}
       {...props}
     />
-  );
-}
-
-/** "Import YAML" isn't possible from the browser yet: point at the CLI. */
-export function CliHint() {
-  return (
-    <p className="flex flex-wrap items-center gap-2 font-display text-xs text-muted-foreground">
-      <Terminal className="size-3.5" aria-hidden />
-      Prefer code? Agents are YAML files:
-      <code className="rounded-[6px] bg-muted px-2 py-0.5 font-mono text-[12px] text-foreground">
-        {CLI_COMMAND}
-      </code>
-    </p>
   );
 }

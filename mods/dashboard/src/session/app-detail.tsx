@@ -227,7 +227,7 @@ function AppEditor({
         <div className="flex min-w-0 items-center gap-3.5">
           <AppTile size="lg" />
           <div className="flex min-w-0 flex-col gap-1">
-            <h1 className="truncate text-[22px] font-semibold leading-tight">
+            <h1 className="truncate text-[22px] font-medium leading-tight">
               {app.name.trim() || saved.name}
             </h1>
             <div className="flex flex-wrap items-center gap-2.5 font-display text-xs">
