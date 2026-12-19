@@ -143782,8 +143782,8 @@
       "type": "note",
       "id": "ww4esv",
       "name": "Design note · App speech parity",
-      "x": 12320,
-      "y": 4780,
+      "x": 12340,
+      "y": 5134,
       "width": 480,
       "content": "App Speech matches the agent's Model & voice pickers.\n\n• Voice and Transcriber are rows that open in place, like an agent's. Closed, a row reads \"Deepgram · Aura 2 · Fernanda\" with the speed, or \"None\".\n• Voice: Vendor (None first, then every vendor with a text-to-speech model), Model, the voice list with language, gender and accent chips, a filter, the count, \"Or enter a voice ID\", and Speed 0.7×–1.2×.\n• Transcriber: Provider (None first), Model, then Language from the model's languages, and Patience (apps only).\n• None on Vendor or Provider leaves that part unset: the server picks.\n• Speech stays hidden for Twilio apps."
     },
