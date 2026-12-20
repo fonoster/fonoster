@@ -561,6 +561,20 @@ function KnowledgeRow({ search }: { search: KnowledgeSearch }) {
   );
 }
 
+/**
+ * The transcript row title for a turn. The person is "Callee" on outbound calls
+ * and "Caller" otherwise; the app side is "App" for a Stream app (matching the
+ * Code icon) and "Agent" otherwise, including when the app isn't found. #1463
+ */
+function turnTitle(
+  turn: Turn,
+  call: CallRecord,
+  app?: SessionApp
+): "Caller" | "Callee" | "Agent" | "App" {
+  if (turn.side === "agent") return app?.type === "STREAM" ? "App" : "Agent";
+  return recordDirection(call.direction) === "outbound" ? "Callee" : "Caller";
+}
+
 function Timeline({ call, app }: { call: CallRecord; app?: SessionApp }) {
   const entries: Entry[] = [
     ...call.turns.map((turn) => ({
@@ -617,11 +631,11 @@ function Timeline({ call, app }: { call: CallRecord; app?: SessionApp }) {
           <Row
             key={`turn-${e.turn.index}`}
             at={e.at}
-            label={`${e.turn.side} turn`}
+            label={`${turnTitle(e.turn, call, app)} turn`}
             icon={e.turn.side === "agent" ? <AgentIcon /> : <User />}
             title={
               <>
-                {e.turn.side === "agent" ? "Agent" : "Caller"}
+                {turnTitle(e.turn, call, app)}
                 {e.turn.endMs > e.turn.startMs && (
                   <Tag>
                     {((e.turn.endMs - e.turn.startMs) / 1000).toFixed(1)} s

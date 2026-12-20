@@ -7,7 +7,7 @@ rss: true
 New releases are listed newest first. For releases up to 0.27, see the
 [legacy changelog](/legacy/changelog).
 
-<Update label="Next" description="November 2026" tags={["Autopilot", "Telephony", "CLI", "Self-hosting"]}>
+<Update label="Next" description="November 2026" tags={["Autopilot", "Call records", "Telephony", "CLI", "Self-hosting"]}>
 
 ## Autopilot
 
@@ -35,6 +35,11 @@ New releases are listed newest first. For releases up to 0.27, see the
 - With Deepgram speech-to-text, a caller's turn now ends about 0.6 to 1.5 seconds after they stop
   talking (it used to be 2 to 6 seconds), so `patience` now has the effect `docs/turn-taking.md`
   describes. Apps and the session protocol don't change.
+
+## Call records
+
+- The call transcript in the dashboard labels the person **Callee** on outbound calls, and labels a
+  Stream app's side **App** rather than **Agent**.
 
 ## Telephony
 

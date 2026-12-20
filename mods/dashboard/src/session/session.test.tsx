@@ -454,10 +454,41 @@ describe("calls", () => {
     ).toBeInTheDocument();
   });
 
+  it("labels the person Caller on inbound calls (#1463)", async () => {
+    render(<CallsScreen />, "/w/:workspaceRef/calls/*", "/w/ws-1/calls/room-1");
+    expect(
+      (await screen.findAllByRole("listitem", { name: "Caller turn" })).length
+    ).toBeGreaterThan(0);
+    // support-line is a Stream app, so its side reads "App".
+    expect(
+      screen.getAllByRole("listitem", { name: "App turn" }).length
+    ).toBeGreaterThan(0);
+  });
+
+  it("labels the person Callee on outbound calls, Stream app side App (#1463)", async () => {
+    render(<CallsScreen />, "/w/:workspaceRef/calls/*", "/w/ws-1/calls/room-2");
+    expect(
+      (await screen.findAllByRole("listitem", { name: "Callee turn" })).length
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getAllByRole("listitem", { name: "App turn" }).length
+    ).toBeGreaterThan(0);
+  });
+
+  it("titles an app turn Agent when the call's app isn't found (#1463)", async () => {
+    render(<CallsScreen />, "/w/:workspaceRef/calls/*", "/w/ws-1/calls/room-3");
+    expect(
+      (await screen.findAllByRole("listitem", { name: "Agent turn" })).length
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getAllByRole("listitem", { name: "Callee turn" }).length
+    ).toBeGreaterThan(0);
+  });
+
   it("lists calls", async () => {
     render(<CallsScreen />, "/w/:workspaceRef/calls/*", "/w/ws-1/calls");
-    expect(await screen.findAllByText("Completed")).toHaveLength(2);
-    expect(screen.getByText("2 calls")).toBeInTheDocument();
+    expect(await screen.findAllByText("Completed")).toHaveLength(3);
+    expect(screen.getByText("3 calls")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Export CSV" })).toBeEnabled();
   });
 
