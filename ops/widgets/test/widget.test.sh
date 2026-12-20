@@ -87,27 +87,6 @@ first() { head -n 1 | sed -e 's/ *| templateImage=.*/ template/' -e 's/ *| image
 CACHE() { printf '%s' "$H/.cache/fonoster-ops"; }
 curl_calls() { grep -c "^$1\$" "$SHIM_LOG" || true; }
 
-# The pill's top-right corner: red pixels, read from the title's PNG.
-red_corner() { python3 -I -c '
-import base64, struct, sys, zlib
-line = sys.stdin.readline()
-png = base64.b64decode(line.split("image=", 1)[1].strip())
-w, h = struct.unpack(">II", png[16:24])
-i, idat = 8, b""
-while i < len(png):
-    n = struct.unpack(">I", png[i:i + 4])[0]
-    if png[i + 4:i + 8] == b"IDAT":
-        idat += png[i + 8:i + 8 + n]
-    i += 12 + n
-raw = zlib.decompress(idat)
-stride = 1 + 4 * w
-def px(x, y):
-    return raw[y * stride + 1 + 4 * x:y * stride + 1 + 4 * x + 4]
-red = sum(1 for y in range(14) for x in range(w - 14, w) if px(x, y)[0] > 200 and px(x, y)[1] < 100 and px(x, y)[3] > 200)
-left = px(w - 40, 18)
-print("yes" if red > 50 and not (left[0] > 200 and left[1] < 100) else "no")
-'; }
-
 # ================================================================= metrics parity
 echo "validate.py parity (test/good, test/bad)"
 py_valid() { python3 -I -c '
@@ -128,12 +107,11 @@ done
 # ================================================================= dot and title
 echo "menu bar: dot (frames 1, 2)"
 new_env dot
+alerts_body "$E4" >"$SHIM_DIR/alerts.body"
 for look in Light Dark; do
-  alerts_body "$E4" >"$SHIM_DIR/alerts.body"
   TITLE=$(OS_APPEARANCE=$look plugin | head -n 1)
-  has "$look: an open alert uses image=" "$TITLE" "| image="
-  lacks "$look: an open alert has no template" "$TITLE" "templateImage="
-  eq "$look: red pixels at the pill's top-right corner" yes "$(red_corner <<<"$TITLE")"
+  has "$look: an open alert keeps the template image" "$TITLE" "| templateImage="
+  has "$look: an open alert adds a red dot" "$TITLE" $'\x1b[31m●'
 done
 new_env nodot
 OUT=$(plugin)
@@ -298,7 +276,7 @@ alerts_case() { # name, shim, line start
   OUT=$(plain <<<"$RAW")
   has "$1: the numbers show" "$OUT" "42 calls"
   has "$1: warning in the menu bar" "$(head -n 1 <<<"$RAW")" "⚠"
-  has "$1: the dot follows the rows" "$(head -n 1 <<<"$RAW")" "| image="
+  has "$1: the dot follows the rows" "$(head -n 1 <<<"$RAW")" "●"
   has "$1: the rows stay" "$OUT" "● INTEROP · 2 OPEN"
   has "$1: the line" "$OUT" "$3 Last checked $CHECKED."
   [ ! -e "$H/.config/fonoster-ops/interop-cleared" ] && ok "$1: interop-cleared untouched" || bad "$1: interop-cleared changed"
@@ -331,7 +309,7 @@ has "cached: warning" "$(head -n 1 <<<"$RAW")" "⚠"
 has "cached: the numbers" "$OUT" "42 calls"
 has "cached: the line" "$OUT" "The server could not read its metrics"
 has "cached: the updated alerts" "$OUT" "● INTEROP · 2 OPEN"
-has "cached: the dot" "$(head -n 1 <<<"$RAW")" "| image="
+has "cached: the dot" "$(head -n 1 <<<"$RAW")" "●"
 eq "cached: the status" metrics_failed "$(cut -d' ' -f1 "$(CACHE)/status")"
 new_env m503none
 export SHIM_METRICS=503

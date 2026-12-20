@@ -131,12 +131,13 @@ def icon_text(s):
     return icon.compact(s["calls"]["h24"]), "-" if pct is None else "%d%%" % pct
 
 
+DOT = "\x1b[31m●\x1b[0m "  # the system red
+
+
 def title_ok(s, warn, dot):
-    sign = "⚠ " if warn else ""
-    text = " ".join(icon_text(s))
-    if dot:
-        return "%s| image=%s" % (sign, icon.alert_png_b64(text, DARK))
-    return "%s| templateImage=%s" % (sign, icon.png_b64(text))
+    # The dot is text: the pill stays a template image, which macOS recolors to match the menu bar.
+    sign = ("⚠ " if warn else "") + (DOT if dot else "")
+    return "%s| templateImage=%s%s" % (sign, icon.png_b64(" ".join(icon_text(s))), " ansi=true" if dot else "")
 
 
 def alerts_line(data):
