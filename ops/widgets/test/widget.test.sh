@@ -87,11 +87,11 @@ first() { head -n 1 | sed -e 's/ *| templateImage=.*/ template/' -e 's/ *| image
 CACHE() { printf '%s' "$H/.cache/fonoster-ops"; }
 curl_calls() { grep -c "^$1\$" "$SHIM_LOG" || true; }
 
-# The pill's top-right corner: red pixels, read from the title's PNG.
-red_corner() { python3 -I -c '
+# The pill's top-right corner: red pixels, read from one of the title's PNGs (1 light bar, 2 dark bar).
+red_corner() { cut -d, -f"$1" | sed 's/.*image=//' | python3 -I -c '
 import base64, struct, sys, zlib
 line = sys.stdin.readline()
-png = base64.b64decode(line.split("image=", 1)[1].strip())
+png = base64.b64decode(line.strip())
 w, h = struct.unpack(">II", png[16:24])
 i, idat = 8, b""
 while i < len(png):
@@ -104,8 +104,8 @@ stride = 1 + 4 * w
 def px(x, y):
     return raw[y * stride + 1 + 4 * x:y * stride + 1 + 4 * x + 4]
 red = sum(1 for y in range(14) for x in range(w - 14, w) if px(x, y)[0] > 200 and px(x, y)[1] < 100 and px(x, y)[3] > 200)
-left = px(w - 40, 18)
-print("yes" if red > 50 and not (left[0] > 200 and left[1] < 100) else "no")
+left = px(w - 40, 4)
+print("%s %02x%02x%02x" % ("red" if red > 50 else "no-dot", *left[:3]))
 '; }
 
 # ================================================================= metrics parity
@@ -133,7 +133,8 @@ for look in Light Dark; do
   TITLE=$(OS_APPEARANCE=$look plugin | head -n 1)
   has "$look: an open alert uses image=" "$TITLE" "| image="
   lacks "$look: an open alert has no template" "$TITLE" "templateImage="
-  eq "$look: red pixels at the pill's top-right corner" yes "$(red_corner <<<"$TITLE")"
+  eq "$look: light bar, dark pill with the red dot" "red 252525" "$(red_corner 1 <<<"$TITLE")"
+  eq "$look: dark bar, white pill with the red dot" "red ffffff" "$(red_corner 2 <<<"$TITLE")"
 done
 new_env nodot
 OUT=$(plugin)

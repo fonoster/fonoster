@@ -135,7 +135,8 @@ def title_ok(s, warn, dot):
     sign = "⚠ " if warn else ""
     text = " ".join(icon_text(s))
     if dot:
-        return "%s| image=%s" % (sign, icon.alert_png_b64(text, DARK))
+        # Light bar, dark bar: SwiftBar picks by the menu bar, which can differ from the system appearance.
+        return "%s| image=%s,%s" % (sign, icon.alert_png_b64(text, False), icon.alert_png_b64(text, True))
     return "%s| templateImage=%s" % (sign, icon.png_b64(text))
 
 
