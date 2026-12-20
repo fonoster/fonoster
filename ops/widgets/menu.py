@@ -132,12 +132,13 @@ def icon_text(s):
 
 
 DOT = "\x1b[31m●\x1b[0m "  # the system red
+DOT_STYLE = " ansi=true size=7 valign=11"  # small, level with the top of the pill; SwiftBar puts text on its right
 
 
 def title_ok(s, warn, dot):
     # The dot is text: the pill stays a template image, which macOS recolors to match the menu bar.
     sign = ("⚠ " if warn else "") + (DOT if dot else "")
-    return "%s| templateImage=%s%s" % (sign, icon.png_b64(" ".join(icon_text(s))), " ansi=true" if dot else "")
+    return "%s| templateImage=%s%s" % (sign, icon.png_b64(" ".join(icon_text(s))), DOT_STYLE if dot else "")
 
 
 def alerts_line(data):
