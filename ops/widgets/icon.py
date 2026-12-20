@@ -2,6 +2,8 @@
 
   compact(n)   42 -> "42", 900 -> "900", 5000 -> "5k", 1200000 -> "1.2M"
   png_b64(a, b)  base64 PNG (144 dpi, so 2x on Retina) of the pill with the text inside
+  alert_png_b64(text, dark)  the same pill for one appearance, with the red dot: macOS draws a
+                 template image in one color, so the dot can't exist on one
 
 The pill follows assets/logo.svg: a rounded rectangle whose bottom-left corner is square.
 Green pill, dark green text. Drawn by hand (no image library) so
@@ -21,6 +23,13 @@ PAD_RIGHT = 13   # a little more on the right: the "%" sat too close to the roun
 BG = bytes([0x39, 0xE1, 0x9E])  # Fonoster green
 FG = bytes([0x05, 0x32, 0x04])  # the logo's dark green
 SS = 4            # supersampling per axis, for smooth pill edges
+# designs/widget.nib, "Interop dot": 7pt, its top-left 4pt into the pill, aligned to its top.
+DOT = 14
+DOT_OVERLAP = 8
+INK_DARK_BAR = bytes([0xFF, 0xFF, 0xFF])
+INK_LIGHT_BAR = bytes([0x25, 0x25, 0x25])
+DOT_DARK_BAR = bytes([0xFF, 0x45, 0x3A])
+DOT_LIGHT_BAR = bytes([0xFF, 0x3B, 0x30])
 
 # 5x7 dots per glyph, one string per row ('#' = dot).
 FONT = {
@@ -130,6 +139,37 @@ def png_b64(*lines, color=False):
             raw += (BG if color else b"\xff\xff\xff") + bytes([hits * 255 // (SS * SS)])
     png = (b"\x89PNG\r\n\x1a\n"
            + _chunk(b"IHDR", struct.pack(">IIBBBBB", w, H, 8, 6, 0, 0, 0))
+           + _chunk(b"pHYs", struct.pack(">IIB", 5669, 5669, 1))  # 144 dpi
+           + _chunk(b"IDAT", zlib.compress(bytes(raw), 9))
+           + _chunk(b"IEND", b""))
+    return base64.b64encode(png).decode("ascii")
+
+
+def alert_png_b64(text, dark):
+    """The pill drawn for this appearance, text cut out as the template is, plus the red dot."""
+    ink, dot = (INK_DARK_BAR, DOT_DARK_BAR) if dark else (INK_LIGHT_BAR, DOT_LIGHT_BAR)
+    mask, mw, mh = _stack([text])
+    w = max(MIN_W, mw + PAD + PAD_RIGHT)
+    ox, oy = PAD + (w - mw - PAD - PAD_RIGHT) // 2, (H - mh) // 2
+    total = w + DOT - DOT_OVERLAP
+    cx, cy, r = w - DOT_OVERLAP + DOT / 2, DOT / 2, DOT / 2
+    raw = bytearray()
+    for y in range(H):
+        raw.append(0)
+        for x in range(total):
+            samples = [(x + (i + 0.5) / SS, y + (j + 0.5) / SS) for i in range(SS) for j in range(SS)]
+            on_dot = sum((px - cx) ** 2 + (py - cy) ** 2 <= r * r for px, py in samples)
+            if on_dot:
+                raw += dot + bytes([on_dot * 255 // (SS * SS)])
+                continue
+            my, mx = y - oy, x - ox
+            if 0 <= my < mh and 0 <= mx < mw and mask[my][mx]:
+                raw += ink + b"\x00"
+                continue
+            hits = sum(_inside(px, py, w) for px, py in samples)
+            raw += ink + bytes([hits * 255 // (SS * SS)])
+    png = (b"\x89PNG\r\n\x1a\n"
+           + _chunk(b"IHDR", struct.pack(">IIBBBBB", total, H, 8, 6, 0, 0, 0))
            + _chunk(b"pHYs", struct.pack(">IIB", 5669, 5669, 1))  # 144 dpi
            + _chunk(b"IDAT", zlib.compress(bytes(raw), 9))
            + _chunk(b"IEND", b""))

@@ -25,7 +25,7 @@ the URL and token out of this repository.
 
 ## Reading it
 
-- **Red dot next to the pill:** an interop alert is open.
+- **Red dot:** an interop alert is open.
 - **`⚠`:** the metrics or the alerts couldn't be read on the last fetch; the menu says which.
 - **`☎ ✕`:** no numbers to show; the menu says why.
 
