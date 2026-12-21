@@ -240,6 +240,68 @@ describe("SDK adapter", () => {
     expect(record.knowledgeSearches).toEqual([]);
   });
 
+  it("reads a turn's side from its originator party role (#1463)", () => {
+    const summary = {
+      callRef: "c1",
+      appRef: "a1",
+      from: "+1",
+      to: "+2",
+      direction: "outbound",
+      startedAt: "2026-10-15T10:00:00.000Z",
+      durationMs: 5000,
+      status: "completed",
+      version: 1
+    };
+    const parties = [{ role: "caller" }, { role: "callee" }, { role: "agent" }];
+    const text = (originator: number) => ({
+      type: "text",
+      originator,
+      start: "2026-10-15T10:00:01.000Z",
+      body: "hi"
+    });
+
+    // Person at originator 0, app (role "agent") at originator 2.
+    expect(
+      fromVcon(summary, {
+        vcon: { parties, dialog: [text(0), text(2)] }
+      }).turns.map((t) => t.side)
+    ).toEqual(["caller", "agent"]);
+
+    // Person at originator 1 (role "callee"): the party role wins over the
+    // index rule, which would call originator 1 the agent. (Outbound records
+    // move the person to index 1 once #1464 ships.)
+    expect(
+      fromVcon(summary, {
+        vcon: { parties, dialog: [text(1), text(2)] }
+      }).turns.map((t) => t.side)
+    ).toEqual(["caller", "agent"]);
+  });
+
+  it("falls back to the originator index when the vCon has no parties (#1463)", () => {
+    const summary = {
+      callRef: "c1",
+      appRef: "a1",
+      from: "+1",
+      to: "+2",
+      direction: "outbound",
+      startedAt: "2026-10-15T10:00:00.000Z",
+      durationMs: 5000,
+      status: "completed",
+      version: 1
+    };
+    const text = (originator: number) => ({
+      type: "text",
+      originator,
+      start: "2026-10-15T10:00:01.000Z",
+      body: "hi"
+    });
+    expect(
+      fromVcon(summary, {
+        vcon: { dialog: [text(0), text(1)] }
+      }).turns.map((t) => t.side)
+    ).toEqual(["caller", "agent"]);
+  });
+
   it("reads tool call details and knowledge searches from the autopilot.turn notes", () => {
     const record = fromVcon(
       {
