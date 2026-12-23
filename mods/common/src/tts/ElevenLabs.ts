@@ -19,22 +19,22 @@
 import { VoiceGender, VoiceLanguage } from "./types";
 
 enum ElevenLabsVoice {
-  SARAH = "EXAVITQu4vr4xnSDxMaL",
-  LAURA = "FGY2WhTYpPnrIDTdsKH5",
-  CHARLIE = "IKne3meq5aSn9XLyUdCD",
-  GEORGE = "JBFqnCBsd6RMkjVDRZzb",
-  CALLUM = "N2lVS1w4EtoT3dr4eOWO",
-  LIAM = "TX3LPaxmHKxFdv7VOQHJ",
-  ALICE = "Xb7hH8MSUJpSbSDYk0k2",
-  MATILDA = "XrExE9yKIg1WjnnlVkGX",
-  WILL = "bIHbv24MWmeRgasZH58o",
-  JESSICA = "cgSgspJ2msm6clMCkdW9",
-  ERIC = "cjVigY5qzO86Huf0OWal",
-  CHRIS = "iP95p4xoKVk53GoZ742B",
-  BRIAN = "nPczCjzI2devNBz1zQrb",
-  DANIEL = "onwK4e9ZLuTAKqWW03F9",
-  LILY = "pFZP5JQG7iQjIQuC4Bku",
-  BILL = "pqHfZKP75CvOlQylNhV4"
+  SARAH = "OZ0L6eISlOejga3XjDFt",
+  LAURA = "WQP7cQUF5aAS6Axh5yaa",
+  CHARLIE = "jSuBIjxMKhqIfb0wCK1F",
+  GEORGE = "6WwXjDDEMyNmFG95zycZ",
+  CALLUM = "5OSluWlAJntR1KG2pWaB",
+  LIAM = "ktkP7Nsj67dw2zcplQYt",
+  ALICE = "BFd5oBc2DDna33pSi4Gf",
+  MATILDA = "QtY3JBOUKEB5xzrRfOKc",
+  WILL = "7QN34D2r3hCNwbOYIeK0",
+  JESSICA = "g7LVvkPWALzPxOQbF6OE",
+  ERIC = "l7kNoIfnJKPg7779LI2t",
+  CHRIS = "AaOhDHYJ1XLZk74lXhdE",
+  BRIAN = "8dEUmyPMdDdK91vboYih",
+  DANIEL = "fnYMz3F5gMEDGMWcH1ex",
+  LILY = "22N9cF8z0o7y23njdyaY",
+  BILL = "FrS6cKLB1wg4WYgPa9GW"
 }
 
 const ElevenLabsVoiceDetails = [
