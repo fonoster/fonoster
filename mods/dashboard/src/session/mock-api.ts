@@ -337,6 +337,16 @@ export function createMockSessionApi(): SessionApi {
         }
       ],
       recording: undefined
+    },
+    // Outbound call whose app is no longer in the apps list, so its app turns
+    // fall back to the "Agent" title. #1463
+    {
+      ...sampleCall(),
+      callRef: "room-3",
+      appRef: "deleted-app",
+      direction: "outbound" as const,
+      warnings: [],
+      recording: undefined
     }
   ];
   const webhooks = new Map<string, Webhook>([

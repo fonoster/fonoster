@@ -256,6 +256,7 @@ export function fromVcon(
   const start = Date.parse(str(meta.startedAt) || summary.startedAt);
   const offset = (iso: unknown) => Math.max(0, Date.parse(str(iso)) - start);
   const dialog = (vcon.dialog ?? []) as Raw[];
+  const parties = (vcon.parties ?? []) as Raw[];
   const analysis = (vcon.analysis ?? []) as Raw[];
   const decisions = (
     (analysis.find((a) => a.type === "turn_decisions")?.body ?? []) as Raw[]
@@ -266,7 +267,19 @@ export function fromVcon(
   const turns: Turn[] = dialog
     .filter((d) => d.type === "text")
     .map((d, index) => {
-      const caller = d.originator === 0;
+      // A turn's side comes from the role of its originator party: role "agent"
+      // is the app, any other role is the person. When no party sits at that
+      // index, fall back to today's rule (originator 0 is the person). #1463
+      const party =
+        typeof d.originator === "number" ? parties[d.originator] : undefined;
+      const side: Turn["side"] = party
+        ? party.role === "agent"
+          ? "agent"
+          : "caller"
+        : d.originator === 0
+          ? "caller"
+          : "agent";
+      const caller = side === "caller";
       const at = offset(d.start);
       // vCon dialog duration in seconds; records sealed before it was written have none.
       const end =
@@ -283,7 +296,7 @@ export function fromVcon(
         : undefined;
       return {
         index,
-        side: caller ? "caller" : "agent",
+        side,
         text: str(d.body),
         startMs: at,
         endMs: end,
