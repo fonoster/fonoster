@@ -647,12 +647,12 @@ describe("@apiserver call records", function () {
       days: 90
     });
     expect(await set.json()).to.deep.equal({ part: "recording", days: 90 });
-    // Nothing is old enough yet.
-    expect(await runRetention(mem.db, maintenance)).to.deep.equal([]);
+    // Nothing is old enough yet at the time of the calls.
+    expect(await runRetention(mem.db, maintenance, t)).to.deep.equal([]);
     const done = await runRetention(
       mem.db,
       maintenance,
-      Date.now() + 100 * 24 * 3600 * 1000
+      t + 100 * 24 * 3600 * 1000
     );
     expect(done.map((d) => d.callRef).sort()).to.deep.equal([
       "call-card",
