@@ -632,11 +632,14 @@ export class Session {
     text: string,
     interruptible = true
   ): Promise<SayResult> {
-    return new Promise((resolve, reject) => {
+    const done = new Promise<SayResult>((resolve, reject) => {
       if (this.endedReason)
         return reject(new SessionEndedError(this.endedReason));
       this.outputs.set(id, { text, resolve, reject, interruptible });
     });
+    // The verb may throw before it returns this promise; the caller still sees the rejection.
+    done.catch(() => undefined);
+    return done;
   }
 
   /**
