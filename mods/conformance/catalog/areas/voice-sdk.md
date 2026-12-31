@@ -151,7 +151,7 @@ flowchart LR
 - **Priority:** P0
 - **Proof:** Ignore `error` events (`mods/voice/src/Session.ts`); the test must go red on say-provider-error.
 - **Fault:** faults/VSD-007.patch
-- **Test:** mods/voice/test/conformance.test.ts, python/fonoster-voice/tests/test_conformance.py, mods/voice/test/VoiceServer.test.ts, python/fonoster-voice/tests/test_server.py
+- **Test:** mods/voice/test/conformance.test.ts, python/fonoster-voice/tests/test_conformance.py, mods/voice/test/VoiceServer.test.ts, mods/voice/test/sessionEnded.test.ts, python/fonoster-voice/tests/test_server.py
 - **Runs:** scenarios/voice-sdk/say-provider-error.yaml
 - **Runs:** scenarios/voice-sdk/say-stream-fails.yaml
 
